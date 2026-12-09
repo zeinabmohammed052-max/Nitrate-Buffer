@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الحاسبة الذكية | Nitrate Buffer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+    <style>
+    #calc-form {
+      background: white;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 2rem;
+      border-radius: 15px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    #calc-form label {
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 0.8rem;
+    }
+
+    #calc-form select,
+    #calc-form input {
+      padding: 0.7rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+
+    #calc-form button {
+      margin-top: 1.5rem;
+      padding: 0.9rem;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #calc-form button:hover {
+      background: var(--primary);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .results {
+      max-width: 1000px;
+      margin: 2.5rem auto 0;
+    }
+
+    .results-title {
+      text-align: center;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .disclaimer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">🌱 Nitrate <span>Buffer</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="calculator.html" class="active">الحاسبة الذكية</a></li>
+      <li><a href="simulator.html">محاكي الإطلاق</a></li>
+      <li><a href="prototype.html">التجارب والبروتوتايب</a></li>
+      <li><a href="guide.html">دليل المزارع</a></li>
+    </ul>
+  </nav>
+
+    <!-- Calculator Section -->
+  <section class="section">
+    <h2 class="section-title">الحاسبة الذكية للتسميد</h2>
+
+    <form id="calc-form">
+
+      <label for="crop">المحصول</label>
+      <select id="crop">
+        <option value="wheat">قمح</option>
+        <option value="maize">ذرة</option>
+        <option value="rice">أرز</option>
+        <option value="tomato">طماطم</option>
+        <option value="potato">بطاطس</option>
+      </select>
+
+      <label for="area">المساحة (بالفدان)</label>
+      <input type="number" id="area" min="0.1" step="0.1" value="1">
+
+      <label for="soil">نوع التربة</label>
+      <select id="soil">
+        <option value="clay">طينية</option>
+        <option value="loam">طميية</option>
+        <option value="sandy">رملية</option>
+      </select>
+
+      <button type="submit">احسب</button>
+    </form>
+        <div id="results" class="results hidden">
+      <h3 class="results-title">النتيجة التقديرية</h3>
+      <div class="cards-grid">
+        <div class="card">
+          <h3 id="res-fert">-</h3>
+          <h4>كجم سماد Nitrate Buffer مطلوب</h4>
+          <p id="res-fert-note"></p>
+        </div>
+        <div class="card">
+          <h3 id="res-saving" style="color: var(--accent);">-</h3>
+          <h4>توفير في تكلفة السماد</h4>
+          <p id="res-money"></p>
+        </div>
+        <div class="card">
+          <h3 id="res-nitrate" style="color: var(--secondary);">-</h3>
+          <h4>كجم نترات اتمنع تسربها للمياه</h4>
+          <p>مقارنة بالسماد التقليدي</p>
+        </div>
+      </div>
+      <p class="disclaimer">⚠️ الأرقام تقديرية مبنية على أبحاث منشورة، وهتتحدّث بعد اكتمال تجارب الفريق.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <h3>مشروع Nitrate Buffer للأسمدة الذكية</h3>
+    <p>تقنية مبتكرة لتغليف الأسمدة النيتروجينية باستخدام مركبات Mg-Al LDH لحماية المياه الجوفية وزيادة إنتاجية المحاصيل.</p>
+    <div class="copyright">© 2026 جميع الحقوق محفوظة لفريق Nitrate Buffer</div>
+  </footer>
+  <script>
+    // ===== البيانات (أرقام مؤقتة لحد ما تيجي نتايج التجارب) =====
+
+    // احتياج كل محصول من النيتروجين (كجم N لكل فدان)
+    const CROP_N_NEED = {
+      wheat: 75,
+      maize: 120,
+      rice: 60,
+      tomato: 150,
+      potato: 150
+    };
+
+    // كفاءة الامتصاص حسب نوع التربة
+    const EFFICIENCY = {
+      clay:  { normal: 0.45, smart: 0.65 },
+      loam:  { normal: 0.40, smart: 0.60 },
+      sandy: { normal: 0.30, smart: 0.55 }
+    };
+
+    // نسبة النيتروجين في سماد نترات البوتاسيوم (13%)
+    const N_IN_FERTILIZER = 0.13;
+
+    // سعر كيلو السماد بالجنيه (مؤقت)
+    const PRICE_PER_KG = 50;
+
+    // كل 1 كجم نيتروجين ضايع = 4.43 كجم نترات
+    const N_TO_NITRATE = 4.43;
+
+    // ===== قراءة الفورم =====
+
+    const form = document.getElementById('calc-form');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const crop = document.getElementById('crop').value;
+      const area = Number(document.getElementById('area').value);
+      const soil = document.getElementById('soil').value;
+
+            // 1) النبات محتاج كام نيتروجين؟
+      const need = CROP_N_NEED[crop] * area;
+      const eff = EFFICIENCY[soil];
+
+      // 2) لازم نحط كام نيتروجين علشان النبات ياخد احتياجه؟
+      const normalN = need / eff.normal;
+      const smartN  = need / eff.smart;
+
+      // 3) نحوّل النيتروجين لكيلوهات سماد
+      const normalFert = normalN / N_IN_FERTILIZER;
+      const smartFert  = smartN  / N_IN_FERTILIZER;
+
+      // 4) التوفير
+      const savedKg      = normalFert - smartFert;
+      const savingPct    = (savedKg / normalFert) * 100;
+      const moneySaved   = savedKg * PRICE_PER_KG;
+      const nitrateSaved = (normalN - smartN) * N_TO_NITRATE;
+
+      // 5) نعرض النتيجة
+      document.getElementById('res-fert').textContent = smartFert.toFixed(0);
+      document.getElementById('res-fert-note').textContent =
+        'بدل ' + normalFert.toFixed(0) + ' كجم من السماد التقليدي';
+      document.getElementById('res-saving').textContent = savingPct.toFixed(0) + '%';
+      document.getElementById('res-money').textContent =
+        'حوالي ' + moneySaved.toFixed(0) + ' جنيه';
+      document.getElementById('res-nitrate').textContent = nitrateSaved.toFixed(0);
+
+      document.getElementById('results').classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
