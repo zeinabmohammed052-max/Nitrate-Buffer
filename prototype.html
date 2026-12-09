@@ -4,69 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>التجارب والبروتوتايب | Nitrate Buffer</title>
-    
-    <!-- خط Cairo -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- ربط ملف التنسيق المشترك للمشروع -->
     <link rel="stylesheet" href="style.css">
 
     <style>
         :root {
-            --primary-green: #1B4332;
-            --secondary-blue: #0077B6;
-            --accent-green: #40916C;
-            --bg-light: #F8FAFC;
-            --text-dark: #1E293B;
-            --text-muted: #64748B;
+            --primary-green: var(--primary);
+            --secondary-blue: var(--secondary);
+            --accent-green: var(--accent);
             --white: #FFFFFF;
             --border-color: #E2E8F0;
         }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            line-height: 1.7;
-        }
-
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-
-        /* Navbar */
-        .navbar {
-            background-color: var(--white);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            padding: 15px 0;
-        }
-        .navbar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
-        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary-green); text-decoration: none; }
-        .logo span { color: var(--secondary-blue); }
-        .nav-links { list-style: none; display: flex; gap: 20px; flex-wrap: wrap; }
-        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; padding: 8px 14px; border-radius: 8px; transition: 0.3s; }
-        .nav-links a:hover, .nav-links a.active { background-color: var(--primary-green); color: var(--white); }
-
-        /* Header */
-        .page-header {
-            background: linear-gradient(135deg, var(--primary-green) 0%, #2D6A4F 100%);
-            color: var(--white);
-            padding: 60px 20px;
-            text-align: center;
-            border-bottom: 5px solid var(--secondary-blue);
-        }
-        .page-header h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; }
-        .page-header p { font-size: 1.1rem; max-width: 780px; margin: 0 auto; opacity: 0.92; }
-
-        .section { padding: 60px 0; }
-        .section-title { text-align: center; margin-bottom: 45px; }
-        .section-title h2 { font-size: 1.9rem; color: var(--primary-green); font-weight: 800; margin-bottom: 10px; }
-        .section-title p { color: var(--text-muted); max-width: 680px; margin: 0 auto; }
 
         /* Lab Preparation Steps */
         .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
@@ -105,7 +52,7 @@
             direction: ltr;
         }
 
-        /* 2. Visual Comparison: Coating vs Soil Mixing */
+        /* Visual Comparison */
         .method-compare-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -140,7 +87,7 @@
         .method-box ul { list-style: none; margin-top: 12px; }
         .method-box ul li { font-size: 0.95rem; margin-bottom: 8px; }
 
-        /* 4. Granule Journey Timeline */
+        /* Granule Journey Timeline */
         .timeline-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -169,7 +116,7 @@
         .timeline-step h3 { color: var(--primary-green); font-size: 1.15rem; margin-bottom: 8px; }
         .timeline-step p { font-size: 0.9rem; color: var(--text-muted); }
 
-        /* 4-Column Test Plan Grid (Control, 2%, 5%, 10%) */
+        /* Test Plan */
         .test-plan-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -237,7 +184,7 @@
         .verdict-neutral { background: #F1F5F9; color: var(--text-muted); }
         .verdict-best { background: var(--primary-green); color: var(--white); }
 
-        /* 1. Interactive Release Chart Box */
+        /* Interactive Chart */
         .chart-card {
             background: var(--white);
             border-radius: 16px;
@@ -275,6 +222,7 @@
             margin-bottom: 15px;
             font-size: 0.9rem;
             font-weight: 700;
+            flex-wrap: wrap;
         }
         .legend-dot {
             display: inline-block;
@@ -293,7 +241,7 @@
             border-radius: 8px;
         }
 
-        /* Results & Studies Cards */
+        /* Results */
         .results-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -327,7 +275,7 @@
             margin-bottom: 6px;
         }
 
-        /* 5. Safety & Eco-Friendly Banner */
+        /* Safety Banner */
         .safety-banner {
             background: linear-gradient(135deg, #1B4332 0%, #0077B6 100%);
             color: var(--white);
@@ -397,492 +345,494 @@
 
         /* Comparison Table */
         .table-responsive { overflow-x: auto; background: var(--white); border-radius: 14px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); }
-        table { width: 100%; border-collapse: collapse; text-align: right; }
+        table { width: 100%; border-collapse: collapse; text-align: right; min-width: 560px; }
         thead { background-color: var(--primary-green); color: var(--white); }
         th, td { padding: 16px 20px; border-bottom: 1px solid var(--border-color); }
         .highlight-col { background-color: #ECFDF5; font-weight: 700; color: var(--primary-green); }
-
-        /* Footer */
-        .footer { background-color: var(--primary-green); color: var(--white); padding: 35px 0; text-align: center; margin-top: 40px; }
 
         @media (max-width: 992px) {
             .test-plan-grid { grid-template-columns: repeat(2, 1fr); }
         }
         @media (max-width: 600px) {
             .test-plan-grid { grid-template-columns: 1fr; }
-            .page-header h1 { font-size: 1.7rem; }
             .ba-container { height: 280px; }
         }
     </style>
 </head>
 <body>
 
-    <nav class="navbar">
-        <div class="container">
-            <a href="index.html" class="logo">🌱 Nitrate <span>Buffer</span></a>
-            <ul class="nav-links">
-                <li><a href="index.html">الرئيسية</a></li>
-                <li><a href="calculator.html">الحاسبة الذكية</a></li>
-                <li><a href="simulator.html">محاكي الإطلاق</a></li>
-                <li><a href="prototype.html" class="active">التجارب والبروتوتايب</a></li>
-                <li><a href="guide.html">دليل المزارع</a></li>
+  <nav class="navbar">
+    <a href="index.html" class="logo">🌱 Nitrate <span>Buffer</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="calculator.html">الحاسبة الذكية</a></li>
+      <li><a href="simulator.html">محاكي الإطلاق</a></li>
+      <li><a href="prototype.html" class="active">التجارب والبروتوتايب</a></li>
+      <li><a href="guide.html">دليل المزارع</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero compact">
+    <span class="badge">التجارب والبروتوتايب</span>
+    <h1>كيف يعمل Nitrate Buffer والنتائج العلمية</h1>
+    <p>تعرف على طريقة تجهيز طبقة الحماية Mg₄Al–Cl LDH، ومقارنة التركيزات المختلفة لضمان بقاء السماد في أرضك وتقليل الفاقد مع الري.</p>
+  </header>
+
+  <section class="section" id="prep">
+    <h2 class="section-title">خطوات تجهيز طبقة الحماية في المعمل</h2>
+    <p class="section-sub">نستخدم معادن آمنة وبسيطة (المغنيسيوم والألومنيوم بنسبة 4:1) لتكوين غلاف رقيق يحمي حبيبات السماد من الذوبان السريع.</p>
+
+    <div class="steps-grid">
+        <div class="step-card">
+            <div class="step-number">1</div>
+            <h3>تحضير المحاليل والترسيب</h3>
+            <p>إذابة <strong>21 جم</strong> من كلوريد المغنيسيوم و <strong>6.3 جم</strong> من كلوريد الألومنيوم في 100 مل ماء مقطر خالي من CO₂، والتنقيط مع ضبط القلوية باستخدام NaOH (2M).</p>
+            <span class="chem-badge">Mg:Al (4:1) | pH ≈ 10</span>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">2</div>
+            <h3>التعتيق الحراري (Aging)</h3>
+            <p>ترك الراسب في حمام مائي دافئ لمدة 24 ساعة حتى تترتب الطبقات الموجبة القادرة على تنظيم حركة أيونات النترات.</p>
+            <span class="chem-badge">65 °C for 24 Hours</span>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">3</div>
+            <h3>الغسيل والتجفيف</h3>
+            <p>غسل المادة بالماء المقطر حتى التعادل ثم تجفيفها بدون حرق (بدون تكليس) للحفاظ على قدرتها الطبيعية على التبادل الأيوني في التربة.</p>
+            <span class="chem-badge">pH 7–8 | Dry at 70 °C</span>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">4</div>
+            <h3>خلط وتغليف حبيبات السماد</h3>
+            <p>خلط حبيبات نترات البوتاسيوم (KNO₃) وتغليفها بمسحوق LDH مباشرة؛ حيث تعطي نسبة <strong>5%</strong> غلافاً متوازناً بسمك ~50 ميكرومتر.</p>
+            <span class="chem-badge">5% Coating (~50 µm)</span>
+        </div>
+    </div>
+
+    <div class="method-compare-grid">
+        <div class="method-box winner">
+            <span class="method-tag tag-win">✅ طريقتنا: التغليف بالخلط المباشر</span>
+            <h3>خلط وتغليف الحبيبات بـ LDH قبل النثر</h3>
+            <ul>
+                <li>✔ <strong>كمية أقل وتكلفة أوفر:</strong> نحتاج 50 جم فقط لكل كجم سماد (5% فقط).</li>
+                <li>✔ <strong>حماية مباشرة للحبيبة:</strong> الغلاف يحيط بحبيبة السماد نفسها ويمنع ذوبانها المفاجئ.</li>
+                <li>✔ <strong>سهولة التطبيق:</strong> الفلاح ينثر السماد المغلف في أرضه بنفس طريقته المعتادة بدون خطوات إضافية.</li>
             </ul>
         </div>
-    </nav>
 
-    <header class="page-header">
-        <div class="container">
-            <h1>كيف يعمل Nitrate Buffer والنتائج العلمية</h1>
-            <p>تعرف على طريقة تجهيز طبقة الحماية Mg₄Al–Cl LDH، ومقارنة التركيزات المختلفة لضمان بقاء السماد في أرضك وتقليل الفاقد مع الري.</p>
+        <div class="method-box loser">
+            <span class="method-tag tag-lose">❌ الطريقة التقليدية المكلفة</span>
+            <h3>نثر مادة الـ LDH على التربة بعد التسميد</h3>
+            <ul>
+                <li>✖ <strong>استهلاك ضخم ومكلف:</strong> تتطلب أطناناً لتغطية مساحة الفدان بالكامل.</li>
+                <li>✖ <strong>حماية غير متساوية:</strong> تظل معظم حبيبات السماد مكشوفة وتذوب مع أول رية.</li>
+                <li>✖ <strong>مجهود إضافي:</strong> تحتاج لعملية نثر ثانية منفصلة في الأرض.</li>
+            </ul>
         </div>
-    </header>
+    </div>
+  </section>
 
-    <!-- 1. خطوات تحضير البروتوتايب + مقارنة الخلط المباشر والنثر -->
-    <section class="section">
-        <div class="container">
-            <div class="section-title">
-                <h2>خطوات تجهيز طبقة الحماية في المعمل</h2>
-                <p>نستخدم معادن آمنة وبسيطة (المغنيسيوم والألومنيوم بنسبة 4:1) لتكوين غلاف رقيق يحمي حبيبات السماد من الذوبان السريع.</p>
-            </div>
+  <div class="band">
+    <section class="section" id="journey">
+      <h2 class="section-title">رحلة حبيبة Nitrate Buffer في أرضك</h2>
+      <p class="section-sub">شاهد كيف تعمل الطبقة الواقية خطوة بخطوة منذ لحظة نثر السماد وحتى نهاية الموسم.</p>
 
-            <div class="steps-grid">
-                <div class="step-card">
-                    <div class="step-number">1</div>
-                    <h3>تحضير المحاليل والترسيب</h3>
-                    <p>إذابة <strong>21 جم</strong> من كلوريد المغنيسيوم و <strong>6.3 جم</strong> من كلوريد الألومنيوم في 100 مل ماء مقطر خالي من CO₂، والتنقيط مع ضبط القلوية باستخدام NaOH (2M).</p>
-                    <span class="chem-badge">Mg:Al (4:1) | pH ≈ 10</span>
-                </div>
+      <div class="timeline-grid">
+          <div class="timeline-step">
+              <span class="time-pill">الساعة 1 (يوم التسميد)</span>
+              <span class="timeline-icon">🌱</span>
+              <h3>نثر الحبيبات المغلفة</h3>
+              <p>تستقر حبيبات KNO₃ المغلفة بطبقة الـ LDH بسمك 50 ميكرومتر في منطقة الجذور.</p>
+          </div>
 
-                <div class="step-card">
-                    <div class="step-number">2</div>
-                    <h3>التعتيق الحراري (Aging)</h3>
-                    <p>ترك الراسب في حمام مائي دافئ لمدة 24 ساعة حتى تترتب الطبقات الموجبة القادرة على تنظيم حركة أيونات النترات.</p>
-                    <span class="chem-badge">65 °C for 24 Hours</span>
-                </div>
+          <div class="timeline-step">
+              <span class="time-pill">اليوم 1 (أول رية)</span>
+              <span class="timeline-icon">💧</span>
+              <h3>تفعيل الحاجز الفيزيائي</h3>
+              <p>تمنع طبقة الـ LDH الذوبان الفوري للسماد وتنظم خروج أيونات النترات ببطء.</p>
+          </div>
 
-                <div class="step-card">
-                    <div class="step-number">3</div>
-                    <h3>الغسيل والتجفيف</h3>
-                    <p>غسل المادة بالماء المقطر حتى التعادل ثم تجفيفها بدون حرق (بدون تكليس) للحفاظ على قدرتها الطبيعية على التبادل الأيوني في التربة.</p>
-                    <span class="chem-badge">pH 7–8 | Dry at 70 °C</span>
-                </div>
+          <div class="timeline-step">
+              <span class="time-pill">الأسبوع 1 – 3 (5 ريات)</span>
+              <span class="timeline-icon">🌾</span>
+              <h3>تغذية مستمرة للجذور</h3>
+              <p>يمتص النبات النيتروجين بانتظام مع كل رية، وينخفض التسرب للمياه الجوفية بنسبة متوقعة تصل إلى 76%.</p>
+          </div>
 
-                <div class="step-card">
-                    <div class="step-number">4</div>
-                    <h3>خلط وتغليف حبيبات السماد</h3>
-                    <p>خلط حبيبات نترات البوتاسيوم (KNO₃) وتغليفها بمسحوق LDH مباشرة؛ حيث تعطي نسبة <strong>5%</strong> غلافاً متوازناً بسمك ~50 ميكرومتر.</p>
-                    <span class="chem-badge">5% Coating (~50 µm)</span>
-                </div>
-            </div>
-
-            <!-- إضافة رقم 2: مقارنة بصرية بين الخلط المباشر والنثر على التربة -->
-            <div class="method-compare-grid">
-                <div class="method-box winner">
-                    <span class="method-tag tag-win">✅ طريقتنا: التغليف بالخلط المباشر</span>
-                    <h3>خلط وتغليف الحبيبات بـ LDH قبل النثر</h3>
-                    <ul>
-                        <li>✔ <strong>كمية أقل وتكلفة أوفر:</strong> نحتاج 50 جم فقط لكل كجم سماد (5% فقط).</li>
-                        <li>✔ <strong>حماية مباشرة للحبيبة:</strong> الغلاف يحيط بحبيبة السماد نفسها ويمنع ذوبانها المفاجئ.</li>
-                        <li>✔ <strong>سهولة التطبيق:</strong> الفلاح ينثر السماد المغلف في أرضه بنفس طريقته المعتادة بدون خطوات إضافية.</li>
-                    </ul>
-                </div>
-
-                <div class="method-box loser">
-                    <span class="method-tag tag-lose">❌ الطريقة التقليدية المكلفة</span>
-                    <h3>نثر مادة الـ LDH على التربة بعد التسميد</h3>
-                    <ul>
-                        <li>✖ <strong>استهلاك ضخم ومكلف:</strong> تتطلب أطناناً لتغطية مساحة الفدان بالكامل.</li>
-                        <li>✖ <strong>حماية غير متساوية:</strong> تظل معظم حبيبات السماد مكشوفة وتذوب مع أول رية.</li>
-                        <li>✖ <strong>مجهود إضافي:</strong> تحتاج لعملية نثر ثانية منفصلة في الأرض.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+          <div class="timeline-step">
+              <span class="time-pill">نهاية الموسم</span>
+              <span class="timeline-icon">♻️</span>
+              <h3>تحلل آمن في التربة</h3>
+              <p>تتحول طبقة المغنيسيوم والألومنيوم إلى معادن طبيعية غير ضارة دون ترك أي مخلفات بلاستيكية.</p>
+          </div>
+      </div>
     </section>
+  </div>
 
-    <!-- إضافة رقم 4: شريط مراحل رحلة الحبيبة في التربة -->
-    <section class="section" style="background-color: #FFFFFF;">
-        <div class="container">
-            <div class="section-title">
-                <h2>رحلة حبيبة Nitrate Buffer في أرضك</h2>
-                <p>شاهد كيف تعمل الطبقة الواقية خطوة بخطوة منذ لحظة نثر السماد وحتى نهاية الموسم.</p>
+  <section class="section" id="plan">
+    <h2 class="section-title">خطة الاختبارات والمقارنة (Test Plan)</h2>
+    <p class="section-sub">مقارنة بين 4 معاملات مختلفة (ذوبان في الماء 7 أيام، 5 ريات في عمود تربة، وزراعة الفجل 4 أسابيع) لتحديد أنسب تركيز للمزارع.</p>
+
+    <div class="test-plan-grid">
+        <div class="plan-col">
+            <div>
+                <h3>Control</h3>
+                <div class="subtitle">سماد عادي بدون تغليف (0%)</div>
+                <ul class="plan-details">
+                    <li><strong>كمية الـ LDH:</strong> 0 جم / كجم سماد</li>
+                    <li><strong>سرعة الذوبان:</strong> يذوب بالكامل خلال ساعات من أول رية.</li>
+                    <li><strong>الفاقد مع الري:</strong> يُفقد أكثر من 50% من النترات أسفل الجذور.</li>
+                    <li><strong>التكلفة المضافة:</strong> $0 (لكن خسارة كبيرة في السماد المهدر).</li>
+                </ul>
             </div>
-
-            <div class="timeline-grid">
-                <div class="timeline-step">
-                    <span class="time-pill">الساعة 1 (يوم التسميد)</span>
-                    <span class="timeline-icon">🌱</span>
-                    <h3>نثر الحبيبات المغلفة</h3>
-                    <p>تستقر حبيبات KNO₃ المغلفة بطبقة الـ LDH بسمك 50 ميكرومتر في منطقة الجذور.</p>
-                </div>
-
-                <div class="timeline-step">
-                    <span class="time-pill">اليوم 1 (أول رية)</span>
-                    <span class="timeline-icon">💧</span>
-                    <h3>تفعيل الحاجز الفيزيائي</h3>
-                    <p>تمنع طبقة الـ LDH الذوبان الفوري للسماد وتنظم خروج أيونات النترات ببطء.</p>
-                </div>
-
-                <div class="timeline-step">
-                    <span class="time-pill">الأسبوع 1 – 3 (5 ريات)</span>
-                    <span class="timeline-icon">🌾</span>
-                    <h3>تغذية مستمرة للجذور</h3>
-                    <p>يمتص النبات النيتروجين بانتظام مع كل رية، وينخفض التسرب للمياه الجوفية بنسبة متوقعة تصل إلى 76%.</p>
-                </div>
-
-                <div class="timeline-step">
-                    <span class="time-pill">نهاية الموسم</span>
-                    <span class="timeline-icon">♻️</span>
-                    <h3>تحلل آمن في التربة</h3>
-                    <p>تتحول طبقة المغنيسيوم والألومنيوم إلى معادن طبيعية غير ضارة دون ترك أي مخلفات بلاستيكية.</p>
-                </div>
-            </div>
+            <div class="plan-verdict verdict-bad">هدر مرتفع للسماد وتلوث للمصارف</div>
         </div>
+
+        <div class="plan-col">
+            <div>
+                <h3>تغليف 2%</h3>
+                <div class="subtitle">طبقة حماية خفيفة</div>
+                <ul class="plan-details">
+                    <li><strong>كمية الـ LDH:</strong> 20 جم / كجم سماد</li>
+                    <li><strong>سرعة الذوبان:</strong> يبطئ الذوبان بشكل طفيف في البداية فقط.</li>
+                    <li><strong>الفاقد مع الري:</strong> يقلل التسرب بنسبة محدودة ولا يصمد لـ 5 ريات.</li>
+                    <li><strong>التكلفة المضافة للفدان:</strong> $20 – $32</li>
+                </ul>
+            </div>
+            <div class="plan-verdict verdict-neutral">غير موصى به (حماية غير كافية)</div>
+        </div>
+
+        <div class="plan-col recommended">
+            <div>
+                <span class="rec-ribbon">⭐ الاختيار الموصى به</span>
+                <h3>تغليف 5%</h3>
+                <div class="subtitle">سمك الغلاف ≈ 50 ميكرومتر</div>
+                <ul class="plan-details">
+                    <li><strong>كمية الـ LDH:</strong> 50 جم / كجم سماد</li>
+                    <li><strong>سرعة الذوبان:</strong> إطلاق بطيء ومنتظم طوال فترة نمو المحصول.</li>
+                    <li><strong>الفاقد مع الري:</strong> تقليل تسرب النترات بنسبة <strong>متوقعة</strong> تصل إلى <strong>76%</strong>.</li>
+                    <li><strong>التكلفة المضافة للفدان:</strong> $50 – $80 (أقل من قيمة السماد المُوفَّر).</li>
+                </ul>
+            </div>
+            <div class="plan-verdict verdict-best">أفضل توازن بين السعر وكفاءة التسميد</div>
+        </div>
+
+        <div class="plan-col">
+            <div>
+                <h3>تغليف 10%</h3>
+                <div class="subtitle">طبقة حماية سميكة</div>
+                <ul class="plan-details">
+                    <li><strong>كمية الـ LDH:</strong> 100 جم / كجم سماد</li>
+                    <li><strong>سرعة الذوبان:</strong> أبطأ معدل إطلاق في الماء والتربة.</li>
+                    <li><strong>الفاقد مع الري:</strong> أقل نسبة تسرب لكن الإطلاق قد يكون أبطأ من حاجة المحصول السريعة.</li>
+                    <li><strong>التكلفة المضافة للفدان:</strong> $100 – $160</li>
+                </ul>
+            </div>
+            <div class="plan-verdict verdict-neutral">غير موصى به (تكلفة مرتفعة على الفلاح)</div>
+        </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <section class="section" id="chart">
+      <h2 class="section-title">مقارنة بيانية تفاعلية: الذوبان وتسرب النترات</h2>
+      <p class="section-sub">اضغط على الأزرار للتبديل بين اختبار الذوبان في الماء (7 أيام) واختبار الغسيل في التربة (5 ريات).</p>
+
+      <div class="chart-card">
+          <div class="chart-controls">
+              <button class="chart-btn active" id="btnDissolution" onclick="drawChart('dissolution')">اختبار الذوبان في الماء (7 أيام)</button>
+              <button class="chart-btn" id="btnLeaching" onclick="drawChart('leaching')">اختبار التسرب مع الري (5 ريات)</button>
+          </div>
+
+          <div class="chart-legend">
+              <span><span class="legend-dot" style="background:#DC2626;"></span>السماد التقليدي (Control)</span>
+              <span><span class="legend-dot" style="background:#1B4332;"></span>Nitrate Buffer (تغليف 5%)</span>
+          </div>
+
+          <canvas id="comparisonCanvas" width="800" height="320" style="width:100%; height:auto; display:block;"></canvas>
+
+          <div class="chart-caption" id="chartCaption">
+              في اختبار الذوبان بالماء: يذوب السماد التقليدي بالكامل خلال أول يومين، بينما يتحرر Nitrate Buffer (5%) تدريجياً على مدار 7 أيام.
+          </div>
+      </div>
     </section>
+  </div>
 
-    <!-- 2. خطة الاختبارات (Test Plan) بأربع أعمدة: Control, 2%, 5%, 10% -->
-    <section class="section">
-        <div class="container">
-            <div class="section-title">
-                <h2>خطة الاختبارات والمقارنة (Test Plan)</h2>
-                <p>مقارنة بين 4 معاملات مختلفة (ذوبان في الماء 7 أيام، 5 ريات في عمود تربة، وزراعة الفجل 4 أسابيع) لتحديد أنسب تركيز للمزارع.</p>
+  <section class="section" id="results">
+    <h2 class="section-title">النتائج والدراسات العلمية المرجعية</h2>
+    <p class="section-sub">أرقام وحقائق موثقة من الدراسات العلمية توضح حجم مشكلة هدر الأسمدة النيتروجينية وكفاءة الحل المقترح.</p>
+
+    <div class="results-grid">
+        <div class="result-card">
+            <span class="expected-badge">نتيجة متوقعة (Expected Result)</span>
+            <span class="stat-number">حتى 76%</span>
+            <h3>تقليل تسرب النترات في التربة</h3>
+            <p>بناءً على الدراسات المرجعية على التربة الجيرية، يُتوقع أن يقلل غلاف Mg–Al LDH فقدان النترات مع مياه الري بنسبة تصل إلى 76% ويرفع كفاءة امتصاص النبات للنيتروجين.</p>
+        </div>
+
+        <div class="result-card">
+            <span class="stat-number">آلية الحاجز الفيزيائي</span>
+            <h3>تنظيم الذوبان بذكاء</h3>
+            <p>سعة التخزين الأيوني للـ LDH تبلغ 1.9 mmol NO₃⁻/g (ما يعادل ~1% من نترات الحبيبة عند تغليف 5%)، لذا يعمل الغلاف كحاجز فيزيائي يبطئ ذوبان الحبيبة تدريجياً.</p>
+        </div>
+
+        <div class="result-card">
+            <span class="stat-number">43.9%</span>
+            <h3>تلوث بحيرة البرلس (دراسة 2021)</h3>
+            <p>أثبتت دراسة علمية أُجريت عام <strong>2021</strong> أن <strong>43.9%</strong> من تلوث النيتروجين في بحيرة البرلس ناتج عن الصرف الزراعي، مما يهدد الثروة السمكية وجودة المياه.</p>
+        </div>
+
+        <div class="result-card">
+            <span class="stat-number">73 من 171 Tg</span>
+            <h3>هدر الأسمدة والخسائر العالمية (دراسة 2010)</h3>
+            <p>أثبتت دراسة عام <strong>2010</strong> أنه من أصل <strong>171 تيراجرام</strong> من الأسمدة النيتروجينية المستخدمة، لم تستفد التربة والمحاصيل سوى بـ <strong>73 تيراجرام</strong> فقط، وتتسبب هذه الخسائر في أضرار اقتصادية وبيئية تتجاوز <strong>200 مليار دولار</strong> سنوياً عالمياً.</p>
+        </div>
+    </div>
+
+    <div class="safety-banner">
+        <h3>🛡️ أمان تام لأرضك ومحصولك ومياه الري</h3>
+        <div class="safety-items">
+            <div class="safety-item">
+                <strong>معادن طبيعية 100%</strong>
+                <span>يتكون الغلاف من أملاح المغنيسيوم والألومنيوم الآمنة والخالية من أي بوليمرات بلاستيكية ضارة.</span>
             </div>
-
-            <div class="test-plan-grid">
-                <!-- العمود الأول: Control -->
-                <div class="plan-col">
-                    <div>
-                        <h3>Control</h3>
-                        <div class="subtitle">سماد عادي بدون تغليف (0%)</div>
-                        <ul class="plan-details">
-                            <li><strong>كمية الـ LDH:</strong> 0 جم / كجم سماد</li>
-                            <li><strong>سرعة الذوبان:</strong> يذوب بالكامل خلال ساعات من أول رية.</li>
-                            <li><strong>الفاقد مع الري:</strong> يُفقد أكثر من 50% من النترات أسفل الجذور.</li>
-                            <li><strong>التكلفة المضافة:</strong> $0 (لكن خسارة كبيرة في السماد المهدر).</li>
-                        </ul>
-                    </div>
-                    <div class="plan-verdict verdict-bad">هدر مرتفع للسماد وتلوث للمصارف</div>
-                </div>
-
-                <!-- العمود الثاني: 2% -->
-                <div class="plan-col">
-                    <div>
-                        <h3>تغليف 2%</h3>
-                        <div class="subtitle">طبقة حماية خفيفة</div>
-                        <ul class="plan-details">
-                            <li><strong>كمية الـ LDH:</strong> 20 جم / كجم سماد</li>
-                            <li><strong>سرعة الذوبان:</strong> يبطئ الذوبان بشكل طفيف في البداية فقط.</li>
-                            <li><strong>الفاقد مع الري:</strong> يقلل التسرب بنسبة محدودة ولا يصمد لـ 5 ريات.</li>
-                            <li><strong>التكلفة المضافة للفدان:</strong> $20 – $32</li>
-                        </ul>
-                    </div>
-                    <div class="plan-verdict verdict-neutral">غير موصى به (حماية غير كافية)</div>
-                </div>
-
-                <!-- العمود الثالث: 5% -->
-                <div class="plan-col recommended">
-                    <div>
-                        <span class="rec-ribbon">⭐ الاختيار الموصى به</span>
-                        <h3>تغليف 5%</h3>
-                        <div class="subtitle">سمك الغلاف ≈ 50 ميكرومتر</div>
-                        <ul class="plan-details">
-                            <li><strong>كمية الـ LDH:</strong> 50 جم / كجم سماد</li>
-                            <li><strong>سرعة الذوبان:</strong> إطلاق بطيء ومنتظم طوال فترة نمو المحصول.</li>
-                            <li><strong>الفاقد مع الري:</strong> تقليل تسرب النترات بنسبة <strong>متوقعة</strong> تصل إلى <strong>76%</strong>.</li>
-                            <li><strong>التكلفة المضافة للفدان:</strong> $50 – $80 (أقل من قيمة السماد المُوفَّر).</li>
-                        </ul>
-                    </div>
-                    <div class="plan-verdict verdict-best">أفضل توازن بين السعر وكفاءة التسميد</div>
-                </div>
-
-                <!-- العمود الرابع: 10% -->
-                <div class="plan-col">
-                    <div>
-                        <h3>تغليف 10%</h3>
-                        <div class="subtitle">طبقة حماية سميكة</div>
-                        <ul class="plan-details">
-                            <li><strong>كمية الـ LDH:</strong> 100 جم / كجم سماد</li>
-                            <li><strong>سرعة الذوبان:</strong> أبطأ معدل إطلاق في الماء والتربة.</li>
-                            <li><strong>الفاقد مع الري:</strong> أقل نسبة تسرب لكن الإطلاق قد يكون أبطأ من حاجة المحصول السريعة.</li>
-                            <li><strong>التكلفة المضافة للفدان:</strong> $100 – $160</li>
-                        </ul>
-                    </div>
-                    <div class="plan-verdict verdict-neutral">غير موصى به (تكلفة مرتفعة على الفلاح)</div>
-                </div>
+            <div class="safety-item">
+                <strong>لا يرفع ملوحة التربة</strong>
+                <span>نسبة الإضافة 5% فقط لا تؤثر سلباً على درجة حموضة التربة (pH) أو خصوبتها على المدى الطويل.</span>
+            </div>
+            <div class="safety-item">
+                <strong>حماية الترع والمصارف</strong>
+                <span>يمنع وصول النترات الزائدة للمصارف الزراعية، مما يحمي الأسماك والمياه الجوفية من التلوث.</span>
             </div>
         </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <section class="section" id="ba">
+      <h2 class="section-title">مقارنة تفاعلية: قبل وبعد استخدام Nitrate Buffer</h2>
+      <p class="section-sub">اسحب المؤشر يميناً ويساراً لمقارنة سلوك السماد التقليدي مقابل السماد المغلف بنسبة 5%.</p>
+
+      <div class="comparison-wrapper">
+          <div class="ba-container" id="baContainer">
+              <div class="ba-image ba-after">
+                  <span class="ba-badge badge-after">مع Nitrate Buffer (مغلف 5%)</span>
+                  <h3>إطلاق بطيء ومتحكم به (Slow Release)</h3>
+                  <p style="max-width: 400px; margin-top: 10px;">
+                      غلاف Mg–Al LDH بسمك 50 ميكرومتر يحمي الحبيبة، فيبقى النيتروجين في منطقة الجذور ويستفيد منه المحصول بالكامل.
+                  </p>
+              </div>
+
+              <div class="ba-image ba-before" id="baBefore">
+                  <span class="ba-badge badge-before">السماد التقليدي (Control)</span>
+                  <h3>ذوبان سريع وفقدان أكثر من 50%</h3>
+                  <p style="max-width: 380px; margin-top: 10px;">
+                      تذوب الحبيبات خلال ساعات مع أول رية، وتتنافر أيونات النترات (NO₃⁻) مع حبيبات التربة فتُغسل بعيداً عن الجذور.
+                  </p>
+              </div>
+          </div>
+
+          <input type="range" min="5" max="95" value="50" class="ba-slider-control" id="baSlider" aria-label="مقارنة قبل وبعد">
+      </div>
     </section>
+  </div>
 
-    <!-- إضافة رقم 1: رسم بياني تفاعلي للذوبان والغسيل -->
-    <section class="section" style="background-color: #FFFFFF;">
-        <div class="container">
-            <div class="section-title">
-                <h2>مقارنة بيانية تفاعلية: الذوبان وتسرب النترات</h2>
-                <p>اضغط على الأزرار للتبديل بين اختبار الذوبان في الماء (7 أيام) واختبار الغسيل في التربة (5 ريات).</p>
-            </div>
+  <section class="section" id="summary">
+    <h2 class="section-title">ملخص المقارنة للمزارع</h2>
 
-            <div class="chart-card">
-                <div class="chart-controls">
-                    <button class="chart-btn active" id="btnDissolution" onclick="drawChart('dissolution')">اختبار الذوبان في الماء (7 أيام)</button>
-                    <button class="chart-btn" id="btnLeaching" onclick="drawChart('leaching')">اختبار التسرب مع الري (5 ريات)</button>
-                </div>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>وجه المقارنة</th>
+                    <th>السماد التقليدي (Control)</th>
+                    <th>سماد Nitrate Buffer (مغلف 5%)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>سرعة الذوبان في الماء</strong></td>
+                    <td>سريع جداً (يذوب بالكامل خلال ساعات)</td>
+                    <td class="highlight-col">بطيء ومنتظم على مدار أسابيع</td>
+                </tr>
+                <tr>
+                    <td><strong>نسبة الفاقد بالغسيل (Leaching)</strong></td>
+                    <td>أكثر من 50% يُفقد أسفل منطقة الجذور</td>
+                    <td class="highlight-col">انخفاض متوقع في الفاقد بنسبة تصل إلى 76%</td>
+                </tr>
+                <tr>
+                    <td><strong>نمو المحصول (تجربة الفجل 4 أسابيع)</strong></td>
+                    <td>نمو طبيعي مع الحاجة لتكرار التسميد</td>
+                    <td class="highlight-col">نفس قوة النمو أو أفضل مع توفير السماد</td>
+                </tr>
+                <tr>
+                    <td><strong>طريقة التطبيق والاستخدام</strong></td>
+                    <td>نثر السماد العادي في التربة</td>
+                    <td class="highlight-col">خلط وتغليف الحبيبات قبل النثر (أوفر ولا يحتاج معدات إضافية)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+  </section>
 
-                <div class="chart-legend">
-                    <span><span class="legend-dot" style="background:#DC2626;"></span>السماد التقليدي (Control)</span>
-                    <span><span class="legend-dot" style="background:#1B4332;"></span>Nitrate Buffer (تغليف 5%)</span>
-                </div>
+  <footer>
+    <h3>مشروع Nitrate Buffer للأسمدة الذكية</h3>
+    <p>تقنية مبتكرة لتغليف الأسمدة النيتروجينية باستخدام مركبات Mg-Al LDH لحماية المياه الجوفية وزيادة إنتاجية المحاصيل.</p>
+    <div class="copyright">© 2026 جميع الحقوق محفوظة لفريق Nitrate Buffer</div>
+  </footer>
 
-                <canvas id="comparisonCanvas" width="800" height="320" style="width:100%; height:auto; display:block;"></canvas>
+  <script>
+    const slider = document.getElementById('baSlider');
+    const beforeBox = document.getElementById('baBefore');
 
-                <div class="chart-caption" id="chartCaption">
-                    في اختبار الذوبان بالماء: يذوب السماد التقليدي بالكامل خلال أول يومين، بينما يتحرر Nitrate Buffer (5%) تدريجياً على مدار 7 أيام.
-                </div>
-            </div>
-        </div>
-    </section>
+    slider.addEventListener('input', function () {
+        beforeBox.style.width = this.value + '%';
+    });
 
-    <!-- 3. النتائج والدراسات العلمية + إضافة رقم 5: بطاقة الأمان البيئي والزراعي -->
-    <section class="section">
-        <div class="container">
-            <div class="section-title">
-                <h2>النتائج والدراسات العلمية المرجعية</h2>
-                <p>أرقام وحقائق موثقة من الدراسات العلمية توضح حجم مشكلة هدر الأسمدة النيتروجينية وكفاءة الحل المقترح.</p>
-            </div>
+    function drawChart(mode) {
+        const canvas = document.getElementById('comparisonCanvas');
+        const ctx = canvas.getContext('2d');
+        const caption = document.getElementById('chartCaption');
+        const btnDis = document.getElementById('btnDissolution');
+        const btnLea = document.getElementById('btnLeaching');
 
-            <div class="results-grid">
-                <!-- الكارت الوحيد المكتوب عليه نتيجة متوقعة -->
-                <div class="result-card">
-                    <span class="expected-badge">نتيجة متوقعة (Expected Result)</span>
-                    <span class="stat-number">حتى 76%</span>
-                    <h3>تقليل تسرب النترات في التربة</h3>
-                    <p>بناءً على الدراسات المرجعية على التربة الجيرية، يُتوقع أن يقلل غلاف Mg–Al LDH فقدان النترات مع مياه الري بنسبة تصل إلى 76% ويرفع كفاءة امتصاص النبات للنيتروجين.</p>
-                </div>
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-                <!-- كارت عادي بدون كلمة متوقع -->
-                <div class="result-card">
-                    <span class="stat-number">آلية الحاجز الفيزيائي</span>
-                    <h3>تنظيم الذوبان بذكاء</h3>
-                    <p>سعة التخزين الأيوني للـ LDH تبلغ 1.9 mmol NO₃⁻/g (ما يعادل ~1% من نترات الحبيبة عند تغليف 5%)، لذا يعمل الغلاف كحاجز فيزيائي يبطئ ذوبان الحبيبة تدريجياً.</p>
-                </div>
+        let labels, controlData, bufferData;
 
-                <!-- كارت دراسة البرلس 2021 -->
-                <div class="result-card">
-                    <span class="stat-number">43.9%</span>
-                    <h3>تلوث بحيرة البرلس (دراسة 2021)</h3>
-                    <p>أثبتت دراسة علمية أُجريت عام <strong>2021</strong> أن <strong>43.9%</strong> من تلوث النيتروجين في بحيرة البرلس ناتج عن الصرف الزراعي، مما يهدد الثروة السمكية وجودة المياه.</p>
-                </div>
-
-                <!-- كارت دراسة 2010 والخسائر السنوية 200 مليار دولار -->
-                <div class="result-card">
-                    <span class="stat-number">73 من 171 Tg</span>
-                    <h3>هدر الأسمدة والخسائر العالمية (دراسة 2010)</h3>
-                    <p>أثبتت دراسة عام <strong>2010</strong> أنه من أصل <strong>171 تيراجرام</strong> من الأسمدة النيتروجينية المستخدمة، لم تستفد التربة والمحاصيل سوى بـ <strong>73 تيراجرام</strong> فقط، وتتسبب هذه الخسائر في أضرار اقتصادية وبيئية تتجاوز <strong>200 مليار دولار</strong> سنوياً عالمياً.</p>
-                </div>
-            </div>
-
-            <!-- إضافة رقم 5: بطاقة الأمان البيئي والزراعي -->
-            <div class="safety-banner">
-                <h3>🛡️ أمان تام لأرضك ومحصولك ومياه الري</h3>
-                <div class="safety-items">
-                    <div class="safety-item">
-                        <strong>معادن طبيعية 100%</strong>
-                        <span>يتكون الغلاف من أملاح المغنيسيوم والألومنيوم الآمنة والخالية من أي بوليمرات بلاستيكية ضارة.</span>
-                    </div>
-                    <div class="safety-item">
-                        <strong>لا يرفع ملوحة التربة</strong>
-                        <span>نسبة الإضافة 5% فقط لا تؤثر سلباً على درجة حموضة التربة (pH) أو خصوبتها على المدى الطويل.</span>
-                    </div>
-                    <div class="safety-item">
-                        <strong>حماية الترع والمصارف</strong>
-                        <span>يمنع وصول النترات الزائدة للمصارف الزراعية، مما يحمي الأسماك والمياه الجوفية من التلوث.</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 4. أداة مقارنة تفاعلية -->
-    <section class="section" style="background-color: #FFFFFF;">
-        <div class="container">
-            <div class="section-title">
-                <h2>مقارنة تفاعلية: قبل وبعد استخدام Nitrate Buffer</h2>
-                <p>اسحب المؤشر يميناً ويساراً لمقارنة سلوك السماد التقليدي مقابل السماد المغلف بنسبة 5%.</p>
-            </div>
-
-            <div class="comparison-wrapper">
-                <div class="ba-container" id="baContainer">
-                    <div class="ba-image ba-after">
-                        <span class="ba-badge badge-after">مع Nitrate Buffer (مغلف 5%)</span>
-                        <h3>إطلاق بطيء ومتحكم به (Slow Release)</h3>
-                        <p style="max-width: 400px; margin-top: 10px;">
-                            غلاف Mg–Al LDH بسمك 50 ميكرومتر يحمي الحبيبة، فيبقى النيتروجين في منطقة الجذور ويستفيد منه المحصول بالكامل.
-                        </p>
-                    </div>
-
-                    <div class="ba-image ba-before" id="baBefore">
-                        <span class="ba-badge badge-before">السماد التقليدي (Control)</span>
-                        <h3>ذوبان سريع وفقدان أكثر من 50%</h3>
-                        <p style="max-width: 380px; margin-top: 10px;">
-                            تذوب الحبيبات خلال ساعات مع أول رية، وتتنافر أيونات النترات (NO₃⁻) مع حبيبات التربة فتُغسل بعيداً عن الجذور.
-                        </p>
-                    </div>
-                </div>
-
-                <input type="range" min="5" max="95" value="50" class="ba-slider-control" id="baSlider" aria-label="مقارنة قبل وبعد">
-            </div>
-        </div>
-    </section>
-
-    <!-- 5. جدول المقارنة الشامل -->
-    <section class="section">
-        <div class="container">
-            <div class="section-title">
-                <h2>ملخص المقارنة للمزارع</h2>
-            </div>
-
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>وجه المقارنة</th>
-                            <th>السماد التقليدي (Control)</th>
-                            <th>سماد Nitrate Buffer (مغلف 5%)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>سرعة الذوبان في الماء</strong></td>
-                            <td>سريع جداً (يذوب بالكامل خلال ساعات)</td>
-                            <td class="highlight-col">بطيء ومنتظم على مدار أسابيع</td>
-                        </tr>
-                        <tr>
-                            <td><strong>نسبة الفاقد بالغسيل (Leaching)</strong></td>
-                            <td>أكثر من 50% يُفقد أسفل منطقة الجذور</td>
-                            <td class="highlight-col">انخفاض متوقع في الفاقد بنسبة تصل إلى 76%</td>
-                        </tr>
-                        <tr>
-                            <td><strong>نمو المحصول (تجربة الفجل 4 أسابيع)</strong></td>
-                            <td>نمو طبيعي مع الحاجة لتكرار التسميد</td>
-                            <td class="highlight-col">نفس قوة النمو أو أفضل مع توفير السماد</td>
-                        </tr>
-                        <tr>
-                            <td><strong>طريقة التطبيق والاستخدام</strong></td>
-                            <td>نثر السماد العادي في التربة</td>
-                            <td class="highlight-col">خلط وتغليف الحبيبات قبل النثر (أوفر ولا يحتاج معدات إضافية)</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </section>
-
-    <footer class="footer">
-        <div class="container">
-            <p><strong>Nitrate Buffer</strong> — مشروع حلول التسميد المستدام وتقليل تلوث النترات | فريق البحث العلمي</p>
-        </div>
-    </footer>
-
-    <script>
-        // Before & After Slider
-        const slider = document.getElementById('baSlider');
-        const beforeBox = document.getElementById('baBefore');
-
-        slider.addEventListener('input', function () {
-            beforeBox.style.width = this.value + '%';
-        });
-
-        // Interactive Comparison Chart (Canvas)
-        function drawChart(mode) {
-            const canvas = document.getElementById('comparisonCanvas');
-            const ctx = canvas.getContext('2d');
-            const caption = document.getElementById('chartCaption');
-            const btnDis = document.getElementById('btnDissolution');
-            const btnLea = document.getElementById('btnLeaching');
-
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            let labels, controlData, bufferData, yAxisTitle;
-
-            if (mode === 'dissolution') {
-                btnDis.classList.add('active');
-                btnLea.classList.remove('active');
-                labels = ['اليوم 1', 'اليوم 2', 'اليوم 3', 'اليوم 4', 'اليوم 5', 'اليوم 6', 'اليوم 7'];
-                controlData = [85, 98, 100, 100, 100, 100, 100];
-                bufferData = [18, 32, 46, 60, 74, 86, 95];
-                yAxisTitle = 'نسبة تحرر النترات (%)';
-                caption.textContent = 'في اختبار الذوبان بالماء: يذوب السماد التقليدي بالكامل خلال أول يومين، بينما يتحرر Nitrate Buffer (5%) تدريجياً على مدار 7 أيام.';
-            } else {
-                btnLea.classList.add('active');
-                btnDis.classList.remove('active');
-                labels = ['الرية 1', 'الرية 2', 'الرية 3', 'الرية 4', 'الرية 5'];
-                controlData = [35, 52, 60, 64, 65];
-                bufferData = [6, 10, 13, 15, 16];
-                yAxisTitle = 'النترات المفقودة بالغسيل (%)';
-                caption.textContent = 'في اختبار عمود التربة (5 ريات): ينخفض الفاقد المتراكم للنترات أسفل الجذور بنسبة متوقعة تصل إلى 76% مقارنة بالسماد العادي.';
-            }
-
-            const padLeft = 65, padRight = 35, padTop = 30, padBottom = 45;
-            const w = canvas.width - padLeft - padRight;
-            const h = canvas.height - padTop - padBottom;
-
-            // Grid lines & Y labels
-            ctx.strokeStyle = '#E2E8F0';
-            ctx.fillStyle = '#64748B';
-            ctx.font = 'bold 13px Cairo, sans-serif';
-            ctx.textAlign = 'right';
-
-            for (let i = 0; i <= 5; i++) {
-                const val = i * 20;
-                const y = padTop + h - (val / 100) * h;
-                ctx.beginPath();
-                ctx.moveTo(padLeft, y);
-                ctx.lineTo(padLeft + w, y);
-                ctx.stroke();
-                ctx.fillText(val + '%', padLeft - 10, y + 4);
-            }
-
-            // X labels
-            ctx.textAlign = 'center';
-            const stepX = w / (labels.length - 1);
-            labels.forEach((lbl, idx) => {
-                const x = padLeft + idx * stepX;
-                ctx.fillText(lbl, x, padTop + h + 28);
-            });
-
-            // Helper to draw smooth line + points
-            function plotLine(data, color) {
-                ctx.strokeStyle = color;
-                ctx.lineWidth = 4;
-                ctx.beginPath();
-                data.forEach((val, idx) => {
-                    const x = padLeft + idx * stepX;
-                    const y = padTop + h - (val / 100) * h;
-                    if (idx === 0) ctx.moveTo(x, y);
-                    else ctx.lineTo(x, y);
-                });
-                ctx.stroke();
-
-                data.forEach((val, idx) => {
-                    const x = padLeft + idx * stepX;
-                    const y = padTop + h - (val / 100) * h;
-                    ctx.fillStyle = color;
-                    ctx.beginPath();
-                    ctx.arc(x, y, 6, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.fillStyle = '#FFFFFF';
-                    ctx.beginPath();
-                    ctx.arc(x, y, 2.5, 0, Math.PI * 2);
-                    ctx.fill();
-                });
-            }
-
-            plotLine(controlData, '#DC2626');
-            plotLine(bufferData, '#1B4332');
+        if (mode === 'dissolution') {
+            btnDis.classList.add('active');
+            btnLea.classList.remove('active');
+            labels = ['اليوم 1', 'اليوم 2', 'اليوم 3', 'اليوم 4', 'اليوم 5', 'اليوم 6', 'اليوم 7'];
+            controlData = [85, 98, 100, 100, 100, 100, 100];
+            bufferData = [18, 32, 46, 60, 74, 86, 95];
+            caption.textContent = 'في اختبار الذوبان بالماء: يذوب السماد التقليدي بالكامل خلال أول يومين، بينما يتحرر Nitrate Buffer (5%) تدريجياً على مدار 7 أيام.';
+        } else {
+            btnLea.classList.add('active');
+            btnDis.classList.remove('active');
+            labels = ['الرية 1', 'الرية 2', 'الرية 3', 'الرية 4', 'الرية 5'];
+            controlData = [35, 52, 60, 64, 65];
+            bufferData = [6, 10, 13, 15, 16];
+            caption.textContent = 'في اختبار عمود التربة (5 ريات): ينخفض الفاقد المتراكم للنترات أسفل الجذور بنسبة متوقعة تصل إلى 76% مقارنة بالسماد العادي.';
         }
 
-        // Initial render
-        drawChart('dissolution');
-    </script>
+        const padLeft = 65, padRight = 35, padTop = 30, padBottom = 45;
+        const w = canvas.width - padLeft - padRight;
+        const h = canvas.height - padTop - padBottom;
 
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.fillStyle = '#64748B';
+        ctx.font = 'bold 13px Cairo, sans-serif';
+        ctx.textAlign = 'right';
+
+        for (let i = 0; i <= 5; i++) {
+            const val = i * 20;
+            const y = padTop + h - (val / 100) * h;
+            ctx.beginPath();
+            ctx.moveTo(padLeft, y);
+            ctx.lineTo(padLeft + w, y);
+            ctx.stroke();
+            ctx.fillText(val + '%', padLeft - 10, y + 4);
+        }
+
+        ctx.textAlign = 'center';
+        const stepX = w / (labels.length - 1);
+        labels.forEach((lbl, idx) => {
+            const x = padLeft + idx * stepX;
+            ctx.fillText(lbl, x, padTop + h + 28);
+        });
+
+        function plotLine(data, color) {
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            data.forEach((val, idx) => {
+                const x = padLeft + idx * stepX;
+                const y = padTop + h - (val / 100) * h;
+                if (idx === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+
+            data.forEach((val, idx) => {
+                const x = padLeft + idx * stepX;
+                const y = padTop + h - (val / 100) * h;
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.arc(x, y, 6, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#FFFFFF';
+                ctx.beginPath();
+                ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        }
+
+        plotLine(controlData, '#DC2626');
+        plotLine(bufferData, '#1B4332');
+    }
+
+    drawChart('dissolution');
+  </script>
+
+  <script>
+    window.ASSISTANT_CONFIG = {
+      self: 'prototype.html',
+      topic: 'متخصص في التجارب المعملية والنتائج',
+      scope: 'التجارب والبروتوتايب',
+      chips: ['خطوات التجهيز', 'التركيز الموصى به', 'التكلفة', 'نسبة 76%'],
+      intents: [
+        { keys: ['تحضير', 'تجهيز', 'خطوات', 'معمل', 'ترسيب', 'محلول', 'كلوريد'],
+          answer: 'التجهيز على 4 خطوات: 1) محاليل كلوريد المغنيسيوم (21 جم) وكلوريد الألومنيوم (6.3 جم) في 100 مل ماء مقطر مع ضبط القلوية بـ NaOH. 2) تعتيق حراري 24 ساعة على 65 درجة. 3) غسيل حتى pH 7-8 وتجفيف على 70 درجة من غير تكليس. 4) خلط KNO3 بمسحوق LDH وتغليفه بنسبة 5%.',
+          link: ['#prep', 'شوف خطوات التجهيز'],
+          next: ['التركيز الموصى به', 'الفرق بين الطريقتين'] },
+        { keys: ['تعتيق', 'حراري', 'حمام', 'ساعه'],
+          answer: 'التعتيق بيتم في حمام مائي دافئ على 65 درجة لمدة 24 ساعة، عشان الطبقات تترتب وتقدر تنظم حركة أيونات النترات.',
+          link: ['#prep', 'شوف خطوات التجهيز'] },
+        { keys: ['موصي', 'افضل', 'انسب', 'اختار', 'تركيز', 'نسبه'],
+          answer: 'التغليف بنسبة 5% هو الموصى به في خطتنا: 50 جم LDH لكل كجم سماد، بسمك غلاف حوالي 50 ميكرون، وأفضل توازن بين السعر والكفاءة.',
+          more: 'نسبة 2% حمايتها مش كافية ومش بتصمد 5 ريات، ونسبة 10% تكلفتها عالية وإطلاقها ممكن يبقى أبطأ من حاجة المحصول.',
+          link: ['#plan', 'شوف خطة الاختبارات'],
+          next: ['التكلفة', 'نسبة 76%'] },
+        { keys: ['تكلفه', 'سعر', 'دولار', 'فلوس', 'بكام', 'غالي'],
+          answer: 'التكلفة المضافة للفدان حسب خطتنا: تغليف 2% بين 20 و32 دولار، وتغليف 5% بين 50 و80 دولار، وتغليف 10% بين 100 و160 دولار.',
+          link: ['#plan', 'شوف خطة الاختبارات'] },
+        { keys: ['76', 'تسرب', 'غسيل', 'فاقد', 'نترات', 'متوقع'],
+          answer: 'النتيجة المتوقعة تقليل تسرب النترات بنسبة تصل إلى 76%، بناء على دراسات مرجعية على التربة الجيرية. دي نتيجة متوقعة مش نهائية.',
+          link: ['#results', 'شوف النتائج'] },
+        { keys: ['رسم', 'منحني', 'بياني', 'ذوبان', 'خط'],
+          answer: 'الرسم بيقارن السماد التقليدي بسمادنا المغلف 5%. في الذوبان بالماء 7 أيام التقليدي بيذوب خلال أول يومين، وسمادنا بيتحرر تدريجياً. وفي اختبار 5 ريات بتشوف الفاقد المتراكم.',
+          link: ['#chart', 'شوف الرسم'] },
+        { keys: ['قبل', 'بعد', 'مؤشر', 'اسحب', 'سلايدر'],
+          answer: 'اسحب المؤشر في أداة قبل وبعد عشان تقارن بين السماد التقليدي اللي بيذوب بسرعة والسماد المغلف 5%.',
+          link: ['#ba', 'روح لأداة المقارنة'] },
+        { keys: ['امان', 'ضرر', 'ملوحه', 'طبيعي', 'بلاستيك', 'خطر'],
+          answer: 'الغلاف من أملاح المغنيسيوم والألومنيوم من غير بوليمرات بلاستيكية، ونسبة الإضافة 5% مبتأثرش على حموضة التربة أو خصوبتها حسب خطتنا.',
+          link: ['#results', 'شوف قسم الأمان'] },
+        { keys: ['برلس', 'بحيره', 'صرف', '43'],
+          answer: 'دراسة سنة 2021 بتقول إن 43.9% من تلوث النيتروجين في بحيرة البرلس ناتج عن الصرف الزراعي.',
+          link: ['#results', 'شوف الدراسات'] },
+        { keys: ['2010', 'تيراجرام', 'مليار', 'خسائر', 'دراسه'],
+          answer: 'دراسة سنة 2010 بتقول إن من 171 تيراجرام أسمدة نيتروجينية مستخدمة، المحاصيل استفادت بـ 73 بس، والخسائر بتتعدى 200 مليار دولار سنوياً عالمياً.',
+          link: ['#results', 'شوف الدراسات'] },
+        { keys: ['رحله', 'حبيبه', 'مراحل', 'موسم'],
+          answer: 'رحلة الحبيبة: نثر الحبيبات المغلفة، وأول رية بيشتغل الحاجز الفيزيائي، وبعدين تغذية مستمرة للجذور على 5 ريات، وفي نهاية الموسم الغلاف بيتحلل لمعادن طبيعية.',
+          link: ['#journey', 'شوف الرحلة'] },
+        { keys: ['نثر', 'خلط', 'طريقه', 'مباشر', 'كميه', 'فرق'],
+          answer: 'طريقتنا إننا بنخلط ونغلف حبيبات السماد بـ LDH قبل النثر: 50 جم بس لكل كجم. الطريقة التانية نثر LDH على التربة بعد التسميد، وبتحتاج كميات ضخمة ومجهود إضافي وحماية مش متساوية.',
+          link: ['#prep', 'شوف المقارنة'] },
+        { keys: ['سعه', 'تخزين', 'mmol', 'حاجز', 'ldh'],
+          answer: 'سعة التخزين الأيوني للـ LDH 1.9 mmol NO3 لكل جرام، وده بيخليه يشتغل كحاجز فيزيائي يبطئ ذوبان الحبيبة تدريجياً.',
+          link: ['#results', 'شوف النتائج'] },
+        { keys: ['فجل', 'نمو', 'زراعه', 'ملخص', 'جدول'],
+          answer: 'خطتنا فيها زراعة الفجل 4 أسابيع كاختبار نمو. ملخص المقارنة كله في الجدول اللي تحت.',
+          link: ['#summary', 'شوف الجدول'] }
+      ]
+    };
+  </script>
+  <script src="assistant.js"></script>
 </body>
 </html>
