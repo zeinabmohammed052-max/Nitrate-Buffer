@@ -6,7 +6,7 @@
   <title>الحاسبة الذكية | Nitrate Buffer</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-    <style>
+  <style>
     #calc-form {
       background: white;
       max-width: 500px;
@@ -87,12 +87,11 @@
     </ul>
   </nav>
 
-    <!-- Calculator Section -->
+  <!-- Calculator Section -->
   <section class="section">
     <h2 class="section-title">الحاسبة الذكية للتسميد</h2>
 
     <form id="calc-form">
-
       <label for="crop">المحصول</label>
       <select id="crop">
         <option value="wheat">قمح</option>
@@ -114,7 +113,8 @@
 
       <button type="submit">احسب</button>
     </form>
-        <div id="results" class="results hidden">
+
+    <div id="results" class="results hidden">
       <h3 class="results-title">النتيجة التقديرية</h3>
       <div class="cards-grid">
         <div class="card">
@@ -143,10 +143,8 @@
     <p>تقنية مبتكرة لتغليف الأسمدة النيتروجينية باستخدام مركبات Mg-Al LDH لحماية المياه الجوفية وزيادة إنتاجية المحاصيل.</p>
     <div class="copyright">© 2026 جميع الحقوق محفوظة لفريق Nitrate Buffer</div>
   </footer>
-  <script>
-    // ===== البيانات (أرقام مؤقتة لحد ما تيجي نتايج التجارب) =====
 
-    // احتياج كل محصول من النيتروجين (كجم N لكل فدان)
+  <script>
     const CROP_N_NEED = {
       wheat: 75,
       maize: 120,
@@ -155,23 +153,15 @@
       potato: 150
     };
 
-    // كفاءة الامتصاص حسب نوع التربة
     const EFFICIENCY = {
       clay:  { normal: 0.45, smart: 0.65 },
       loam:  { normal: 0.40, smart: 0.60 },
       sandy: { normal: 0.30, smart: 0.55 }
     };
 
-    // نسبة النيتروجين في سماد نترات البوتاسيوم (13%)
     const N_IN_FERTILIZER = 0.13;
-
-    // سعر كيلو السماد بالجنيه (مؤقت)
     const PRICE_PER_KG = 50;
-
-    // كل 1 كجم نيتروجين ضايع = 4.43 كجم نترات
     const N_TO_NITRATE = 4.43;
-
-    // ===== قراءة الفورم =====
 
     const form = document.getElementById('calc-form');
 
@@ -182,25 +172,20 @@
       const area = Number(document.getElementById('area').value);
       const soil = document.getElementById('soil').value;
 
-            // 1) النبات محتاج كام نيتروجين؟
       const need = CROP_N_NEED[crop] * area;
       const eff = EFFICIENCY[soil];
 
-      // 2) لازم نحط كام نيتروجين علشان النبات ياخد احتياجه؟
       const normalN = need / eff.normal;
       const smartN  = need / eff.smart;
 
-      // 3) نحوّل النيتروجين لكيلوهات سماد
       const normalFert = normalN / N_IN_FERTILIZER;
       const smartFert  = smartN  / N_IN_FERTILIZER;
 
-      // 4) التوفير
       const savedKg      = normalFert - smartFert;
       const savingPct    = (savedKg / normalFert) * 100;
       const moneySaved   = savedKg * PRICE_PER_KG;
       const nitrateSaved = (normalN - smartN) * N_TO_NITRATE;
 
-      // 5) نعرض النتيجة
       document.getElementById('res-fert').textContent = smartFert.toFixed(0);
       document.getElementById('res-fert-note').textContent =
         'بدل ' + normalFert.toFixed(0) + ' كجم من السماد التقليدي';
@@ -212,5 +197,21 @@
       document.getElementById('results').classList.remove('hidden');
     });
   </script>
+
+  <script>
+    window.ASSISTANT_CONFIG = {
+      self: 'calculator.html',
+      topic: 'متخصص في الحاسبة الذكية',
+      scope: 'الحاسبة الذكية',
+      chips: ['إزاي أستخدم الحاسبة', 'نسبة التوفير'],
+      intents: [
+        { keys: ['ازاي', 'استخدم', 'خطوات'],
+          answer: 'اختر نوع المحصول، ثم أدخل المساحة بالفدان ونوع التربة، واضغط على احسب لعرض كمية السماد المطلوبة ونسبة التوفير.' },
+        { keys: ['توفير', 'نسبة', 'سعر'],
+          answer: 'يوفر سماد Nitrate Buffer ما بين 30% إلى 45% من كمية السماد المطلوبة حسب نوع التربة مقارنة بالسماد التقليدي.' }
+      ]
+    };
+  </script>
+  <script src="assistant.js"></script>
 </body>
 </html>

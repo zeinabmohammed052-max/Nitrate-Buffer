@@ -1,12 +1,12 @@
-@import url('https://googleapis.com');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
 
 :root {
-  --primary: #1B4332;      /* الأخضر الزرعي العميق */
-  --secondary: #0077B6;    /* الأزرق المائي */
-  --accent: #40916C;       /* الأخضر الحيوي */
-  --bg-light: #F8FAFC;     /* الخلفية */
-  --text-dark: #1E293B;    /* لون الكلام الأساسي */
-  --text-muted: #475569;   /* لون الكلام الفرعي */
+  --primary: #1B4332;
+  --secondary: #0077B6;
+  --accent: #40916C;
+  --bg-light: #F8FAFC;
+  --text-dark: #1E293B;
+  --text-muted: #475569;
 }
 
 * {
@@ -16,6 +16,8 @@
   font-family: 'Cairo', sans-serif;
 }
 
+html { scroll-behavior: smooth; }
+
 body {
   background-color: var(--bg-light);
   color: var(--text-dark);
@@ -23,6 +25,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  line-height: 1.7;
 }
 
 /* Navbar */
@@ -77,6 +80,9 @@ body {
   padding: 5rem 5%;
 }
 
+.hero.compact { padding: 3.5rem 5%; }
+.hero.compact h1 { font-size: 2.2rem; }
+
 .badge {
   background: rgba(255, 255, 255, 0.15);
   padding: 0.4rem 1rem;
@@ -112,6 +118,7 @@ body {
   font-weight: 700;
   text-decoration: none;
   transition: 0.3s;
+  display: inline-block;
 }
 
 .btn-white {
@@ -135,10 +142,17 @@ body {
 
 /* Sections & Cards */
 .section {
+  width: 100%;
   padding: 4rem 5%;
   max-width: 1200px;
   margin: 0 auto;
   flex-grow: 1;
+  scroll-margin-top: 80px;
+}
+
+.band {
+  background: white;
+  width: 100%;
 }
 
 .section-title {
@@ -146,6 +160,13 @@ body {
   color: var(--primary);
   font-size: 1.8rem;
   margin-bottom: 2.5rem;
+}
+
+.section-sub {
+  text-align: center;
+  color: var(--text-muted);
+  max-width: 680px;
+  margin: -1.8rem auto 2.5rem;
 }
 
 .cards-grid {
@@ -204,4 +225,17 @@ footer p {
   border-top: 1px solid rgba(255,255,255,0.1);
   padding-top: 1rem;
   font-size: 0.8rem;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .navbar { flex-direction: column; gap: 0.6rem; }
+  .nav-links { flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+  .hero { padding: 3.5rem 5%; }
+  .hero h1, .hero.compact h1 { font-size: 1.6rem; }
+  .section { padding: 3rem 5%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
