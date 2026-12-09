@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التجارب والبروتوتايب | Nitrate Buffer</title>
+    
+    <!-- خط Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- ربط ملف التنسيق المشترك للمشروع -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --primary-green: #1B4332;
+            --secondary-blue: #0077B6;
+            --accent-green: #40916C;
+            --bg-light: #F8FAFC;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --white: #FFFFFF;
+            --border-color: #E2E8F0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+        .navbar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary-green); text-decoration: none; }
+        .logo span { color: var(--secondary-blue); }
+        .nav-links { list-style: none; display: flex; gap: 20px; flex-wrap: wrap; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; padding: 8px 14px; border-radius: 8px; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { background-color: var(--primary-green); color: var(--white); }
+
+        /* Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-green) 0%, #2D6A4F 100%);
+            color: var(--white);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--secondary-blue);
+        }
+        .page-header h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; }
+        .page-header p { font-size: 1.1rem; max-width: 780px; margin: 0 auto; opacity: 0.92; }
+
+        .section { padding: 60px 0; }
+        .section-title { text-align: center; margin-bottom: 45px; }
+        .section-title h2 { font-size: 1.9rem; color: var(--primary-green); font-weight: 800; margin-bottom: 10px; }
+        .section-title p { color: var(--text-muted); max-width: 680px; margin: 0 auto; }
+
+        /* Lab Preparation Steps */
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+        .step-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            border-top: 4px solid var(--accent-green);
+            transition: transform 0.3s ease;
+        }
+        .step-card:hover { transform: translateY(-5px); }
+        .step-number {
+            background-color: var(--primary-green);
+            color: var(--white);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+        .step-card h3 { color: var(--primary-green); font-size: 1.2rem; margin-bottom: 10px; }
+        .step-card p { font-size: 0.95rem; color: var(--text-muted); }
+        .chem-badge {
+            display: inline-block;
+            background: #E0F2FE;
+            color: var(--secondary-blue);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+            direction: ltr;
+        }
+
+        /* Coating Method Alert Box */
+        .method-callout {
+            background-color: #ECFDF5;
+            border: 2px solid var(--accent-green);
+            border-right: 8px solid var(--primary-green);
+            border-radius: 14px;
+            padding: 22px 28px;
+            margin-top: 35px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .method-callout h4 {
+            color: var(--primary-green);
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+        .method-callout p {
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+
+        /* 4-Column Test Plan Grid (Control, 2%, 5%, 10%) */
+        .test-plan-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .plan-col {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 25px 20px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease;
+        }
+        .plan-col:hover { transform: translateY(-5px); }
+        .plan-col.recommended {
+            border: 2px solid var(--accent-green);
+            background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 35%);
+            position: relative;
+        }
+        .rec-ribbon {
+            background-color: var(--accent-green);
+            color: var(--white);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .plan-col h3 {
+            font-size: 1.35rem;
+            color: var(--primary-green);
+            margin-bottom: 6px;
+        }
+        .plan-col .subtitle {
+            font-size: 0.9rem;
+            color: var(--secondary-blue);
+            font-weight: 700;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .plan-details {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        .plan-details li {
+            font-size: 0.92rem;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+            padding-right: 14px;
+            position: relative;
+        }
+        .plan-details li::before {
+            content: "•";
+            color: var(--accent-green);
+            font-weight: bold;
+            position: absolute;
+            right: 0;
+        }
+        .plan-verdict {
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+        .verdict-bad { background: #FEE2E2; color: #991B1B; }
+        .verdict-neutral { background: #F1F5F9; color: var(--text-muted); }
+        .verdict-best { background: var(--primary-green); color: var(--white); }
+
+        /* Results & Studies Cards */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .result-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 25px;
+            border-right: 5px solid var(--secondary-blue);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            position: relative;
+        }
+        .expected-badge {
+            display: inline-block;
+            background-color: #FEF3C7;
+            color: #92400E;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+        .result-card h3 {
+            color: var(--primary-green);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        .result-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .stat-number {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--secondary-blue);
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        /* Before & After Slider */
+        .comparison-wrapper {
+            background: var(--white);
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        .ba-container {
+            position: relative;
+            width: 100%;
+            height: 340px;
+            border-radius: 12px;
+            overflow: hidden;
+            user-select: none;
+            border: 2px solid var(--primary-green);
+        }
+        .ba-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            text-align: center;
+        }
+        .ba-after { background: linear-gradient(135deg, #D8F3DC 0%, #95D5B2 100%); color: var(--primary-green); }
+        .ba-before {
+            background: linear-gradient(135deg, #FDE68A 0%, #FCA5A5 100%);
+            color: #7F1D1D;
+            width: 50%;
+            overflow: hidden;
+            border-left: 4px solid var(--white);
+            z-index: 2;
+        }
+        .ba-badge { position: absolute; top: 15px; padding: 6px 14px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; z-index: 3; }
+        .badge-before { left: 15px; background: #DC2626; color: var(--white); }
+        .badge-after { right: 15px; background: var(--primary-green); color: var(--white); }
+        .ba-slider-control { width: 100%; margin-top: 20px; cursor: ew-resize; accent-color: var(--primary-green); }
+
+        /* Comparison Table */
+        .table-responsive { overflow-x: auto; background: var(--white); border-radius: 14px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); }
+        table { width: 100%; border-collapse: collapse; text-align: right; }
+        thead { background-color: var(--primary-green); color: var(--white); }
+        th, td { padding: 16px 20px; border-bottom: 1px solid var(--border-color); }
+        .highlight-col { background-color: #ECFDF5; font-weight: 700; color: var(--primary-green); }
+
+        /* Footer */
+        .footer { background-color: var(--primary-green); color: var(--white); padding: 35px 0; text-align: center; margin-top: 40px; }
+
+        @media (max-width: 992px) {
+            .test-plan-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .test-plan-grid { grid-template-columns: 1fr; }
+            .page-header h1 { font-size: 1.7rem; }
+            .ba-container { height: 280px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">🌱 Nitrate <span>Buffer</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="calculator.html">الحاسبة الذكية</a></li>
+                <li><a href="simulator.html">محاكي الإطلاق</a></li>
+                <li><a href="prototype.html" class="active">التجارب والبروتوتايب</a></li>
+                <li><a href="guide.html">دليل المزارع</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>كيف يعمل Nitrate Buffer والنتائج العلمية</h1>
+            <p>تعرف على طريقة تجهيز طبقة الحماية Mg₄Al–Cl LDH، ومقارنة التركيزات المختلفة لضمان بقاء السماد في أرضك وتقليل الفاقد مع الري.</p>
+        </div>
+    </header>
+
+    <!-- 1. خطوات تحضير البروتوتايب -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>خطوات تجهيز طبقة الحماية في المعمل</h2>
+                <p>نستخدم معادن آمنة وبسيطة (المغنيسيوم والألومنيوم بنسبة 4:1) لتكوين غلاف رقيق يحمي حبيبات السماد من الذوبان السريع.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>تحضير المحاليل والترسيب</h3>
+                    <p>إذابة <strong>21 جم</strong> من كلوريد المغنيسيوم و <strong>6.3 جم</strong> من كلوريد الألومنيوم في 100 مل ماء مقطر خالي من CO₂، والتنقيط مع ضبط القلوية باستخدام NaOH (2M).</p>
+                    <span class="chem-badge">Mg:Al (4:1) | pH ≈ 10</span>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>التعتيق الحراري (Aging)</h3>
+                    <p>ترك الراسب في حمام مائي دافئ لمدة 24 ساعة حتى تترتب الطبقات الموجبة القادرة على تنظيم حركة أيونات النترات.</p>
+                    <span class="chem-badge">65 °C for 24 Hours</span>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>الغسيل والتجفيف</h3>
+                    <p>غسل المادة بالماء المقطر حتى التعادل ثم تجفيفها بدون حرق (بدون تكليس) للحفاظ على قدرتها الطبيعية على التبادل الأيوني في التربة.</p>
+                    <span class="chem-badge">pH 7–8 | Dry at 70 °C</span>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>خلط وتغليف حبيبات السماد</h3>
+                    <p>خلط حبيبات نترات البوتاسيوم (KNO₃) وتغليفها بمسحوق LDH مباشرة؛ حيث تعطي نسبة <strong>5%</strong> غلافاً متوازناً بسمك ~50 ميكرومتر.</p>
+                    <span class="chem-badge">5% Coating (~50 µm)</span>
+                </div>
+            </div>
+
+            <!-- تنبيه طريقة التغليف والخلط الموفرة -->
+            <div class="method-callout">
+                <h4>💡 تنبيه هام للمزارع: التغليف بالخلط المباشر (أوفر وأكثر كفاءة)</h4>
+                <p>
+                    تعتمد تقنية <strong>Nitrate Buffer</strong> على <strong>خلط وتغليف حبيبات السماد بمادة الـ LDH مسبقاً قبل النثر</strong>، وليس نثر المادة على التربة بعد التسميد؛ لأن تغليف الحبيبة نفسها يحميها مباشرة من الذوبان السريع مع المياه، مما يقلل الكمية المطلوبة من المادة ويوفر التكلفة بشكل كبير مقارنة بخلطها مع التربة بالكامل.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. خطة الاختبارات (Test Plan) بأربع أعمدة: Control, 2%, 5%, 10% -->
+    <section class="section" style="background-color: #FFFFFF;">
+        <div class="container">
+            <div class="section-title">
+                <h2>خطة الاختبارات والمقارنة (Test Plan)</h2>
+                <p>مقارنة بين 4 معاملات مختلفة (ذوبان في الماء 7 أيام، 5 ريات في عمود تربة، وزراعة الفجل 4 أسابيع) لتحديد أنسب تركيز للمزارع.</p>
+            </div>
+
+            <div class="test-plan-grid">
+                <!-- العمود الأول: Control -->
+                <div class="plan-col">
+                    <div>
+                        <h3>Control</h3>
+                        <div class="subtitle">سماد عادي بدون تغليف (0%)</div>
+                        <ul class="plan-details">
+                            <li><strong>كمية الـ LDH:</strong> 0 جم / كجم سماد</li>
+                            <li><strong>سرعة الذوبان:</strong> يذوب بالكامل خلال ساعات من أول رية.</li>
+                            <li><strong>الفاقد مع الري:</strong> يُفقد أكثر من 50% من النترات أسفل الجذور.</li>
+                            <li><strong>التكلفة المضافة:</strong> $0 (لكن خسارة كبيرة في السماد المهدر).</li>
+                        </ul>
+                    </div>
+                    <div class="plan-verdict verdict-bad">هدر مرتفع للسماد وتلوث للمصارف</div>
+                </div>
+
+                <!-- العمود الثاني: 2% -->
+                <div class="plan-col">
+                    <div>
+                        <h3>تغليف 2%</h3>
+                        <div class="subtitle">طبقة حماية خفيفة</div>
+                        <ul class="plan-details">
+                            <li><strong>كمية الـ LDH:</strong> 20 جم / كجم سماد</li>
+                            <li><strong>سرعة الذوبان:</strong> يبطئ الذوبان بشكل طفيف في البداية فقط.</li>
+                            <li><strong>الفاقد مع الري:</strong> يقلل التسرب بنسبة محدودة ولا يصمد لـ 5 ريات.</li>
+                            <li><strong>التكلفة المضافة للفدان:</strong> $20 – $32</li>
+                        </ul>
+                    </div>
+                    <div class="plan-verdict verdict-neutral">غير موصى به (حماية غير كافية)</div>
+                </div>
+
+                <!-- العمود الثالث: 5% -->
+                <div class="plan-col recommended">
+                    <div>
+                        <span class="rec-ribbon">⭐ الاختيار الموصى به</span>
+                        <h3>تغليف 5%</h3>
+                        <div class="subtitle">سمك الغلاف ≈ 50 ميكرومتر</div>
+                        <ul class="plan-details">
+                            <li><strong>كمية الـ LDH:</strong> 50 جم / كجم سماد</li>
+                            <li><strong>سرعة الذوبان:</strong> إطلاق بطيء ومنتظم طوال فترة نمو المحصول.</li>
+                            <li><strong>الفاقد مع الري:</strong> تقليل تسرب النترات بنسبة <strong>متوقعة</strong> تصل إلى <strong>76%</strong>.</li>
+                            <li><strong>التكلفة المضافة للفدان:</strong> $50 – $80 (أقل من قيمة السماد المُوفَّر).</li>
+                        </ul>
+                    </div>
+                    <div class="plan-verdict verdict-best">أفضل توازن بين السعر وكفاءة التسميد</div>
+                </div>
+
+                <!-- العمود الرابع: 10% -->
+                <div class="plan-col">
+                    <div>
+                        <h3>تغليف 10%</h3>
+                        <div class="subtitle">طبقة حماية سميكة</div>
+                        <ul class="plan-details">
+                            <li><strong>كمية الـ LDH:</strong> 100 جم / كجم سماد</li>
+                            <li><strong>سرعة الذوبان:</strong> أبطأ معدل إطلاق في الماء والتربة.</li>
+                            <li><strong>الفاقد مع الري:</strong> أقل نسبة تسرب لكن الإطلاق قد يكون أبطأ من حاجة المحصول السريعة.</li>
+                            <li><strong>التكلفة المضافة للفدان:</strong> $100 – $160</li>
+                        </ul>
+                    </div>
+                    <div class="plan-verdict verdict-neutral">غير موصى به (تكلفة مرتفعة على الفلاح)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. النتائج والدراسات العلمية -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>النتائج والدراسات العلمية المرجعية</h2>
+                <p>أرقام وحقائق موثقة من الدراسات العلمية توضح حجم مشكلة هدر الأسمدة النيتروجينية وكفاءة الحل المقترح.</p>
+            </div>
+
+            <div class="results-grid">
+                <!-- الكارت الوحيد المكتوب عليه نتيجة متوقعة -->
+                <div class="result-card">
+                    <span class="expected-badge">نتيجة متوقعة (Expected Result)</span>
+                    <span class="stat-number">حتى 76%</span>
+                    <h3>تقليل تسرب النترات في التربة</h3>
+                    <p>بناءً على الدراسات المرجعية على التربة الجيرية، يُتوقع أن يقلل غلاف Mg–Al LDH فقدان النترات مع مياه الري بنسبة تصل إلى 76% ويرفع كفاءة امتصاص النبات للنيتروجين.</p>
+                </div>
+
+                <!-- كارت عادي بدون كلمة متوقع -->
+                <div class="result-card">
+                    <span class="stat-number">آلية الحاجز الفيزيائي</span>
+                    <h3>تنظيم الذوبان بذكاء</h3>
+                    <p>سعة التخزين الأيوني للـ LDH تبلغ 1.9 mmol NO₃⁻/g (ما يعادل ~1% من نترات الحبيبة عند تغليف 5%)، لذا يعمل الغلاف كحاجز فيزيائي يبطئ ذوبان الحبيبة تدريجياً.</p>
+                </div>
+
+                <!-- كارت دراسة البرلس 2021 -->
+                <div class="result-card">
+                    <span class="stat-number">43.9%</span>
+                    <h3>تلوث بحيرة البرلس (دراسة 2021)</h3>
+                    <p>أثبتت دراسة علمية أُجريت عام <strong>2021</strong> أن <strong>43.9%</strong> من تلوث النيتروجين في بحيرة البرلس ناتج عن الصرف الزراعي، مما يهدد الثروة السمكية وجودة المياه.</p>
+                </div>
+
+                <!-- كارت دراسة 2010 والخسائر السنوية 200 مليار دولار -->
+                <div class="result-card">
+                    <span class="stat-number">73 من 171 Tg</span>
+                    <h3>هدر الأسمدة والخسائر العالمية (دراسة 2010)</h3>
+                    <p>أثبتت دراسة عام <strong>2010</strong> أنه من أصل <strong>171 تيراجرام</strong> من الأسمدة النيتروجينية المستخدمة، لم تستفد التربة والمحاصيل سوى بـ <strong>73 تيراجرام</strong> فقط، وتتسبب هذه الخسائر في أضرار اقتصادية وبيئية تتجاوز <strong>200 مليار دولار</strong> سنوياً عالمياً.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. أداة مقارنة تفاعلية -->
+    <section class="section" style="background-color: #FFFFFF;">
+        <div class="container">
+            <div class="section-title">
+                <h2>مقارنة تفاعلية: قبل وبعد استخدام Nitrate Buffer</h2>
+                <p>اسحب المؤشر يميناً ويساراً لمقارنة سلوك السماد التقليدي مقابل السماد المغلف بنسبة 5%.</p>
+            </div>
+
+            <div class="comparison-wrapper">
+                <div class="ba-container" id="baContainer">
+                    <div class="ba-image ba-after">
+                        <span class="ba-badge badge-after">مع Nitrate Buffer (مغلف 5%)</span>
+                        <h3>إطلاق بطيء ومتحكم به (Slow Release)</h3>
+                        <p style="max-width: 400px; margin-top: 10px;">
+                            غلاف Mg–Al LDH بسمك 50 ميكرومتر يحمي الحبيبة، فيبقى النيتروجين في منطقة الجذور ويستفيد منه المحصول بالكامل.
+                        </p>
+                    </div>
+
+                    <div class="ba-image ba-before" id="baBefore">
+                        <span class="ba-badge badge-before">السماد التقليدي (Control)</span>
+                        <h3>ذوبان سريع وفقدان أكثر من 50%</h3>
+                        <p style="max-width: 380px; margin-top: 10px;">
+                            تذوب الحبيبات خلال ساعات مع أول رية، وتتنافر أيونات النترات (NO₃⁻) مع حبيبات التربة فتُغسل بعيداً عن الجذور.
+                        </p>
+                    </div>
+                </div>
+
+                <input type="range" min="5" max="95" value="50" class="ba-slider-control" id="baSlider" aria-label="مقارنة قبل وبعد">
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. جدول المقارنة الشامل -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>ملخص المقارنة للمزارع</h2>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>وجه المقارنة</th>
+                            <th>السماد التقليدي (Control)</th>
+                            <th>سماد Nitrate Buffer (مغلف 5%)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>سرعة الذوبان في الماء</strong></td>
+                            <td>سريع جداً (يذوب بالكامل خلال ساعات)</td>
+                            <td class="highlight-col">بطيء ومنتظم على مدار أسابيع</td>
+                        </tr>
+                        <tr>
+                            <td><strong>نسبة الفاقد بالغسيل (Leaching)</strong></td>
+                            <td>أكثر من 50% يُفقد أسفل منطقة الجذور</td>
+                            <td class="highlight-col">انخفاض متوقع في الفاقد بنسبة تصل إلى 76%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>نمو المحصول (تجربة الفجل 4 أسابيع)</strong></td>
+                            <td>نمو طبيعي مع الحاجة لتكرار التسميد</td>
+                            <td class="highlight-col">نفس قوة النمو أو أفضل مع توفير السماد</td>
+                        </tr>
+                        <tr>
+                            <td><strong>طريقة التطبيق والاستخدام</strong></td>
+                            <td>نثر السماد العادي في التربة</td>
+                            <td class="highlight-col">خلط وتغليف الحبيبات قبل النثر (أوفر ولا يحتاج معدات إضافية)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p><strong>Nitrate Buffer</strong> — مشروع حلول التسميد المستدام وتقليل تلوث النترات | فريق البحث العلمي</p>
+        </div>
+    </footer>
+
+    <script>
+        const slider = document.getElementById('baSlider');
+        const beforeBox = document.getElementById('baBefore');
+
+        slider.addEventListener('input', function () {
+            beforeBox.style.width = this.value + '%';
+        });
+    </script>
+
+</body>
+</html>
