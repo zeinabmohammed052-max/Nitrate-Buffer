@@ -71,6 +71,170 @@
       color: #7DD3FC;
     }
 
+    /* Full Synthesis Protocol Box */
+    .protocol-details {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-inline-start: 5px solid var(--primary);
+      border-radius: 16px;
+      box-shadow: 0 4px 18px var(--shadow);
+      overflow: hidden;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .protocol-summary {
+      padding: 20px 24px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--heading);
+      background: var(--surface-tint);
+      user-select: none;
+    }
+    .protocol-summary::-webkit-details-marker { display: none; }
+    .protocol-summary-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .protocol-pill {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 50px;
+    }
+    .protocol-toggle-icon {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .protocol-details[open] .protocol-toggle-icon .closed-lbl { display: none; }
+    .protocol-details:not([open]) .protocol-toggle-icon .open-lbl { display: none; }
+
+    .protocol-body {
+      padding: 26px 28px;
+      display: grid;
+      gap: 22px;
+    }
+    .proto-block {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .proto-block h3 {
+      color: var(--heading);
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .proto-block p {
+      color: var(--text-dark);
+      font-size: 0.96rem;
+      line-height: 1.85;
+      margin-bottom: 8px;
+    }
+    .proto-block p:last-child { margin-bottom: 0; }
+    .proto-list {
+      margin: 8px 0 4px;
+      padding-inline-start: 22px;
+      display: grid;
+      gap: 6px;
+      color: var(--text-dark);
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+    .proto-materials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      padding-inline-start: 0;
+      list-style: none;
+    }
+    .proto-materials-grid li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+    .proto-steps-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .proto-substep {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent-green);
+      border-radius: 10px;
+      padding: 13px 16px;
+    }
+    .proto-substep h4 {
+      color: var(--heading);
+      font-size: 1rem;
+      margin-bottom: 5px;
+    }
+    .proto-substep p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.78;
+      margin-bottom: 0;
+    }
+    .proto-important {
+      margin-top: 12px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: #FEF3C7;
+      border: 1px solid #F59E0B;
+      color: #78350F;
+      font-size: 0.94rem;
+      line-height: 1.75;
+    }
+    [data-theme="dark"] .proto-important {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #FDE68A;
+    }
+    .proto-ratios {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .ratio-pill {
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-dark);
+    }
+    .ratio-pill.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    @media (max-width: 600px) {
+      .protocol-body { padding: 18px 16px; }
+      .protocol-summary { padding: 16px 18px; font-size: 1.02rem; }
+    }
+
     /* Visual Comparison */
     .method-compare-grid {
       display: grid;
@@ -479,6 +643,108 @@
       </div>
     </div>
 
+    <!-- Full Scientific Synthesis Protocol (Arabic & English) -->
+    <details class="protocol-details" id="synthesis-protocol" open>
+      <summary class="protocol-summary">
+        <span class="protocol-summary-left">
+          <span>🧪 <span data-i18n="pt.syn.title">طريقة تصنيع هيدروكسيد المغنيسيوم والألومنيوم مزدوج الطبقات (Mg–Al LDH)</span></span>
+          <span class="protocol-pill" data-i18n="pt.syn.pill">Co-precipitation | Mg₄Al–Cl LDH (4:1)</span>
+        </span>
+        <span class="protocol-toggle-icon">
+          <span class="closed-lbl" data-i18n="pt.syn.show">▼ عرض البروتوكول الكامل</span>
+          <span class="open-lbl" data-i18n="pt.syn.hide">▲ إخفاء التفاصيل</span>
+        </span>
+      </summary>
+
+      <div class="protocol-body">
+        <!-- 1. Introduction -->
+        <div class="proto-block">
+          <h3 data-i18n="pt.syn.h1">1. المقدمة</h3>
+          <p data-i18n="pt.syn.p1a">تُعد مادة هيدروكسيد المغنيسيوم والألومنيوم مزدوج الطبقات (Magnesium–Aluminium Layered Double Hydroxide) مادة غير عضوية ذات تركيب طبقي، تتكون من طبقات موجبة الشحنة من هيدروكسيدات المعادن، وتوجد بين هذه الطبقات أيونات سالبة قابلة للتبادل.</p>
+          <p data-i18n="pt.syn.p1b">في مشروع Nitrate Buffer، تُستخدم هذه المادة بوصفها مادة لتغليف حبيبات سماد نترات البوتاسيوم (KNO₃)، بهدف تقليل فقد النترات مع مياه الري والتحكم في معدل إطلاق النيتروجين داخل التربة.</p>
+        </div>
+
+        <!-- 2. Synthesis Method -->
+        <div class="proto-block">
+          <h3 data-i18n="pt.syn.h2">2. طريقة تصنيع المادة</h3>
+          <p data-i18n="pt.syn.p2a">تعتمد عملية التصنيع على طريقة تُعرف باسم الترسيب المشترك (Co-precipitation Method)، وتعتمد هذه الطريقة على دمج محاليل أملاح المغنيسيوم والألومنيوم في وسط قلوي وتحت ظروف كيميائية وحرارية محددة، مما يؤدي إلى تكوين راسب من هيدروكسيد المغنيسيوم والألومنيوم مزدوج الطبقات.</p>
+          <p data-i18n-html="pt.syn.p2b">المادة المستهدفة في المشروع هي <strong>Mg₄Al–Cl LDH</strong>، بنسبة مولية بين المغنيسيوم والألومنيوم تبلغ <strong>4:1</strong>.</p>
+        </div>
+
+        <!-- 3. Materials Required -->
+        <div class="proto-block">
+          <h3 data-i18n="pt.syn.h3">3. المواد والأدوات المستخدمة</h3>
+          <p data-i18n="pt.syn.p3">تتطلب عملية التصنيع المواد والأدوات التالية:</p>
+          <ul class="proto-materials-grid">
+            <li data-i18n="pt.syn.m1">1. كلوريد المغنيسيوم سداسي الماء (MgCl₂·6H₂O)</li>
+            <li data-i18n="pt.syn.m2">2. كلوريد الألومنيوم سداسي الماء (AlCl₃·6H₂O)</li>
+            <li data-i18n="pt.syn.m3">3. الماء المقطر (Distilled Water)</li>
+            <li data-i18n="pt.syn.m4">4. هيدروكسيد الصوديوم (NaOH)</li>
+            <li data-i18n="pt.syn.m5">5. جهاز تقليب مغناطيسي أو ميكانيكي</li>
+            <li data-i18n="pt.syn.m6">6. جهاز تسخين مناسب</li>
+            <li data-i18n="pt.syn.m7">7. أدوات الترشيح والفصل</li>
+            <li data-i18n="pt.syn.m8">8. فرن تجفيف معملي</li>
+          </ul>
+        </div>
+
+        <!-- 4. Synthesis Procedure -->
+        <div class="proto-block">
+          <h3 data-i18n="pt.syn.h4">4. خطوات تصنيع المادة</h3>
+          <div class="proto-steps-list">
+            <div class="proto-substep">
+              <h4 data-i18n="pt.syn.st1h">الخطوة الأولى: تحضير محاليل الأملاح المعدنية</h4>
+              <p data-i18n="pt.syn.st1p">يتم إذابة كل من كلوريد المغنيسيوم سداسي الماء وكلوريد الألومنيوم سداسي الماء في الماء المقطر، للحصول على محلول يحتوي على أيونات المغنيسيوم والألومنيوم اللازمة لتكوين المادة.</p>
+            </div>
+            <div class="proto-substep">
+              <h4 data-i18n="pt.syn.st2h">الخطوة الثانية: عملية الترسيب المشترك (Co-precipitation)</h4>
+              <p data-i18n="pt.syn.st2p">يُضاف محلول الأملاح المعدنية تدريجيًا إلى وسط مائي مع التقليب المستمر، بالتزامن مع إضافة هيدروكسيد الصوديوم للتحكم في درجة الحموضة (pH). تؤدي البيئة القلوية إلى تكوين راسب من هيدروكسيدات المغنيسيوم والألومنيوم، والذي يمثل المرحلة الأساسية في تكوين التركيب الطبقي للمادة.</p>
+            </div>
+            <div class="proto-substep">
+              <h4 data-i18n="pt.syn.st3h">الخطوة الثالثة: التعتيق (Aging)</h4>
+              <p data-i18n="pt.syn.st3p">يُترك المعلق الناتج تحت ظروف حرارية محددة لفترة زمنية مناسبة، مما يسمح بتطور التركيب البلوري للطبقات وتحسين انتظام البنية الداخلية للمادة.</p>
+            </div>
+            <div class="proto-substep">
+              <h4 data-i18n="pt.syn.st4h">الخطوة الرابعة: الغسيل (Washing)</h4>
+              <p data-i18n="pt.syn.st4p">يتم فصل الراسب وغسله باستخدام الماء المقطر للتخلص من الأملاح الذائبة وبقايا المواد الكيميائية غير المتفاعلة.</p>
+            </div>
+            <div class="proto-substep">
+              <h4 data-i18n="pt.syn.st5h">الخطوة الخامسة: التجفيف (Drying)</h4>
+              <p data-i18n="pt.syn.st5p">يُجفف الراسب بعد غسله للحصول على مسحوق مادة Mg–Al LDH، والذي يصبح جاهزًا للاستخدام في مرحلة تغليف حبيبات السماد.</p>
+            </div>
+          </div>
+          <div class="proto-important" data-i18n-html="pt.syn.imp">
+            <strong>ملاحظة مهمة:</strong> لا يتم إجراء عملية التكليس (Calcination) للمادة، وذلك للحفاظ على تركيبها الطبقي وخصائص التبادل الأيوني العكسي، وهي خصائص أساسية لتطبيقها في المشروع.
+          </div>
+        </div>
+
+        <!-- 5. Application in Fertilizer Coating -->
+        <div class="proto-block">
+          <h3 data-i18n="pt.syn.h5">5. استخدام المادة في تغليف السماد</h3>
+          <p data-i18n="pt.syn.p5a">بعد الحصول على مسحوق Mg–Al LDH، يتم استخدامه لتغليف حبيبات سماد نترات البوتاسيوم (KNO₃). تعتمد هذه المرحلة على دمج مسحوق المادة مع حبيبات السماد باستخدام مادة رابطة مناسبة (Binder)، بهدف تكوين طبقة تغليف تحيط بحبيبات السماد.</p>
+          <p data-i18n="pt.syn.p5b">ويتم اقتراح ثلاث نسب مختلفة للتغليف لدراسة كفاءتها:</p>
+          <div class="proto-ratios">
+            <span class="ratio-pill" data-i18n="pt.syn.r2">نسبة تغليف 2%</span>
+            <span class="ratio-pill selected" data-i18n="pt.syn.r5">⭐ نسبة تغليف 5% (النسبة الأساسية المختارة)</span>
+            <span class="ratio-pill" data-i18n="pt.syn.r10">نسبة تغليف 10%</span>
+          </div>
+        </div>
+
+        <!-- 6. Working Mechanism -->
+        <div class="proto-block">
+          <h3 data-i18n="pt.syn.h6">6. آلية عمل المادة</h3>
+          <p data-i18n="pt.syn.p6a">تعتمد آلية عمل Mg–Al LDH على خاصية تُعرف باسم التبادل الأنيوني (Anion Exchange). تتكون المادة من طبقات هيدروكسيدية موجبة الشحنة، وبينها أيونات سالبة قابلة للتبادل، مما يسمح لها بالتفاعل مع أيونات النترات (NO₃⁻).</p>
+          <p data-i18n="pt.syn.p6b">بالإضافة إلى ذلك، تعمل طبقة التغليف المحيطة بحبيبات السماد كحاجز مادي يبطئ عملية ذوبان نترات البوتاسيوم عند تعرضها لمياه الري. وبالتالي، يساعد هذا النظام على إبطاء خروج النترات، مما قد يقلل من فقدها عن طريق الترشيح إلى أعماق التربة، ويحسن توافر النيتروجين بالقرب من جذور النباتات.</p>
+        </div>
+
+        <!-- 7. Conclusion -->
+        <div class="proto-block">
+          <h3 data-i18n="pt.syn.h7">7. الخاتمة</h3>
+          <p data-i18n="pt.syn.p7a">يمثل تصنيع مادة Mg–Al LDH باستخدام طريقة الترسيب المشترك أحد الأساليب الواعدة لإنتاج مواد يمكن استخدامها في تطوير الأسمدة ذات الإطلاق المتحكم فيه.</p>
+          <p data-i18n="pt.syn.p7b">ومن خلال دمج هذه المادة مع حبيبات نترات البوتاسيوم، يهدف مشروع Nitrate Buffer إلى تطوير سماد يقلل من فقد النيتروجين مع مياه الري، ويحسن كفاءة استخدام الأسمدة، ويساهم في تحقيق ممارسات زراعية أكثر استدامة.</p>
+        </div>
+      </div>
+    </details>
+
     <div class="method-compare-grid">
       <div class="method-box winner">
         <span class="method-tag tag-win" data-i18n="pt.mWin.tag">✅ طريقتنا: التغليف بالخلط المباشر</span>
@@ -766,6 +1032,50 @@
         'pt.s3.p': 'Wash with distilled water until neutral, then dry without calcination to preserve its natural ion-exchange capacity in soil.',
         'pt.s4.h': 'Granule Mixing & Coating',
         'pt.s4.p': 'Mix potassium nitrate (KNO₃) granules directly with LDH powder; a <strong>5%</strong> ratio yields a balanced ~50 µm coating.',
+        'pt.syn.title': 'Method of Synthesis of Magnesium–Aluminium Layered Double Hydroxide (Mg–Al LDH)',
+        'pt.syn.pill': 'Co-precipitation | Mg₄Al–Cl LDH (4:1)',
+        'pt.syn.show': '▼ Show Full Protocol',
+        'pt.syn.hide': '▲ Hide Details',
+        'pt.syn.h1': '1. Introduction',
+        'pt.syn.p1a': 'Magnesium–Aluminium Layered Double Hydroxide (Mg–Al LDH) is an inorganic layered material characterized by positively charged metal hydroxide layers and exchangeable anions located between these layers.',
+        'pt.syn.p1b': 'In the Nitrate Buffer project, Mg–Al LDH is used as a coating material for potassium nitrate (KNO₃) fertilizer granules to reduce nitrate leaching and control the release of nitrogen into the soil.',
+        'pt.syn.h2': '2. Synthesis Method',
+        'pt.syn.p2a': 'The selected synthesis technique is called Co-precipitation Method. This method involves combining magnesium and aluminium salt solutions under controlled alkaline conditions to form a layered double hydroxide precipitate.',
+        'pt.syn.p2b': 'The target material is <strong>Mg₄Al–Cl LDH</strong>, with a magnesium-to-aluminium molar ratio of <strong>4:1</strong>.',
+        'pt.syn.h3': '3. Materials Required',
+        'pt.syn.p3': 'The synthesis process requires the following materials and equipment:',
+        'pt.syn.m1': '1. Magnesium Chloride Hexahydrate (MgCl₂·6H₂O)',
+        'pt.syn.m2': '2. Aluminium Chloride Hexahydrate (AlCl₃·6H₂O)',
+        'pt.syn.m3': '3. Distilled Water',
+        'pt.syn.m4': '4. Sodium Hydroxide (NaOH)',
+        'pt.syn.m5': '5. Laboratory stirring equipment',
+        'pt.syn.m6': '6. A suitable heating system',
+        'pt.syn.m7': '7. Filtration equipment',
+        'pt.syn.m8': '8. Laboratory drying oven',
+        'pt.syn.h4': '4. Synthesis Procedure',
+        'pt.syn.st1h': 'Step 1: Preparation of Metal Salt Solutions',
+        'pt.syn.st1p': 'Magnesium chloride hexahydrate and aluminium chloride hexahydrate are dissolved in distilled water to prepare the metal salt solution.',
+        'pt.syn.st2h': 'Step 2: Co-precipitation',
+        'pt.syn.st2p': 'The metal salt solution is gradually introduced into a stirred aqueous medium while sodium hydroxide is added under continuous pH monitoring. The alkaline conditions promote the formation of magnesium–aluminium hydroxide layers.',
+        'pt.syn.st3h': 'Step 3: Aging',
+        'pt.syn.st3p': 'The resulting suspension undergoes an aging process under controlled temperature conditions. This allows the layered structure to develop and become more organized.',
+        'pt.syn.st4h': 'Step 4: Washing',
+        'pt.syn.st4p': 'The precipitate is separated and washed with distilled water to remove residual soluble salts and unwanted impurities.',
+        'pt.syn.st5h': 'Step 5: Drying',
+        'pt.syn.st5p': 'The washed precipitate is dried to obtain Mg–Al LDH in powder form, ready for the fertilizer granule coating stage.',
+        'pt.syn.imp': '<strong>Important:</strong> The material is not subjected to calcination because preserving its layered structure and reversible anion-exchange properties is essential for the project’s application.',
+        'pt.syn.h5': '5. Application in Fertilizer Coating',
+        'pt.syn.p5a': 'After synthesizing the Mg–Al LDH powder, it is used to coat potassium nitrate (KNO₃) fertilizer granules. The LDH powder is mixed with the fertilizer granules using a suitable binder to produce a protective coating.',
+        'pt.syn.p5b': 'Three coating concentrations are proposed to evaluate efficiency:',
+        'pt.syn.r2': '2% LDH coating',
+        'pt.syn.r5': '⭐ 5% LDH coating (Main Experimental Formulation)',
+        'pt.syn.r10': '10% LDH coating',
+        'pt.syn.h6': '6. Working Mechanism',
+        'pt.syn.p6a': 'The Mg–Al LDH material contains positively charged hydroxide layers with exchangeable anions between them. These layers can participate in an anion-exchange process, allowing nitrate ions (NO₃⁻) to interact with the LDH structure.',
+        'pt.syn.p6b': 'The coating also acts as a physical barrier that slows the dissolution of potassium nitrate granules when they come into contact with irrigation water. As a result, nitrate release becomes slower, reducing nitrate leaching and improving nitrogen availability near plant roots.',
+        'pt.syn.h7': '7. Conclusion',
+        'pt.syn.p7a': 'The synthesis of Mg–Al LDH using the co-precipitation method provides a potential approach for producing a functional fertilizer coating.',
+        'pt.syn.p7b': 'By combining LDH with potassium nitrate granules, the Nitrate Buffer project aims to develop a controlled-release fertilizer that reduces nitrogen losses through irrigation water and contributes to more sustainable agricultural practices.',
         'pt.mWin.tag': '✅ Our Method: Direct Granule Coating',
         'pt.mWin.h': 'Coat Granules with LDH Before Spreading',
         'pt.mWin.l1': '✔ <strong>Lower Dose & Cost:</strong> Only 50 g per kg of fertilizer (just 5%).',
@@ -993,7 +1303,10 @@
       scope: 'التجارب والبروتوتايب',
       chips: ['خطوات التجهيز', 'التركيز الموصى به', 'التكلفة', 'نسبة 76%'],
       intents: [
-        { keys: ['تحضير', 'تجهيز', 'خطوات', 'معمل', 'ترسيب', 'محلول', 'كلوريد'],
+        { keys: ['تكليس', 'حرق', 'calcination'],
+          answer: 'لا يتم إجراء عملية التكليس (Calcination) لمادة Mg–Al LDH، للحفاظ على تركيبها الطبقي وخصائص التبادل الأيوني العكسي الأساسية لعمل المشروع.',
+          link: ['#synthesis-protocol', 'اقرأ البروتوكول الكامل'] },
+        { keys: ['تحضير', 'تجهيز', 'تصنيع', 'صنع', 'خطوات', 'معمل', 'ترسيب', 'محلول', 'كلوريد', 'مواد', 'ادوات'],
           answer: 'التجهيز على 4 خطوات: 1) محاليل كلوريد المغنيسيوم (21 جم) وكلوريد الألومنيوم (6.3 جم) في 100 مل ماء مقطر مع ضبط القلوية بـ NaOH. 2) تعتيق حراري 24 ساعة على 65 درجة. 3) غسيل حتى pH 7-8 وتجفيف على 70 درجة من غير تكليس. 4) خلط KNO3 بمسحوق LDH وتغليفه بنسبة 5%.',
           link: ['#prep', 'شوف خطوات التجهيز'],
           next: ['التركيز الموصى به', 'الفرق بين الطريقتين'] },

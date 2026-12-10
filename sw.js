@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nb-cache-v4';
+const CACHE_NAME = 'nb-cache-v6';
 
 const CORE_ASSETS = [
   './',
