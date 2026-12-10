@@ -8,6 +8,7 @@
     'nav.simulator': 'Release Simulator',
     'nav.prototype': 'Experiments & Prototype',
     'nav.guide': 'Farmer Guide',
+    'nav.team': 'Our Team',
     'footer.title': 'Nitrate Buffer Smart Fertilizer Project',
     'footer.desc': 'An innovative technology for coating nitrogen fertilizers with Mg-Al LDH compounds to protect groundwater and boost crop yields.',
     'footer.copy': '© 2026 All rights reserved to the Nitrate Buffer Team'

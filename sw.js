@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nb-cache-v1';
+const CACHE_NAME = 'nb-cache-v2';
 
 const CORE_ASSETS = [
   './',
@@ -7,11 +7,17 @@ const CORE_ASSETS = [
   './simulator.html',
   './prototype.html',
   './guide.html',
+  './team.html',
   './style.css',
   './site.js',
   './assistant.js',
   './manifest.json',
-  './icon.svg'
+  './icon.svg',
+  './images/dawood.png',
+  './images/ziad.jpeg',
+  './images/mahmoud.jpeg',
+  './images/zeinab.jpeg',
+  './images/judy.jpeg'
 ];
 
 self.addEventListener('install', (event) => {

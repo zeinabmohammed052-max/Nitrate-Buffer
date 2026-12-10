@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فريق العمل | Nitrate Buffer</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1B4332">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('nb-theme') || 'light';
+        var l = localStorage.getItem('nb-lang') || 'ar';
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        document.documentElement.lang = l === 'en' ? 'en' : 'ar';
+        document.documentElement.dir = l === 'en' ? 'ltr' : 'rtl';
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .team-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.75rem;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .member-card {
+      flex: 0 1 280px;
+      max-width: 310px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 16px;
+      padding: 2rem 1.5rem 1.75rem;
+      text-align: center;
+      box-shadow: 0 4px 14px var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 24px var(--shadow);
+    }
+
+    .member-photo-wrap {
+      width: 155px;
+      height: 155px;
+      margin: 0 auto 1.25rem;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--accent);
+      background: var(--surface-tint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    .member-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .member-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--heading);
+      background: var(--surface-tint);
+    }
+
+    .member-name {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--heading);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 600px) {
+      .member-card {
+        flex: 1 1 100%;
+        max-width: 340px;
+      }
+      .member-photo-wrap {
+        width: 140px;
+        height: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">🌱 Nitrate <span>Buffer</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-i18n="nav.home">الرئيسية</a></li>
+      <li><a href="calculator.html" data-i18n="nav.calculator">الحاسبة الذكية</a></li>
+      <li><a href="simulator.html" data-i18n="nav.simulator">محاكي الإطلاق</a></li>
+      <li><a href="prototype.html" data-i18n="nav.prototype">التجارب والبروتوتايب</a></li>
+      <li><a href="guide.html" data-i18n="nav.guide">دليل المزارع</a></li>
+      <li><a href="team.html" class="active" data-i18n="nav.team">فريق العمل</a></li>
+    </ul>
+    <div class="nav-controls">
+      <button type="button" id="langToggle" class="nav-toggle-btn" aria-label="Switch to English">🌐 EN</button>
+      <button type="button" id="themeToggle" class="nav-toggle-btn" aria-label="التبديل للوضع الداكن" aria-pressed="false">🌙 داكن</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero compact">
+    <span class="badge" data-i18n="team.badge">Nitrate Buffer</span>
+    <h1 data-i18n="team.title">فريق العمل</h1>
+    <p data-i18n="team.subtitle">أعضاء فريق مشروع Nitrate Buffer للأسمدة الذكية المستدامة.</p>
+  </header>
+
+  <!-- Team Grid -->
+  <section class="section">
+    <div class="team-grid">
+
+      <div class="member-card">
+        <div class="member-photo-wrap">
+          <img src="images/dawood.png" alt="Dawood Emad" loading="lazy"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="member-fallback" aria-hidden="true">DE</div>
+        </div>
+        <h3 class="member-name" data-i18n="team.m1">داوود عماد</h3>
+      </div>
+
+      <div class="member-card">
+        <div class="member-photo-wrap">
+          <img src="images/ziad.jpeg" alt="Ziad Ahmed" loading="lazy"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="member-fallback" aria-hidden="true">ZA</div>
+        </div>
+        <h3 class="member-name" data-i18n="team.m2">زياد أحمد</h3>
+      </div>
+
+      <div class="member-card">
+        <div class="member-photo-wrap">
+          <img src="images/mahmoud.jpeg" alt="Mahmoud Ahmed" loading="lazy"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="member-fallback" aria-hidden="true">MA</div>
+        </div>
+        <h3 class="member-name" data-i18n="team.m3">محمود أحمد</h3>
+      </div>
+
+      <div class="member-card">
+        <div class="member-photo-wrap">
+          <img src="images/zeinab.jpeg" alt="Zeinab Salah" loading="lazy"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="member-fallback" aria-hidden="true">ZS</div>
+        </div>
+        <h3 class="member-name" data-i18n="team.m4">زينب صلاح</h3>
+      </div>
+
+      <div class="member-card">
+        <div class="member-photo-wrap">
+          <img src="images/judy.jpeg" alt="Judy Alaa" loading="lazy"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="member-fallback" aria-hidden="true">JA</div>
+        </div>
+        <h3 class="member-name" data-i18n="team.m5">جودي علاء</h3>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <h3 data-i18n="footer.title">مشروع Nitrate Buffer للأسمدة الذكية</h3>
+    <p data-i18n="footer.desc">تقنية مبتكرة لتغليف الأسمدة النيتروجينية باستخدام مركبات Mg-Al LDH لحماية المياه الجوفية وزيادة إنتاجية المحاصيل.</p>
+    <div class="copyright" data-i18n="footer.copy">© 2026 جميع الحقوق محفوظة لفريق Nitrate Buffer</div>
+  </footer>
+
+  <script>
+    window.PAGE_I18N = {
+      en: {
+        _title: 'Our Team | Nitrate Buffer',
+        'team.badge': 'Nitrate Buffer',
+        'team.title': 'Our Team',
+        'team.subtitle': 'Members of the Nitrate Buffer sustainable smart fertilizer project.',
+        'team.m1': 'Dawood Emad',
+        'team.m2': 'Ziad Ahmed',
+        'team.m3': 'Mahmoud Ahmed',
+        'team.m4': 'Zeinab Salah',
+        'team.m5': 'Judy Alaa'
+      }
+    };
+
+    window.ASSISTANT_CONFIG = {
+      self: 'team.html',
+      topic: 'متخصص في التعريف بفريق المشروع',
+      scope: 'فريق العمل',
+      chips: ['مين أعضاء الفريق', 'إيه هو Nitrate Buffer'],
+      intents: [
+        { keys: ['فريق', 'تيم', 'اعضاء', 'مين', 'اسماء', 'عمل'],
+          answer: 'فريق مشروع Nitrate Buffer بيتكون من: داوود عماد، زياد أحمد، محمود أحمد، زينب صلاح، وجودي علاء.' },
+        { keys: ['مشروع', 'فكره', 'nitrate', 'buffer'],
+          answer: 'Nitrate Buffer سماد ذكي بيستخدم تقنية Mg-Al LDH للتحكم في إطلاق النيتروجين وتقليل تسرب النترات.',
+          link: ['index.html', 'ارجع للصفحة الرئيسية'] }
+      ],
+      en: {
+        topic: 'here to introduce the project team',
+        scope: 'the Team page',
+        chips: ['Who is on the team?', 'What is Nitrate Buffer?'],
+        intents: [
+          { keys: ['team', 'members', 'who', 'names', 'made'],
+            answer: 'The Nitrate Buffer team members are: Dawood Emad, Ziad Ahmed, Mahmoud Ahmed, Zeinab Salah, and Judy Alaa.' },
+          { keys: ['project', 'idea', 'nitrate', 'buffer'],
+            answer: 'Nitrate Buffer is a smart fertilizer using Mg-Al LDH coating to regulate nitrogen release and reduce nitrate leaching.',
+            link: ['index.html', 'Back to Home'] }
+        ]
+      }
+    };
+  </script>
+  <script src="site.js"></script>
+  <script src="assistant.js"></script>
+</body>
+</html>

@@ -46,7 +46,10 @@
       ken: ['experiment', 'experiments', 'lab', 'cup', 'soil column', 'prototype', 'before and after'] },
     { url: 'guide.html', ar: 'دليل المزارع', en: 'Farmer Guide',
       kar: ['خطوات', 'اسئله', 'صوت', 'بيئي', 'استخدام', 'تقويم'],
-      ken: ['steps', 'faq', 'audio', 'impact', 'usage', 'calendar', 'season'] }
+      ken: ['steps', 'faq', 'audio', 'impact', 'usage', 'calendar', 'season'] },
+    { url: 'team.html', ar: 'فريق العمل', en: 'Our Team',
+      kar: ['فريق', 'تيم', 'اعضاء', 'مين عمل', 'مصممين', 'طلاب'],
+      ken: ['team', 'members', 'who made', 'creators', 'authors'] }
   ].filter(function (p) { return p.url !== C.self; });
 
   var css =
