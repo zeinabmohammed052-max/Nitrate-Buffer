@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nitrate Buffer | سماد ذكي مستدام</title>
   <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1B4332">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#1B4332">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <script>
     (function () {
       try {
@@ -19,13 +19,151 @@
     })();
   </script>
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Interactive Ion-Exchange Animation Card */
+    .ion-sim-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 18px;
+      padding: 1.75rem;
+      max-width: 920px;
+      margin: 0 auto;
+      box-shadow: 0 6px 24px var(--shadow);
+    }
+
+    .ion-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .ion-mode-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .ion-mode-btn {
+      padding: 0.55rem 1.05rem;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--bg-light);
+      color: var(--text-dark);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .ion-mode-btn.active[data-mode="buffer"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .ion-mode-btn.active[data-mode="control"] {
+      background: #DC2626;
+      border-color: #DC2626;
+      color: #FFFFFF;
+    }
+
+    .ion-pulse-btn {
+      padding: 0.55rem 1.1rem;
+      border-radius: 10px;
+      border: none;
+      background: var(--secondary);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .ion-pulse-btn:hover {
+      opacity: 0.92;
+    }
+
+    .ion-pulse-btn:active {
+      transform: scale(0.97);
+    }
+
+    .ion-canvas-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-light);
+    }
+
+    #ionCanvas {
+      width: 100%;
+      height: 360px;
+      display: block;
+    }
+
+    .ion-legend {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-top: 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .ion-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .ion-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .ion-caption {
+      margin-top: 0.85rem;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      background: var(--surface-tint);
+      color: var(--heading);
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-align: center;
+      line-height: 1.65;
+    }
+
+    .ion-caption.danger {
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+
+    [data-theme="dark"] .ion-caption.danger {
+      background: rgba(220, 38, 38, 0.22);
+      color: #FCA5A5;
+    }
+
+    @media (max-width: 600px) {
+      .ion-sim-card { padding: 1.15rem; }
+      #ionCanvas { height: 310px; }
+    }
+  </style>
 </head>
 <body>
 
   <!-- Navbar -->
   <nav class="navbar">
     <a href="index.html" class="logo">🌱 Nitrate <span>Buffer</span></a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="navLinks">
       <li><a href="index.html" class="active" data-i18n="nav.home">الرئيسية</a></li>
       <li><a href="calculator.html" data-i18n="nav.calculator">الحاسبة الذكية</a></li>
       <li><a href="simulator.html" data-i18n="nav.simulator">محاكي الإطلاق</a></li>
@@ -36,6 +174,7 @@
     <div class="nav-controls">
       <button type="button" id="langToggle" class="nav-toggle-btn" aria-label="Switch to English">🌐 EN</button>
       <button type="button" id="themeToggle" class="nav-toggle-btn" aria-label="التبديل للوضع الداكن" aria-pressed="false">🌙 داكن</button>
+      <button type="button" id="navMenuToggle" class="nav-toggle-btn nav-menu-btn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
     </div>
   </nav>
 
@@ -91,6 +230,34 @@
     </div>
   </section>
 
+  <!-- Interactive Ion-Exchange Animation Section -->
+  <section class="section" style="padding-top: 0;" id="ion-animation">
+    <h2 class="section-title" data-i18n="ion.title">محاكاة بصرية: التبادل الأيوني وحماية الحبيبة</h2>
+    <p class="section-sub" data-i18n="ion.sub">شاهد كيف تحمي طبقات Mg-Al LDH الموجبة (+) أيونات النترات السالبة (NO₃⁻) مع قطرات الري وتغذّي الجذور تدريجياً.</p>
+
+    <div class="ion-sim-card">
+      <div class="ion-toolbar">
+        <div class="ion-mode-group" role="group" aria-label="Fertilizer Mode">
+          <button type="button" class="ion-mode-btn active" data-mode="buffer" id="btnIonBuffer" data-i18n="ion.modeBuf">🛡️ Nitrate Buffer (مغلف بـ Mg-Al LDH +)</button>
+          <button type="button" class="ion-mode-btn" data-mode="control" id="btnIonControl" data-i18n="ion.modeCtrl">⚠️ سماد تقليدي بدون تغليف</button>
+        </div>
+        <button type="button" class="ion-pulse-btn" id="btnIrrigatePulse" data-i18n="ion.irrBtn">💧 ضخ مياه ري</button>
+      </div>
+
+      <div class="ion-canvas-wrap">
+        <canvas id="ionCanvas" role="img" aria-label="رسم متحرك يوضح آلية عمل التبادل الأيوني وحماية حبيبة السماد"></canvas>
+      </div>
+
+      <div class="ion-legend">
+        <span class="ion-legend-item"><span class="ion-dot" style="background:#38BDF8;"></span><span data-i18n="ion.legWater">قطرات الري (H₂O)</span></span>
+        <span class="ion-legend-item"><span class="ion-dot" style="background:#22C55E;"></span><span data-i18n="ion.legLdh">غلاف Mg-Al LDH موجب (+)</span></span>
+        <span class="ion-legend-item"><span class="ion-dot" style="background:#EF4444;"></span><span data-i18n="ion.legNo3">أيونات النترات (NO₃⁻)</span></span>
+      </div>
+
+      <div class="ion-caption" id="ionCaption"></div>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer>
     <h3 data-i18n="footer.title">مشروع Nitrate Buffer للأسمدة الذكية</h3>
@@ -121,9 +288,373 @@
         'how.c2.h3': '2. Ion Exchange',
         'how.c2.p': 'During irrigation, gradual ion exchange releases nitrogen slowly to match root absorption rates.',
         'how.c3.h3': '3. Zero Pollution',
-        'how.c3.p': 'Crops absorb the maximum amount of nutrients while groundwater stays clean from nitrate runoff.'
+        'how.c3.p': 'Crops absorb the maximum amount of nutrients while groundwater stays clean from nitrate runoff.',
+        'ion.title': 'Visual Simulation: Ion Exchange & Granule Protection',
+        'ion.sub': 'Watch in real time how positively charged Mg-Al LDH (+) layers protect negatively charged nitrate ions (NO₃⁻) during irrigation and feed roots steadily.',
+        'ion.modeBuf': '🛡️ Nitrate Buffer (Mg-Al LDH + Coated)',
+        'ion.modeCtrl': '⚠️ Uncoated Conventional Fertilizer',
+        'ion.irrBtn': '💧 Irrigate Pulse',
+        'ion.legWater': 'Irrigation Droplets (H₂O)',
+        'ion.legLdh': 'Positive Mg-Al LDH (+) Shell',
+        'ion.legNo3': 'Nitrate Ions (NO₃⁻)'
       }
     };
+
+    /* Interactive Ion-Exchange & Granule Protection Canvas Animation */
+    (function () {
+      var canvas = document.getElementById('ionCanvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var captionEl = document.getElementById('ionCaption');
+      var btnBuf = document.getElementById('btnIonBuffer');
+      var btnCtrl = document.getElementById('btnIonControl');
+      var btnPulse = document.getElementById('btnIrrigatePulse');
+
+      var mode = 'buffer'; // 'buffer' or 'control'
+      var droplets = [];
+      var nitrates = [];
+      var rootPulse = 0;
+      var pollutionLevel = 0; // 0 to 1
+      var coreRadius = 38;
+      var tick = 0;
+
+      function updateCaption() {
+        var isEn = window.NB && window.NB.lang === 'en';
+        if (mode === 'buffer') {
+          captionEl.classList.remove('danger');
+          captionEl.textContent = isEn
+            ? '🛡️ Positively charged Mg-Al LDH (+) layers hold NO₃⁻ ions against sudden water washout and release them slowly to plant roots — keeping groundwater clean.'
+            : '🛡️ طبقات Mg-Al LDH الموجبة (+) تمسك أيونات النترات (NO₃⁻) وتمنع ذوبانها المفاجئ مع قطرات الري، وتطلقها ببطء نحو جذور النبات فتبقى المياه الجوفية نظيفة.';
+        } else {
+          captionEl.classList.add('danger');
+          captionEl.textContent = isEn
+            ? '⚠️ Without an LDH shield, irrigation water dissolves the granule rapidly — washing NO₃⁻ past the roots into groundwater!'
+            : '⚠️ بدون غلاف الـ LDH، قطرات الري تذوّب الحبيبة بسرعة وتغسل أيونات النترات (NO₃⁻) بعيداً عن الجذور لتلوّث المياه الجوفية!';
+        }
+      }
+
+      function spawnDroplet(spreadWide) {
+        var w = canvas.clientWidth || 700;
+        var cx = w * 0.52;
+        var offset = spreadWide ? (Math.random() - 0.5) * (w * 0.55) : (Math.random() - 0.5) * 150;
+        droplets.push({
+          x: cx + offset,
+          y: 12 + Math.random() * 18,
+          vy: 2.3 + Math.random() * 1.4,
+          r: 4 + Math.random() * 2
+        });
+      }
+
+      function spawnNitrate(cx, cy, isBuffer) {
+        if (isBuffer) {
+          // Gentle release toward the roots on the left
+          var angle = Math.PI + (Math.random() - 0.45) * 0.85;
+          var speed = 1.0 + Math.random() * 0.6;
+          nitrates.push({
+            x: cx + Math.cos(angle) * 46,
+            y: cy + Math.sin(angle) * 46,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed * 0.5,
+            target: 'root',
+            alpha: 1
+          });
+        } else {
+          // Rapid downward washout into groundwater
+          nitrates.push({
+            x: cx + (Math.random() - 0.5) * 44,
+            y: cy + 18 + Math.random() * 16,
+            vx: (Math.random() - 0.5) * 0.9,
+            vy: 2.1 + Math.random() * 1.3,
+            target: 'groundwater',
+            alpha: 1
+          });
+        }
+      }
+
+      function triggerPulse() {
+        for (var i = 0; i < 14; i++) {
+          spawnDroplet(true);
+        }
+        var w = canvas.clientWidth || 700;
+        var h = canvas.clientHeight || 360;
+        var cx = w * 0.52;
+        var cy = h * 0.44;
+        if (mode === 'control') {
+          for (var j = 0; j < 10; j++) spawnNitrate(cx, cy, false);
+          coreRadius = Math.max(16, coreRadius - 8);
+        } else {
+          for (var k = 0; k < 3; k++) spawnNitrate(cx, cy, true);
+        }
+      }
+
+      function setMode(newMode) {
+        mode = newMode;
+        btnBuf.classList.toggle('active', mode === 'buffer');
+        btnCtrl.classList.toggle('active', mode === 'control');
+        droplets = [];
+        nitrates = [];
+        coreRadius = 38;
+        pollutionLevel = mode === 'buffer' ? 0 : 0.35;
+        updateCaption();
+      }
+
+      btnBuf.addEventListener('click', function () { setMode('buffer'); });
+      btnCtrl.addEventListener('click', function () { setMode('control'); });
+      btnPulse.addEventListener('click', triggerPulse);
+
+      function resizeCanvas() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var rect = canvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          canvas.width = rect.width * dpr;
+          canvas.height = rect.height * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+      }
+
+      function drawScene() {
+        var w = canvas.clientWidth || 700;
+        var h = canvas.clientHeight || 360;
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        var isEn = window.NB && window.NB.lang === 'en';
+
+        ctx.clearRect(0, 0, w, h);
+
+        var skyH = 44;
+        var gwY = h - 68;
+        var soilH = gwY - skyH;
+
+        // 1. Top Irrigation Sky Strip
+        ctx.fillStyle = isDark ? '#0F172A' : '#E0F2FE';
+        ctx.fillRect(0, 0, w, skyH);
+
+        // 2. Soil Layer
+        ctx.fillStyle = isDark ? '#2B2118' : '#EFE3D3';
+        ctx.fillRect(0, skyH, w, soilH);
+
+        // Subtle soil mineral speckles
+        ctx.fillStyle = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(120,85,50,0.08)';
+        for (var s = 0; s < 28; s++) {
+          var sx = ((s * 97) % (w - 20)) + 10;
+          var sy = skyH + 14 + ((s * 53) % (soilH - 24));
+          ctx.beginPath();
+          ctx.arc(sx, sy, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 3. Groundwater Layer
+        var cleanColor = isDark ? [12, 74, 110] : [186, 230, 253];
+        var dirtyColor = isDark ? [127, 29, 29] : [254, 202, 202];
+        var r = Math.round(cleanColor[0] + (dirtyColor[0] - cleanColor[0]) * pollutionLevel);
+        var g = Math.round(cleanColor[1] + (dirtyColor[1] - cleanColor[1]) * pollutionLevel);
+        var b = Math.round(cleanColor[2] + (dirtyColor[2] - cleanColor[2]) * pollutionLevel);
+        ctx.fillStyle = 'rgb(' + r + ',' + g + ',' + b + ')';
+        ctx.fillRect(0, gwY, w, h - gwY);
+
+        // Groundwater label & status badge
+        ctx.font = 'bold 13px Cairo, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = pollutionLevel > 0.45
+          ? (isDark ? '#FCA5A5' : '#991B1B')
+          : (isDark ? '#7DD3FC' : '#0369A1');
+        var gwText = pollutionLevel > 0.45
+          ? (isEn ? '💧 Groundwater — Contaminated with Leached NO₃⁻' : '💧 المياه الجوفية — تلوث بتسرب النترات (NO₃⁻)')
+          : (isEn ? '💧 Groundwater — Clean & Protected' : '💧 المياه الجوفية — نظيفة ومحمية');
+        ctx.fillText(gwText, w * 0.5, gwY + 38);
+
+        // 4. Plant & Roots on Left Side
+        var rootX = Math.max(85, w * 0.2);
+        // Stem & leaves above soil
+        ctx.strokeStyle = '#22C55E';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(rootX, skyH);
+        ctx.lineTo(rootX, 12);
+        ctx.stroke();
+
+        ctx.fillStyle = rootPulse > 0 ? '#4ADE80' : '#22C55E';
+        ctx.beginPath();
+        ctx.ellipse(rootX - 18, 22, 16, 7, -0.45, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(rootX + 18, 22, 16, 7, 0.45, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Branching roots inside soil
+        ctx.strokeStyle = rootPulse > 0 ? '#4ADE80' : (isDark ? '#D6B892' : '#8C6239');
+        ctx.lineWidth = rootPulse > 0 ? 3.5 : 2.5;
+        ctx.beginPath();
+        ctx.moveTo(rootX, skyH);
+        ctx.quadraticCurveTo(rootX - 8, skyH + 55, rootX - 28, skyH + 105);
+        ctx.moveTo(rootX, skyH + 20);
+        ctx.quadraticCurveTo(rootX + 18, skyH + 65, rootX + 42, skyH + 115);
+        ctx.moveTo(rootX, skyH + 35);
+        ctx.lineTo(rootX - 4, skyH + 125);
+        ctx.stroke();
+
+        ctx.fillStyle = isDark ? '#E2E8F0' : '#1E293B';
+        ctx.font = 'bold 12px Cairo, sans-serif';
+        ctx.fillText(isEn ? 'Plant Roots' : 'جذور النبات', rootX, skyH + 145);
+
+        // 5. Center Fertilizer Granule (KNO3 + Optional Mg-Al LDH Shell)
+        var cx = w * 0.56;
+        var cy = skyH + soilH * 0.46;
+
+        // Core KNO3 granule
+        if (mode === 'control') {
+          coreRadius = Math.min(38, coreRadius + 0.04);
+        } else {
+          coreRadius = 38;
+        }
+        ctx.fillStyle = isDark ? '#F8FAFC' : '#FFFFFF';
+        ctx.strokeStyle = isDark ? '#94A3B8' : '#64748B';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, coreRadius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#1E293B';
+        ctx.font = 'bold 13px Cairo, sans-serif';
+        ctx.fillText('KNO₃', cx, cy + 4);
+
+        if (mode === 'buffer') {
+          // Draw Positively Charged Hexagonal Mg-Al LDH (+) Nano-Shell
+          var shellR = 54;
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(tick * 0.004);
+          ctx.strokeStyle = '#22C55E';
+          ctx.lineWidth = 4;
+          ctx.setLineDash([12, 6]);
+          ctx.beginPath();
+          ctx.arc(0, 0, shellR, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Draw '+' charge badges around the LDH shell
+          for (var a = 0; a < 6; a++) {
+            var ang = (a * Math.PI) / 3;
+            var px = Math.cos(ang) * shellR;
+            var py = Math.sin(ang) * shellR;
+            ctx.fillStyle = '#16A34A';
+            ctx.beginPath();
+            ctx.arc(px, py, 9, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 12px sans-serif';
+            ctx.fillText('+', px, py + 4);
+          }
+          ctx.restore();
+
+          ctx.fillStyle = isDark ? '#86EFAC' : '#15803D';
+          ctx.font = 'bold 12px Cairo, sans-serif';
+          ctx.fillText(isEn ? 'Mg-Al LDH (+) Protective Shell' : 'غلاف Mg-Al LDH موجب (+)', cx, cy + 78);
+        } else {
+          ctx.fillStyle = isDark ? '#FCA5A5' : '#B91C1C';
+          ctx.font = 'bold 12px Cairo, sans-serif';
+          ctx.fillText(isEn ? 'Uncoated Granule (Dissolves Fast)' : 'حبيبة مكشوفة (تذوب بسرعة)', cx, cy + 62);
+        }
+
+        // 6. Update & Draw Irrigation Water Droplets
+        for (var i = droplets.length - 1; i >= 0; i--) {
+          var d = droplets[i];
+          d.y += d.vy;
+
+          // Check interaction with granule shell
+          var dx = d.x - cx;
+          var dy = d.y - cy;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          var barrierR = mode === 'buffer' ? 56 : coreRadius;
+
+          if (dist < barrierR) {
+            if (mode === 'buffer') {
+              // Deflect gently around the LDH barrier & trigger controlled ion exchange
+              d.x += (dx >= 0 ? 1.8 : -1.8);
+              if (Math.random() < 0.14 && nitrates.length < 14) {
+                spawnNitrate(cx, cy, true);
+              }
+            } else {
+              // Directly erodes uncoated granule -> burst of NO3- downward
+              coreRadius = Math.max(15, coreRadius - 0.7);
+              if (Math.random() < 0.45 && nitrates.length < 32) {
+                spawnNitrate(cx, cy, false);
+              }
+              droplets.splice(i, 1);
+              continue;
+            }
+          }
+
+          if (d.y > gwY) {
+            droplets.splice(i, 1);
+            continue;
+          }
+
+          ctx.fillStyle = '#38BDF8';
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 7. Update & Draw Nitrate Ions (NO3-)
+        for (var j = nitrates.length - 1; j >= 0; j--) {
+          var n = nitrates[j];
+          n.x += n.vx;
+          n.y += n.vy;
+
+          if (n.target === 'root') {
+            // Guide gently toward plant roots
+            var tx = rootX + 15;
+            var ty = skyH + 75;
+            n.vx += (tx - n.x) * 0.0025;
+            n.vy += (ty - n.y) * 0.0025;
+            if (Math.hypot(n.x - tx, n.y - ty) < 28) {
+              rootPulse = 14;
+              nitrates.splice(j, 1);
+              continue;
+            }
+          } else {
+            // Leaching down into groundwater
+            if (n.y >= gwY + 10) {
+              pollutionLevel = Math.min(1, pollutionLevel + 0.045);
+              nitrates.splice(j, 1);
+              continue;
+            }
+          }
+
+          ctx.fillStyle = '#EF4444';
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, 7.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = 'bold 10px sans-serif';
+          ctx.fillText('−', n.x, n.y + 3.5);
+        }
+
+        if (rootPulse > 0) rootPulse--;
+        if (mode === 'buffer') {
+          pollutionLevel = Math.max(0, pollutionLevel - 0.005);
+        }
+      }
+
+      function loop() {
+        tick++;
+        if (tick % 16 === 0 && droplets.length < 18) {
+          spawnDroplet(false);
+        }
+        drawScene();
+        requestAnimationFrame(loop);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      document.addEventListener('langchange', updateCaption);
+
+      resizeCanvas();
+      updateCaption();
+      // Seed initial particles so animation is alive immediately in <1 second
+      for (var s = 0; s < 6; s++) spawnDroplet(false);
+      requestAnimationFrame(loop);
+    })();
 
     window.ASSISTANT_CONFIG = {
       self: 'index.html',

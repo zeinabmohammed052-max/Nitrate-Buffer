@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nb-cache-v2';
+const CACHE_NAME = 'nb-cache-v4';
 
 const CORE_ASSETS = [
   './',
@@ -23,7 +23,6 @@ const CORE_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      // Cache each asset independently so a missing optional page never breaks installation
       return Promise.allSettled(
         CORE_ASSETS.map((url) =>
           cache.add(new Request(url, { cache: 'reload' })).catch(() => null)
@@ -51,7 +50,6 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // Navigation requests (HTML pages): Network-first, fallback to cache
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
     event.respondWith(
       fetch(req)
@@ -69,7 +67,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static & CDN assets (CSS, JS, Chart.js, Fonts, Icons): Cache-first + background refresh
   const isSameOrigin = url.origin === self.location.origin;
   const isAllowedCdn =
     url.hostname.includes('cdn.jsdelivr.net') ||

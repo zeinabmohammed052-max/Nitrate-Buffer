@@ -64,6 +64,21 @@
     }
   }
 
+  function updateMenuButton() {
+    var lang = window.NB.lang;
+    var menuBtn = document.getElementById('navMenuToggle');
+    var navLinks = document.querySelector('.nav-links');
+    if (!menuBtn || !navLinks) return;
+    var isOpen = navLinks.classList.contains('open');
+    menuBtn.textContent = isOpen ? '✕' : '☰';
+    menuBtn.setAttribute('aria-expanded', String(isOpen));
+    if (lang === 'en') {
+      menuBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    } else {
+      menuBtn.setAttribute('aria-label', isOpen ? 'إغلاق القائمة' : 'فتح القائمة');
+    }
+  }
+
   function updateButtons() {
     var lang = window.NB.lang;
     var theme = window.NB.theme;
@@ -88,6 +103,7 @@
       themeBtn.setAttribute('aria-pressed', String(isDark));
     }
 
+    updateMenuButton();
     updatePwaUI();
   }
 
@@ -170,8 +186,65 @@
     }
   }
 
+  function setupMobileMenu() {
+    var navbar = document.querySelector('.navbar');
+    var navLinks = document.querySelector('.nav-links');
+    var controls = document.querySelector('.nav-controls');
+    if (!navbar || !navLinks || !controls) return;
+
+    if (!navLinks.id) navLinks.id = 'navLinks';
+
+    var menuBtn = document.getElementById('navMenuToggle');
+    if (!menuBtn) {
+      menuBtn = document.createElement('button');
+      menuBtn.type = 'button';
+      menuBtn.id = 'navMenuToggle';
+      menuBtn.className = 'nav-toggle-btn nav-menu-btn';
+      menuBtn.setAttribute('aria-controls', navLinks.id);
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+      controls.appendChild(menuBtn);
+    }
+
+    function setMenuOpen(open) {
+      navLinks.classList.toggle('open', Boolean(open));
+      updateMenuButton();
+    }
+
+    menuBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setMenuOpen(!navLinks.classList.contains('open'));
+    });
+
+    navLinks.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        setMenuOpen(false);
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (navLinks.classList.contains('open') && !navbar.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+        setMenuOpen(false);
+        menuBtn.focus();
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 960 && navLinks.classList.contains('open')) {
+        setMenuOpen(false);
+      }
+    });
+
+    updateMenuButton();
+  }
+
   function setupPWA() {
-    // Ensure manifest & theme-color exist on every page automatically
     if (!document.querySelector('link[rel="manifest"]')) {
       var m = document.createElement('link');
       m.rel = 'manifest';
@@ -192,14 +265,12 @@
       document.head.appendChild(ic);
     }
 
-    // Register Service Worker on HTTP/HTTPS/localhost
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('./sw.js').catch(function () {});
       });
     }
 
-    // Offline status indicator bar
     var bar = document.createElement('div');
     bar.id = 'nbOfflineBar';
     bar.setAttribute('role', 'status');
@@ -218,7 +289,6 @@
     window.addEventListener('offline', syncOnlineState);
     syncOnlineState();
 
-    // Install App button inside navbar controls when supported by browser
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
       deferredInstallPrompt = e;
@@ -271,6 +341,7 @@
     if (langBtn) langBtn.addEventListener('click', window.NB.toggleLang);
     if (themeBtn) themeBtn.addEventListener('click', window.NB.toggleTheme);
 
+    setupMobileMenu();
     setupPWA();
     applyTheme(initialTheme, true);
     applyLang(initialLang, true);

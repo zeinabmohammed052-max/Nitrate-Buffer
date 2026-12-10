@@ -219,17 +219,42 @@
       max-width: 640px; margin: 0 auto; background: var(--surface);
       border: 1px solid var(--border); border-radius: 15px; padding: 1.5rem;
     }
-    .contact-form label { display: block; font-weight: 700; color: var(--heading); margin-bottom: 0.3rem; }
+    .contact-email-badge {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 0.6rem;
+      background: var(--surface-tint); border: 1px solid var(--border);
+      border-radius: 10px; padding: 0.7rem 1rem; margin-bottom: 1.1rem;
+      font-size: 0.92rem; color: var(--heading); font-weight: 700;
+    }
+    .contact-email-badge a { color: var(--secondary); text-decoration: none; direction: ltr; }
+    .contact-email-badge a:hover { text-decoration: underline; }
+    .copy-email-btn {
+      background: var(--surface); color: var(--heading);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.35rem 0.75rem; font-size: 0.84rem; font-weight: 700;
+      cursor: pointer; transition: 0.2s;
+    }
+    .copy-email-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .contact-form label { display: block; font-weight: 700; color: var(--heading); margin-bottom: 0.35rem; }
+    .contact-form input,
     .contact-form textarea {
-      width: 100%; min-height: 120px; border: 1px solid var(--input-border);
+      width: 100%; border: 1px solid var(--input-border);
       border-radius: 10px; padding: 0.7rem 0.8rem; font-size: 1rem;
-      resize: vertical; margin-bottom: 1rem;
+      margin-bottom: 1rem;
       background: var(--bg-light); color: var(--text-dark);
     }
+    .contact-form textarea { min-height: 120px; resize: vertical; }
+    .contact-form input:focus-visible,
     .contact-form textarea:focus-visible { outline: 3px solid var(--secondary); outline-offset: 1px; }
-    .contact-form button {
+    .contact-form button[type="submit"] {
       background: #0077B6; color: white; border: 0; border-radius: 10px;
       padding: 0.7rem 1.5rem; font-weight: 700; font-size: 1rem; cursor: pointer;
+    }
+    .contact-form button[type="submit"]:hover { background: #005f92; }
+    .contact-feedback {
+      display: none; margin-top: 0.9rem; padding: 0.75rem 1rem;
+      border-radius: 10px; background: var(--surface-tint);
+      color: var(--heading); font-weight: 700; font-size: 0.92rem; text-align: center;
     }
 
     .cta { background: var(--hero-grad); color: white; text-align: center; padding: 3.5rem 5%; }
@@ -660,9 +685,19 @@
   <section class="section tight" id="contact">
     <h2 class="section-title" data-i18n="gd.cntTitle">عندك سؤال؟ اتواصل معانا</h2>
     <form class="contact-form" id="contactForm">
-      <label for="cfMsg" data-i18n="gd.cntLbl">سؤالك</label>
-      <textarea id="cfMsg" required placeholder="اكتب سؤالك أو ملاحظتك هنا" data-i18n-placeholder="gd.cntPh"></textarea>
-      <button type="submit" data-i18n="gd.cntBtn">ابعت</button>
+      <div class="contact-email-badge">
+        <span>📧 <a href="mailto:dawoodemad1980@gmail.com">dawoodemad1980@gmail.com</a></span>
+        <button type="button" class="copy-email-btn" id="copyEmailBtn" data-i18n="gd.copyEmail">📋 نسخ الإيميل</button>
+      </div>
+
+      <label for="cfName" data-i18n="gd.cntNameLbl">الاسم أو رقم الموبايل (اختياري)</label>
+      <input type="text" id="cfName" placeholder="مثال: الحاج أحمد - 010xxxxxxxx" data-i18n-placeholder="gd.cntNamePh">
+
+      <label for="cfMsg" data-i18n="gd.cntLbl">سؤالك أو ملاحظتك</label>
+      <textarea id="cfMsg" required placeholder="اكتب سؤالك أو ملاحظتك هنا وهنرد عليك في أقرب وقت..." data-i18n-placeholder="gd.cntPh"></textarea>
+
+      <button type="submit" data-i18n="gd.cntBtn">ابعت الرسالة</button>
+      <div class="contact-feedback" id="contactFeedback" role="status" aria-live="polite"></div>
     </form>
   </section>
 
@@ -802,9 +837,12 @@
         'gd.src2': 'Savings formulas on the <a href="calculator.html">Smart Calculator</a> page.',
         'gd.src3': 'Release curves on the <a href="simulator.html">Release Simulator</a> page.',
         'gd.cntTitle': 'Have a Question? Contact Us',
-        'gd.cntLbl': 'Your Question',
-        'gd.cntPh': 'Write your question or feedback here',
-        'gd.cntBtn': 'Send',
+        'gd.copyEmail': '📋 Copy Email',
+        'gd.cntNameLbl': 'Name or Phone Number (Optional)',
+        'gd.cntNamePh': 'e.g. Ahmed - 010xxxxxxxx',
+        'gd.cntLbl': 'Your Question or Note',
+        'gd.cntPh': 'Write your question or feedback here and we will reply soon...',
+        'gd.cntBtn': 'Send Message',
         'gd.ctaH': 'Ready to Get Started?',
         'gd.ctaP': 'Find the right dose and estimated savings for your crop and area in one minute.',
         'gd.ctaBtn': 'Calculate Your Savings'
@@ -900,20 +938,56 @@
       renderMiniResult();
     });
 
-    var CONTACT_EMAIL = '';
-    var contactSection = document.getElementById('contact');
-    if (!CONTACT_EMAIL) {
-      contactSection.style.display = 'none';
-    } else {
-      document.getElementById('contactForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var msg = document.getElementById('cfMsg').value.trim();
-        if (!msg) return;
-        window.location.href = 'mailto:' + CONTACT_EMAIL +
-          '?subject=' + encodeURIComponent('Question from Farmer Guide') +
-          '&body=' + encodeURIComponent(msg);
-      });
-    }
+    var CONTACT_EMAIL = 'dawoodemad1980@gmail.com';
+    (function () {
+      var copyBtn = document.getElementById('copyEmailBtn');
+      var form = document.getElementById('contactForm');
+      var feedback = document.getElementById('contactFeedback');
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var isEn = window.NB && window.NB.lang === 'en';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(CONTACT_EMAIL).then(function () {
+              copyBtn.textContent = isEn ? '✅ Copied!' : '✅ تم النسخ!';
+              setTimeout(function () {
+                copyBtn.textContent = isEn ? '📋 Copy Email' : '📋 نسخ الإيميل';
+              }, 2200);
+            });
+          } else {
+            prompt(isEn ? 'Copy email address:' : 'انسخ الإيميل:', CONTACT_EMAIL);
+          }
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var isEn = window.NB && window.NB.lang === 'en';
+          var sender = document.getElementById('cfName').value.trim();
+          var msg = document.getElementById('cfMsg').value.trim();
+          if (!msg) return;
+
+          var subject = isEn
+            ? 'Question from Nitrate Buffer Farmer Guide'
+            : 'استفسار من موقع Nitrate Buffer - دليل المزارع';
+          var bodyLines = [];
+          if (sender) {
+            bodyLines.push((isEn ? 'From: ' : 'المرسل: ') + sender);
+          }
+          bodyLines.push((isEn ? 'Question / Note:\n' : 'السؤال أو الملاحظة:\n') + msg);
+
+          feedback.style.display = 'block';
+          feedback.textContent = isEn
+            ? ('Opening your email app to send to ' + CONTACT_EMAIL + '...')
+            : ('جاري فتح تطبيق البريد لإرسال رسالتك إلى ' + CONTACT_EMAIL + '...');
+
+          window.location.href = 'mailto:' + CONTACT_EMAIL +
+            '?subject=' + encodeURIComponent(subject) +
+            '&body=' + encodeURIComponent(bodyLines.join('\n\n'));
+        });
+      }
+    })();
 
     /* Bilingual Built-In Assistant */
     function norm(s) {
