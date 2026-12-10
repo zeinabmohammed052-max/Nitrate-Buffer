@@ -4,39 +4,77 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>الحاسبة الذكية | Nitrate Buffer</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1B4332">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('nb-theme') || 'light';
+        var l = localStorage.getItem('nb-lang') || 'ar';
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        document.documentElement.lang = l === 'en' ? 'en' : 'ar';
+        document.documentElement.dir = l === 'en' ? 'ltr' : 'rtl';
+      } catch (e) {}
+    })();
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
     #calc-form {
-      background: white;
-      max-width: 500px;
+      background: var(--surface);
+      max-width: 560px;
       margin: 0 auto;
       padding: 2rem;
-      border-radius: 15px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.45rem;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+    @media (max-width: 540px) {
+      .form-row-2 { grid-template-columns: 1fr; }
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
     }
 
     #calc-form label {
       font-weight: 700;
-      color: var(--primary);
-      margin-top: 0.8rem;
+      color: var(--heading);
+      margin-top: 0.65rem;
+      font-size: 0.96rem;
     }
 
     #calc-form select,
     #calc-form input {
-      padding: 0.7rem;
-      border: 1px solid #cbd5e1;
+      padding: 0.72rem 0.8rem;
+      border: 1px solid var(--input-border);
       border-radius: 10px;
       font-size: 1rem;
+      background: var(--bg-light);
+      color: var(--text-dark);
+      width: 100%;
     }
 
-    #calc-form button {
-      margin-top: 1.5rem;
-      padding: 0.9rem;
+    .price-hint {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    #calc-form button[type="submit"] {
+      margin-top: 1.4rem;
+      padding: 0.95rem;
       background: var(--accent);
       color: white;
       border: none;
@@ -44,32 +82,144 @@
       font-size: 1.1rem;
       font-weight: 700;
       cursor: pointer;
+      transition: background-color 0.2s, transform 0.15s;
     }
 
-    #calc-form button:hover {
+    #calc-form button[type="submit"]:hover {
       background: var(--primary);
     }
 
     .hidden {
-      display: none;
+      display: none !important;
     }
 
     .results {
-      max-width: 1000px;
+      max-width: 1040px;
       margin: 2.5rem auto 0;
     }
 
     .results-title {
       text-align: center;
-      color: var(--primary);
-      margin-bottom: 1.5rem;
+      color: var(--heading);
+      margin-bottom: 0.4rem;
+      font-size: 1.55rem;
+    }
+    .results-meta {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .results .cards-grid {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .card-sub-pill {
+      display: inline-block;
+      background: var(--surface-tint);
+      color: var(--heading);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin: 0.35rem 0 0.5rem;
+    }
+
+    .breakdown-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      margin-top: 1.5rem;
+      box-shadow: 0 2px 8px var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      text-align: center;
+    }
+    .bd-item strong {
+      display: block;
+      color: var(--heading);
+      font-size: 1.15rem;
+    }
+    .bd-item span {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      margin-top: 1.6rem;
+    }
+    .action-btn {
+      padding: 0.8rem 1.45rem;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .action-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-whatsapp {
+      background: #25D366;
+      color: #FFFFFF;
+    }
+    .btn-print {
+      background: var(--primary);
+      color: #FFFFFF;
     }
 
     .disclaimer {
       text-align: center;
       color: var(--text-muted);
       font-size: 0.9rem;
-      margin-top: 1.5rem;
+      margin-top: 1.4rem;
+    }
+
+    /* Print Header (visible only when printing) */
+    .print-header {
+      display: none;
+      text-align: center;
+      border-bottom: 2px solid #1B4332;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .print-header h2 { color: #1B4332; margin-bottom: 4px; }
+    .print-header p { color: #475569; font-size: 0.9rem; }
+
+    @media print {
+      .navbar, footer, #calc-form, .action-buttons, .as-fab, .as-box, #nbOfflineBar, .section-title {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #1E293B !important;
+      }
+      .section {
+        padding: 0.5rem !important;
+        margin: 0 !important;
+      }
+      .results {
+        margin-top: 0 !important;
+      }
+      .print-header {
+        display: block !important;
+      }
+      .card, .breakdown-box {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        break-inside: avoid;
+      }
     }
   </style>
 </head>
@@ -79,78 +229,194 @@
   <nav class="navbar">
     <a href="index.html" class="logo">🌱 Nitrate <span>Buffer</span></a>
     <ul class="nav-links">
-      <li><a href="index.html">الرئيسية</a></li>
-      <li><a href="calculator.html" class="active">الحاسبة الذكية</a></li>
-      <li><a href="simulator.html">محاكي الإطلاق</a></li>
-      <li><a href="prototype.html">التجارب والبروتوتايب</a></li>
-      <li><a href="guide.html">دليل المزارع</a></li>
+      <li><a href="index.html" data-i18n="nav.home">الرئيسية</a></li>
+      <li><a href="calculator.html" class="active" data-i18n="nav.calculator">الحاسبة الذكية</a></li>
+      <li><a href="simulator.html" data-i18n="nav.simulator">محاكي الإطلاق</a></li>
+      <li><a href="prototype.html" data-i18n="nav.prototype">التجارب والبروتوتايب</a></li>
+      <li><a href="guide.html" data-i18n="nav.guide">دليل المزارع</a></li>
     </ul>
+    <div class="nav-controls">
+      <button type="button" id="langToggle" class="nav-toggle-btn" aria-label="Switch to English">🌐 EN</button>
+      <button type="button" id="themeToggle" class="nav-toggle-btn" aria-label="التبديل للوضع الداكن" aria-pressed="false">🌙 داكن</button>
+    </div>
   </nav>
 
   <!-- Calculator Section -->
   <section class="section">
-    <h2 class="section-title">الحاسبة الذكية للتسميد</h2>
+    <h2 class="section-title" data-i18n="calc.title">الحاسبة الذكية للتسميد (بلغة المزارع)</h2>
 
     <form id="calc-form">
-      <label for="crop">المحصول</label>
-      <select id="crop">
-        <option value="wheat">قمح</option>
-        <option value="maize">ذرة</option>
-        <option value="rice">أرز</option>
-        <option value="tomato">طماطم</option>
-        <option value="potato">بطاطس</option>
-      </select>
+      <div class="form-row-2">
+        <div class="field-group">
+          <label for="crop" data-i18n="calc.crop">المحصول</label>
+          <select id="crop">
+            <option value="wheat" data-i18n="crop.wheat">قمح</option>
+            <option value="maize" data-i18n="crop.maize">ذرة</option>
+            <option value="rice" data-i18n="crop.rice">أرز</option>
+            <option value="tomato" data-i18n="crop.tomato">طماطم</option>
+            <option value="potato" data-i18n="crop.potato">بطاطس</option>
+          </select>
+        </div>
 
-      <label for="area">المساحة (بالفدان)</label>
-      <input type="number" id="area" min="0.1" step="0.1" value="1">
+        <div class="field-group">
+          <label for="soil" data-i18n="calc.soil">نوع التربة</label>
+          <select id="soil">
+            <option value="clay" data-i18n="soil.clay">طينية</option>
+            <option value="loam" data-i18n="soil.loam">طميية</option>
+            <option value="sandy" data-i18n="soil.sandy">رملية</option>
+          </select>
+        </div>
+      </div>
 
-      <label for="soil">نوع التربة</label>
-      <select id="soil">
-        <option value="clay">طينية</option>
-        <option value="loam">طميية</option>
-        <option value="sandy">رملية</option>
-      </select>
+      <div class="field-group">
+        <label for="area" data-i18n="calc.area">المساحة (بالفدان)</label>
+        <input type="number" id="area" min="0.1" step="0.1" value="1" required>
+      </div>
 
-      <button type="submit">احسب</button>
+      <div class="form-row-2">
+        <div class="field-group">
+          <label for="bagPrice" data-i18n="calc.bagPrice">سعر شيكارة السماد 50 كجم (جنيه)</label>
+          <input type="number" id="bagPrice" min="100" step="50" value="2500" required>
+          <span class="price-hint" id="pricePerKgHint">= 50 جنيه / كجم</span>
+        </div>
+
+        <div class="field-group">
+          <label for="ldhPrice" data-i18n="calc.ldhPrice">سعر كيلو مسحوق LDH (جنيه)</label>
+          <input type="number" id="ldhPrice" min="0" step="10" value="160" required>
+          <span class="price-hint" data-i18n="calc.ldhHint">متوسط السعر التقديري ~150–200 ج.م/كجم</span>
+        </div>
+      </div>
+
+      <button type="submit" data-i18n="calc.submit">احسب كمية أرضك وتوفيرك</button>
     </form>
 
     <div id="results" class="results hidden">
-      <h3 class="results-title">النتيجة التقديرية</h3>
+      <div class="print-header">
+        <h2 data-i18n="calc.printTitle">🌱 توصية تسميد Nitrate Buffer</h2>
+        <p id="printDateLine"></p>
+      </div>
+
+      <h3 class="results-title" data-i18n="calc.resTitle">النتيجة التقديرية لأرضك</h3>
+      <p class="results-meta" id="res-meta"></p>
+
       <div class="cards-grid">
         <div class="card">
-          <h3 id="res-fert">-</h3>
-          <h4>كجم سماد Nitrate Buffer مطلوب</h4>
+          <h3 id="res-bags">-</h3>
+          <span class="card-sub-pill" id="res-fert-kg">-</span>
+          <h4 data-i18n="calc.resFert">سماد Nitrate Buffer مطلوب (شيكارة 50 كجم)</h4>
           <p id="res-fert-note"></p>
         </div>
+
+        <div class="card">
+          <h3 id="res-ldh" style="color: var(--primary);">-</h3>
+          <span class="card-sub-pill" id="res-ldh-feddan">-</span>
+          <h4 data-i18n="calc.resLdh">مسحوق Mg-Al LDH مطلوب للتغليف (5%)</h4>
+          <p data-i18n="calc.resLdhNote">بمعدل 50 جم مسحوق لكل كجم سماد (2.5 كجم لكل شيكارة)</p>
+        </div>
+
         <div class="card">
           <h3 id="res-saving" style="color: var(--accent);">-</h3>
-          <h4>توفير في تكلفة السماد</h4>
-          <p id="res-money"></p>
+          <span class="card-sub-pill" id="res-net-money">-</span>
+          <h4 data-i18n="calc.resSave">توفير السماد وصافي التوفير المالي</h4>
+          <p id="res-money-breakdown"></p>
         </div>
+
         <div class="card">
           <h3 id="res-nitrate" style="color: var(--secondary);">-</h3>
-          <h4>كجم نترات اتمنع تسربها للمياه</h4>
-          <p>مقارنة بالسماد التقليدي</p>
+          <span class="card-sub-pill" id="res-bags-saved">-</span>
+          <h4 data-i18n="calc.resNitrate">كجم نترات اتمنع تسربها للمياه</h4>
+          <p data-i18n="calc.resCompare">مقارنة بالسماد التقليدي غير المغلف</p>
         </div>
       </div>
-      <p class="disclaimer">⚠️ الأرقام تقديرية مبنية على أبحاث منشورة، وهتتحدّث بعد اكتمال تجارب الفريق.</p>
+
+      <div class="breakdown-box">
+        <div class="bd-item">
+          <span data-i18n="calc.bdNormalCost">تكلفة السماد التقليدي</span>
+          <strong id="bd-normal">-</strong>
+        </div>
+        <div class="bd-item">
+          <span data-i18n="calc.bdSmartCost">تكلفة سماد Nitrate Buffer + التغليف</span>
+          <strong id="bd-smart">-</strong>
+        </div>
+        <div class="bd-item">
+          <span data-i18n="calc.bdLdhCost">تكلفة طبقة الـ LDH فقط</span>
+          <strong id="bd-ldh">-</strong>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button type="button" id="btnWhatsapp" class="action-btn btn-whatsapp" data-i18n="calc.btnWa">
+          📲 مشاركة النتيجة على واتساب
+        </button>
+        <button type="button" id="btnPrint" class="action-btn btn-print" data-i18n="calc.btnPrint">
+          🖨️ طباعة التوصية
+        </button>
+      </div>
+
+      <p class="disclaimer" data-i18n="calc.disclaimer">⚠️ الأرقام تقديرية مبنية على أبحاث منشورة (تغليف 5%)، وهتتحدّث بعد اكتمال تجارب الفريق.</p>
     </div>
   </section>
 
   <!-- Footer -->
   <footer>
-    <h3>مشروع Nitrate Buffer للأسمدة الذكية</h3>
-    <p>تقنية مبتكرة لتغليف الأسمدة النيتروجينية باستخدام مركبات Mg-Al LDH لحماية المياه الجوفية وزيادة إنتاجية المحاصيل.</p>
-    <div class="copyright">© 2026 جميع الحقوق محفوظة لفريق Nitrate Buffer</div>
+    <h3 data-i18n="footer.title">مشروع Nitrate Buffer للأسمدة الذكية</h3>
+    <p data-i18n="footer.desc">تقنية مبتكرة لتغليف الأسمدة النيتروجينية باستخدام مركبات Mg-Al LDH لحماية المياه الجوفية وزيادة إنتاجية المحاصيل.</p>
+    <div class="copyright" data-i18n="footer.copy">© 2026 جميع الحقوق محفوظة لفريق Nitrate Buffer</div>
   </footer>
 
   <script>
+    window.PAGE_I18N = {
+      en: {
+        _title: 'Smart Calculator | Nitrate Buffer',
+        'calc.title': 'Smart Fertilization Calculator (Farmer Edition)',
+        'calc.crop': 'Crop',
+        'crop.wheat': 'Wheat',
+        'crop.maize': 'Maize (Corn)',
+        'crop.rice': 'Rice',
+        'crop.tomato': 'Tomato',
+        'crop.potato': 'Potato',
+        'calc.area': 'Area (in Feddans)',
+        'calc.soil': 'Soil Type',
+        'soil.clay': 'Clay',
+        'soil.loam': 'Loamy',
+        'soil.sandy': 'Sandy',
+        'calc.bagPrice': 'Fertilizer Price per 50 kg Bag (EGP)',
+        'calc.ldhPrice': 'LDH Powder Price per kg (EGP)',
+        'calc.ldhHint': 'Estimated market range ~150–200 EGP/kg',
+        'calc.submit': 'Calculate Field Dose & Savings',
+        'calc.printTitle': '🌱 Nitrate Buffer Fertilization Recommendation',
+        'calc.resTitle': 'Estimated Results for Your Land',
+        'calc.resFert': 'Nitrate Buffer Needed (50 kg Bags)',
+        'calc.resLdh': 'Mg-Al LDH Powder Needed (5% Coating)',
+        'calc.resLdhNote': '50 g LDH per kg fertilizer (2.5 kg per 50 kg bag)',
+        'calc.resSave': 'Fertilizer Reduction & Net Financial Savings',
+        'calc.resNitrate': 'kg of Nitrate Prevented from Leaching',
+        'calc.resCompare': 'Compared to uncoated conventional fertilizer',
+        'calc.bdNormalCost': 'Conventional Fertilizer Cost',
+        'calc.bdSmartCost': 'Nitrate Buffer + Coating Total Cost',
+        'calc.bdLdhCost': 'LDH Coating Cost Alone',
+        'calc.btnWa': '📲 Share via WhatsApp',
+        'calc.btnPrint': '🖨️ Print Recommendation',
+        'calc.disclaimer': '⚠️ Figures are estimates based on published research (5% coating) and will be updated after team field trials.'
+      }
+    };
+
     const CROP_N_NEED = {
       wheat: 75,
       maize: 120,
       rice: 60,
       tomato: 150,
       potato: 150
+    };
+
+    const CROP_LABELS = {
+      ar: { wheat: 'قمح', maize: 'ذرة', rice: 'أرز', tomato: 'طماطم', potato: 'بطاطس' },
+      en: { wheat: 'Wheat', maize: 'Maize', rice: 'Rice', tomato: 'Tomato', potato: 'Potato' }
+    };
+
+    const SOIL_LABELS = {
+      ar: { clay: 'طينية', loam: 'طميية', sandy: 'رملية' },
+      en: { clay: 'Clay', loam: 'Loamy', sandy: 'Sandy' }
     };
 
     const EFFICIENCY = {
@@ -160,8 +426,91 @@
     };
 
     const N_IN_FERTILIZER = 0.13;
-    const PRICE_PER_KG = 50;
     const N_TO_NITRATE = 4.43;
+    const BAG_KG = 50;
+    const COATING_RATIO = 0.05; // 5% recommended coating
+
+    let lastCalc = null;
+
+    function fmtNum(n, dec) {
+      return Number(n).toLocaleString(window.NB && window.NB.lang === 'en' ? 'en-US' : 'en-US', {
+        minimumFractionDigits: dec || 0,
+        maximumFractionDigits: dec || 0
+      });
+    }
+
+    function updatePriceHint() {
+      const bagPrice = Math.max(0, Number(document.getElementById('bagPrice').value) || 0);
+      const perKg = bagPrice / BAG_KG;
+      const isEn = window.NB && window.NB.lang === 'en';
+      document.getElementById('pricePerKgHint').textContent = isEn
+        ? '= ' + perKg.toFixed(1) + ' EGP / kg'
+        : '= ' + perKg.toFixed(1) + ' جنيه / كجم';
+    }
+
+    function renderCalcResult() {
+      updatePriceHint();
+      if (!lastCalc) return;
+      const isEn = window.NB && window.NB.lang === 'en';
+      const L = isEn ? 'en' : 'ar';
+
+      const cropName = CROP_LABELS[L][lastCalc.crop];
+      const soilName = SOIL_LABELS[L][lastCalc.soil];
+
+      document.getElementById('res-meta').textContent = isEn
+        ? `Crop: ${cropName} | Area: ${lastCalc.area} Feddan | Soil: ${soilName}`
+        : `المحصول: ${cropName} | المساحة: ${lastCalc.area} فدان | التربة: ${soilName}`;
+
+      document.getElementById('printDateLine').textContent = isEn
+        ? `Generated on ${new Date().toLocaleDateString('en-GB')} — ${cropName}, ${lastCalc.area} Feddan (${soilName})`
+        : `تاريخ التوصية: ${new Date().toLocaleDateString('ar-EG')} — ${cropName} | ${lastCalc.area} فدان (${soilName})`;
+
+      // Card 1: Bags + kg
+      document.getElementById('res-bags').textContent = isEn
+        ? lastCalc.smartBags.toFixed(1) + ' bags'
+        : lastCalc.smartBags.toFixed(1) + ' شيكارة';
+      document.getElementById('res-fert-kg').textContent = isEn
+        ? fmtNum(lastCalc.smartFert, 0) + ' kg total'
+        : fmtNum(lastCalc.smartFert, 0) + ' كجم إجمالي';
+      document.getElementById('res-fert-note').textContent = isEn
+        ? `Instead of ${lastCalc.normalBags.toFixed(1)} bags (${fmtNum(lastCalc.normalFert, 0)} kg) of conventional fertilizer`
+        : `بدل ${lastCalc.normalBags.toFixed(1)} شيكارة (${fmtNum(lastCalc.normalFert, 0)} كجم) من السماد التقليدي`;
+
+      // Card 2: LDH powder
+      document.getElementById('res-ldh').textContent = isEn
+        ? lastCalc.ldhTotalKg.toFixed(1) + ' kg'
+        : lastCalc.ldhTotalKg.toFixed(1) + ' كجم';
+      document.getElementById('res-ldh-feddan').textContent = isEn
+        ? lastCalc.ldhPerFeddan.toFixed(1) + ' kg / feddan'
+        : lastCalc.ldhPerFeddan.toFixed(1) + ' كجم / فدان';
+
+      // Card 3: Savings % + Net EGP
+      document.getElementById('res-saving').textContent = lastCalc.savingPct.toFixed(0) + '%';
+      const netPrefix = lastCalc.netSavings >= 0 ? '' : '-';
+      document.getElementById('res-net-money').textContent = isEn
+        ? `Net savings: ${netPrefix}${fmtNum(Math.abs(lastCalc.netSavings), 0)} EGP`
+        : `صافي التوفير: ${netPrefix}${fmtNum(Math.abs(lastCalc.netSavings), 0)} جنيه`;
+      document.getElementById('res-money-breakdown').textContent = isEn
+        ? `Fertilizer saved: ${fmtNum(lastCalc.grossSavedMoney, 0)} EGP − LDH coating: ${fmtNum(lastCalc.ldhCost, 0)} EGP`
+        : `توفير السماد: ${fmtNum(lastCalc.grossSavedMoney, 0)} ج.م − تكلفة التغليف: ${fmtNum(lastCalc.ldhCost, 0)} ج.م`;
+
+      // Card 4: Nitrate prevented + bags saved
+      document.getElementById('res-nitrate').textContent = fmtNum(lastCalc.nitrateSaved, 0);
+      document.getElementById('res-bags-saved').textContent = isEn
+        ? `Saved ${lastCalc.savedBags.toFixed(1)} bags (${fmtNum(lastCalc.savedKg, 0)} kg)`
+        : `وفّرت ${lastCalc.savedBags.toFixed(1)} شيكارة (${fmtNum(lastCalc.savedKg, 0)} كجم)`;
+
+      // Cost Breakdown Strip
+      document.getElementById('bd-normal').textContent = isEn
+        ? fmtNum(lastCalc.normalCost, 0) + ' EGP'
+        : fmtNum(lastCalc.normalCost, 0) + ' جنيه';
+      document.getElementById('bd-smart').textContent = isEn
+        ? fmtNum(lastCalc.smartTotalCost, 0) + ' EGP'
+        : fmtNum(lastCalc.smartTotalCost, 0) + ' جنيه';
+      document.getElementById('bd-ldh').textContent = isEn
+        ? fmtNum(lastCalc.ldhCost, 0) + ' EGP'
+        : fmtNum(lastCalc.ldhCost, 0) + ' جنيه';
+    }
 
     const form = document.getElementById('calc-form');
 
@@ -169,8 +518,11 @@
       event.preventDefault();
 
       const crop = document.getElementById('crop').value;
-      const area = Number(document.getElementById('area').value);
+      const area = Math.max(0.1, Number(document.getElementById('area').value) || 1);
       const soil = document.getElementById('soil').value;
+      const bagPrice = Math.max(0, Number(document.getElementById('bagPrice').value) || 2500);
+      const ldhPrice = Math.max(0, Number(document.getElementById('ldhPrice').value) || 0);
+      const pricePerKg = bagPrice / BAG_KG;
 
       const need = CROP_N_NEED[crop] * area;
       const eff = EFFICIENCY[soil];
@@ -181,21 +533,77 @@
       const normalFert = normalN / N_IN_FERTILIZER;
       const smartFert  = smartN  / N_IN_FERTILIZER;
 
-      const savedKg      = normalFert - smartFert;
-      const savingPct    = (savedKg / normalFert) * 100;
-      const moneySaved   = savedKg * PRICE_PER_KG;
+      const normalBags = normalFert / BAG_KG;
+      const smartBags  = smartFert / BAG_KG;
+      const savedKg    = normalFert - smartFert;
+      const savedBags  = savedKg / BAG_KG;
+      const savingPct  = (savedKg / normalFert) * 100;
+
+      const ldhTotalKg   = smartFert * COATING_RATIO;
+      const ldhPerFeddan = ldhTotalKg / area;
+      const ldhCost      = ldhTotalKg * ldhPrice;
+
+      const normalCost      = normalFert * pricePerKg;
+      const smartFertCost   = smartFert * pricePerKg;
+      const smartTotalCost  = smartFertCost + ldhCost;
+      const grossSavedMoney = savedKg * pricePerKg;
+      const netSavings      = normalCost - smartTotalCost;
+
       const nitrateSaved = (normalN - smartN) * N_TO_NITRATE;
 
-      document.getElementById('res-fert').textContent = smartFert.toFixed(0);
-      document.getElementById('res-fert-note').textContent =
-        'بدل ' + normalFert.toFixed(0) + ' كجم من السماد التقليدي';
-      document.getElementById('res-saving').textContent = savingPct.toFixed(0) + '%';
-      document.getElementById('res-money').textContent =
-        'حوالي ' + moneySaved.toFixed(0) + ' جنيه';
-      document.getElementById('res-nitrate').textContent = nitrateSaved.toFixed(0);
+      lastCalc = {
+        crop, area, soil, bagPrice, ldhPrice,
+        smartFert, normalFert, smartBags, normalBags,
+        savedKg, savedBags, savingPct,
+        ldhTotalKg, ldhPerFeddan, ldhCost,
+        normalCost, smartTotalCost, grossSavedMoney, netSavings,
+        nitrateSaved
+      };
 
-      document.getElementById('results').classList.remove('hidden');
+      renderCalcResult();
+      const resEl = document.getElementById('results');
+      resEl.classList.remove('hidden');
+      resEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
+
+    document.getElementById('bagPrice').addEventListener('input', updatePriceHint);
+
+    document.getElementById('btnWhatsapp').addEventListener('click', function () {
+      if (!lastCalc) return;
+      const isEn = window.NB && window.NB.lang === 'en';
+      const L = isEn ? 'en' : 'ar';
+      const cropName = CROP_LABELS[L][lastCalc.crop];
+      const soilName = SOIL_LABELS[L][lastCalc.soil];
+
+      const msg = isEn
+        ? [
+            '🌱 *Nitrate Buffer — Smart Fertilization Estimate*',
+            `• Crop: ${cropName} | Area: ${lastCalc.area} Feddan | Soil: ${soilName}`,
+            `• Needed: ${lastCalc.smartBags.toFixed(1)} bags (${fmtNum(lastCalc.smartFert, 0)} kg) instead of ${lastCalc.normalBags.toFixed(1)} bags`,
+            `• Mg-Al LDH powder (5%): ${lastCalc.ldhTotalKg.toFixed(1)} kg (${lastCalc.ldhPerFeddan.toFixed(1)} kg/feddan)`,
+            `• Fertilizer saved: ${lastCalc.savingPct.toFixed(0)}% (${lastCalc.savedBags.toFixed(1)} bags)`,
+            `• Net savings (after coating): ${fmtNum(lastCalc.netSavings, 0)} EGP`,
+            `• Nitrate prevented from leaching: ${fmtNum(lastCalc.nitrateSaved, 0)} kg`
+          ].join('\n')
+        : [
+            '🌱 *توصية الحاسبة الذكية — مشروع Nitrate Buffer*',
+            `• المحصول: ${cropName} | المساحة: ${lastCalc.area} فدان | التربة: ${soilName}`,
+            `• الكمية المطلوبة: ${lastCalc.smartBags.toFixed(1)} شيكارة (${fmtNum(lastCalc.smartFert, 0)} كجم) بدل ${lastCalc.normalBags.toFixed(1)} شيكارة`,
+            `• مسحوق LDH للتغليف (5%): ${lastCalc.ldhTotalKg.toFixed(1)} كجم (${lastCalc.ldhPerFeddan.toFixed(1)} كجم/فدان)`,
+            `• توفير في كمية السماد: ${lastCalc.savingPct.toFixed(0)}% (${lastCalc.savedBags.toFixed(1)} شيكارة)`,
+            `• صافي التوفير المالي (بعد تكلفة التغليف): ${fmtNum(lastCalc.netSavings, 0)} جنيه`,
+            `• نترات اتمنع تسربها للمياه: ${fmtNum(lastCalc.nitrateSaved, 0)} كجم`
+          ].join('\n');
+
+      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    });
+
+    document.getElementById('btnPrint').addEventListener('click', function () {
+      window.print();
+    });
+
+    document.addEventListener('langchange', renderCalcResult);
+    updatePriceHint();
   </script>
 
   <script>
@@ -203,15 +611,31 @@
       self: 'calculator.html',
       topic: 'متخصص في الحاسبة الذكية',
       scope: 'الحاسبة الذكية',
-      chips: ['إزاي أستخدم الحاسبة', 'نسبة التوفير'],
+      chips: ['إزاي أستخدم الحاسبة', 'كمية الـ LDH للشيكارة', 'نسبة التوفير'],
       intents: [
         { keys: ['ازاي', 'استخدم', 'خطوات'],
-          answer: 'اختر نوع المحصول، ثم أدخل المساحة بالفدان ونوع التربة، واضغط على احسب لعرض كمية السماد المطلوبة ونسبة التوفير.' },
-        { keys: ['توفير', 'نسبة', 'سعر'],
-          answer: 'يوفر سماد Nitrate Buffer ما بين 30% إلى 45% من كمية السماد المطلوبة حسب نوع التربة مقارنة بالسماد التقليدي.' }
-      ]
+          answer: 'اختار المحصول ونوع التربة، اكتب المساحة بالفدان وسعر شيكارة السماد (50 كجم) عندك، واضغط احسب. هتطلعلك النتيجة بالشكاير والكيلو وصافي التوفير، وتقدر تبعتها واتساب أو تطبعها.' },
+        { keys: ['شيكاره', 'شكاير', 'ldh', 'مسحوق', 'كميه'],
+          answer: 'نسبة التغليف الموصى بها 5%، يعني كل شيكارة سماد (50 كجم) بتحتاج 2.5 كجم من مسحوق Mg-Al LDH (50 جم لكل كجم سماد).' },
+        { keys: ['توفير', 'نسبة', 'سعر', 'صافي'],
+          answer: 'يوفر سماد Nitrate Buffer ما بين 30% إلى 45% من كمية السماد المطلوبة حسب نوع التربة، والحاسبة بتخصم تكلفة التغليف عشان تطلعلك صافي التوفير الحقيقي.' }
+      ],
+      en: {
+        topic: 'specialist in the Smart Calculator',
+        scope: 'the Smart Calculator',
+        chips: ['How to use calculator', 'LDH per bag', 'Net savings'],
+        intents: [
+          { keys: ['how', 'use', 'steps', 'calculate'],
+            answer: 'Select your crop and soil type, enter your area in feddans and your local 50 kg bag price, then click Calculate. You can share the result on WhatsApp or print it.' },
+          { keys: ['bag', 'bags', 'ldh', 'powder', 'amount'],
+            answer: 'At the recommended 5% coating, each 50 kg fertilizer bag requires 2.5 kg of Mg-Al LDH powder (50 g per kg fertilizer).' },
+          { keys: ['saving', 'savings', 'percentage', 'price', 'cost', 'net'],
+            answer: 'Nitrate Buffer cuts required fertilizer by ~30–45% depending on soil type, and the calculator subtracts LDH coating cost to show your real net savings.' }
+        ]
+      }
     };
   </script>
+  <script src="site.js"></script>
   <script src="assistant.js"></script>
 </body>
 </html>

@@ -1,169 +1,957 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>المحاكاة والبيانات | Nitrate Buffer</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <style>
-        /* ستايل خاص بالصفحة فقط */
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المحاكاة والبيانات | Nitrate Buffer</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1B4332">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('nb-theme') || 'light';
+        var l = localStorage.getItem('nb-lang') || 'ar';
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        document.documentElement.lang = l === 'en' ? 'en' : 'ar';
+        document.documentElement.dir = l === 'en' ? 'ltr' : 'rtl';
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .sim-wrapper {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 0;
+    }
+    .sim-heading {
+      text-align: center;
+      color: var(--heading);
+      margin-bottom: 0.8rem;
+    }
+    .sim-heading.spaced {
+      margin-top: 2rem;
+    }
+    .sim-text {
+      line-height: 1.9;
+      text-align: justify;
+      color: var(--text-dark);
+    }
+
+    /* Interactive Control Panel */
+    .sim-controls-card {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 24px;
+      margin: 28px 0;
+      box-shadow: 0 6px 22px var(--shadow);
+    }
+    .sim-controls-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sim-controls-header h2 {
+      color: var(--heading);
+      font-size: 1.35rem;
+      margin: 0;
+    }
+    .sim-presets {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .preset-btn {
+      background: var(--surface-tint);
+      color: var(--heading);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .preset-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .control-box {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .control-label-row label {
+      font-weight: 700;
+      color: var(--heading);
+      font-size: 0.95rem;
+    }
+    .coating-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      direction: ltr;
+    }
+    .sim-range {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 8px;
+      margin: 6px 0;
+    }
+    .range-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      direction: ltr;
+      margin-top: 2px;
+    }
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .seg-btn {
+      background: var(--surface);
+      color: var(--text-dark);
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      padding: 8px 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: center;
+    }
+    .seg-btn:hover {
+      border-color: var(--accent);
+    }
+    .seg-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Live KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .kpi-box {
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+    .kpi-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--heading);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .kpi-val.blue { color: var(--secondary); }
+    .kpi-val.warn { color: #D97706; }
+    .kpi-val.bad { color: #DC2626; }
+    .kpi-lbl {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .sim-status-banner {
+      margin-top: 14px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      background: var(--surface-alt);
+      color: var(--text-dark);
+    }
+    .sim-status-banner.opt {
+      background: #DCFCE7;
+      color: #14532D;
+    }
+    [data-theme="dark"] .sim-status-banner.opt {
+      background: #132A20;
+      color: #86EFAC;
+    }
+    .sim-status-banner.warn {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+    [data-theme="dark"] .sim-status-banner.warn {
+      background: rgba(245, 158, 11, 0.2);
+      color: #FCD34D;
+    }
+    .sim-status-banner.bad {
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+    [data-theme="dark"] .sim-status-banner.bad {
+      background: rgba(220, 38, 38, 0.2);
+      color: #FCA5A5;
+    }
+
+    .sim-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px;
+      border-radius: 12px;
+      margin: 25px 0;
+      box-shadow: 0 2px 10px var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .sim-card h3 {
+      text-align: center;
+      color: var(--heading);
+      margin-bottom: 0.4rem;
+    }
+    .sim-card-sub {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 1rem;
+    }
+    .sim-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin: 25px 0;
+    }
+    .sim-grid-2 .sim-card {
+      margin: 0;
+    }
+    .sim-table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px var(--shadow);
+      border: 1px solid var(--border);
+      margin-top: 1rem;
+    }
+    .sim-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      min-width: 520px;
+    }
+    .sim-table th {
+      background: #0f766e;
+      color: #ffffff;
+      padding: 12px 10px;
+    }
+    [data-theme="dark"] .sim-table th {
+      background: #115e59;
+    }
+    .sim-table td {
+      padding: 12px 10px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-dark);
+    }
+    .sim-table tr.rec-row {
+      background: #dcfce7;
+      font-weight: 700;
+    }
+    .sim-table tr.rec-row td {
+      color: #14532d;
+    }
+    [data-theme="dark"] .sim-table tr.rec-row {
+      background: #132A20;
+    }
+    [data-theme="dark"] .sim-table tr.rec-row td {
+      color: #86efac;
+    }
+    .sim-footnote {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 0.7rem;
+    }
+    .sim-note-center {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Navbar - لا تعدلي هنا -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="logo">Nitrate Buffer</a>
-            <ul class="nav-links">
-                <li><a href="index.html">الرئيسية</a></li>
-                <li><a href="calculator.html">الحاسبة</a></li>
-                <li><a href="simulator.html" class="active">المحاكاة</a></li>
-                <li><a href="prototype.html">التجارب</a></li>
-                <li><a href="guide.html">دليل المزارع</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <!-- Page Header -->
-    <header class="hero compact">
-        <div class="container">
-            <h1>صفحة المحاكاة والبيانات</h1>
-            <p>وصف قصير يشرح هدف الصفحة في سطر أو سطرين</p>
-        </div>
-    </header>
-
-    <!-- Main Content -->
-    <section class="section">
-        <div class="container">
-            <h2>عنوان القسم</h2>
-            <p>وصف مختصر للمحتوى أو الغرض من القسم</p>
-
-<div style="max-width: 950px; margin: 0 auto; padding: 20px;">
-  
-  <h2 style="text-align:center;">المشكلة: النترات بتضيع من التربة</h2>
-  <p style="line-height:1.9; text-align:justify;">
-    النبات بيستخدم أقل من نص النيتروجين اللي المزارع بيحطه. الباقي بيتحول لنترات (NO₃⁻) 
-    والتربة مش بتمسكها لأن حبيبات التربة سالبة الشحنة وبتطردها، فمية الري بتغسلها لتحت الجذور 
-    وتوصل للمصارف والبحيرات وتسبب موت السمك. في مصر، <b>43.9% من النيتروجين اللي بيوصل لبحيرة البرلس 
-    جاي من الأراضي الزراعية</b> (Moussa & Mostafa, 2021).
-  </p>
-
-  <h2 style="text-align:center; margin-top:30px;">الحل: طلاء Mg₄Al-Cl LDH</h2>
-  <p style="line-height:1.9; text-align:justify;">
-    بنغطي حبيبات KNO₃ بطبقة رقيقة من Mg-Al Layered Double Hydroxide بنسبة <b>Mg:Al = 4:1</b> 
-    وهي النسبة الأفضل لانتقائية النترات (Halajnia et al., 2012). الطبقة دي موجبة الشحنة 
-    وبتبادل الأنيونات، لكن وظيفتها الأساسية إنها <b>تبطأ ذوبان الحبيبة نفسها</b>، 
-    لأن سعة الـ LDH القصوى 1.9 mmol NO₃⁻/g بس، فطلاء 5% بيخزن حوالي 1% بس من نترات الحبيبة.
-    في دراسة على تربة جيرية، الـ Mg-Al LDH قلل تسرب النترات لحد <b>76%</b> وزود امتصاص الذرة للنيتروجين (Halajnia et al., 2016).
-  </p>
-
-  <div style="background:white; padding:20px; border-radius:12px; margin:25px 0; box-shadow:0 2px 10px rgba(0,0,0,0.1);">
-    <h3 style="text-align:center;">Graph (1): إطلاق النترات في الميه خلال 7 أيام</h3>
-    <p style="text-align:center; color:#555; font-size:14px;">Expected trend - الحبيبات المطلية هتطلق النترات أبطأ، خصوصاً عند 10%</p>
-    <canvas id="chartRelease" height="280"></canvas>
-  </div>
-
-  <div style="background:white; padding:20px; border-radius:12px; margin:25px 0; box-shadow:0 2px 10px rgba(0,0,0,0.1);">
-    <h3 style="text-align:center;">Graph (2): النترات المتسربة مع كل رية (عمود التربة)</h3>
-    <p style="text-align:center; color:#555; font-size:14px;">الطلاء هيقلل القمة الأولى وهيوزع الفقد على الريات اللي بعدها</p>
-    <canvas id="chartLeach" height="280"></canvas>
-  </div>
-
-  <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:25px 0;">
-    <div style="background:white; padding:20px; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,0.1);">
-      <h3 style="text-align:center;">Graph (3): إجمالي التسرب بعد 5 ريات</h3>
-      <canvas id="chartTotal" height="250"></canvas>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">🌱 Nitrate <span>Buffer</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-i18n="nav.home">الرئيسية</a></li>
+      <li><a href="calculator.html" data-i18n="nav.calculator">الحاسبة الذكية</a></li>
+      <li><a href="simulator.html" class="active" data-i18n="nav.simulator">محاكي الإطلاق</a></li>
+      <li><a href="prototype.html" data-i18n="nav.prototype">التجارب والبروتوتايب</a></li>
+      <li><a href="guide.html" data-i18n="nav.guide">دليل المزارع</a></li>
+    </ul>
+    <div class="nav-controls">
+      <button type="button" id="langToggle" class="nav-toggle-btn" aria-label="Switch to English">🌐 EN</button>
+      <button type="button" id="themeToggle" class="nav-toggle-btn" aria-label="التبديل للوضع الداكن" aria-pressed="false">🌙 داكن</button>
     </div>
-    <div style="background:white; padding:20px; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,0.1);">
-      <h3 style="text-align:center;">Graph (4): وزن الفجل بعد 4 أسابيع</h3>
-      <canvas id="chartRadish" height="250"></canvas>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="hero compact">
+    <div class="container">
+      <h1 data-i18n="sim.heroTitle">محاكي الإطلاق التفاعلي والبيانات العلمية</h1>
+      <p data-i18n="sim.heroDesc">جرّب تغيير نسبة تغليف Mg₄Al-Cl LDH ونوع التربة وكثافة الري وشاهد تأثيرها اللحظي على الذوبان وتسرب النترات ونمو المحصول.</p>
     </div>
-  </div>
+  </header>
 
-  <h3 style="text-align:center;">جدول التكلفة والتوصية</h3>
-  <table style="width:100%; border-collapse:collapse; background:white; box-shadow:0 2px 10px rgba(0,0,0,0.1);">
-    <tr style="background:#0f766e; color:white;">
-      <th style="padding:10px;">الطلاء</th><th>LDH لكل كجم سماد</th><th>التكلفة الإضافية / فدان*</th><th>التوصية</th>
-    </tr>
-    <tr style="text-align:center;"><td style="padding:10px;">2%</td><td>20 g</td><td>US$20-32</td><td>غير موصى به</td></tr>
-    <tr style="text-align:center; background:#dcfce7; font-weight:bold;"><td style="padding:10px;">5%</td><td>50 g</td><td>US$50-80</td><td>RECOMMENDED - أفضل توازن</td></tr>
-    <tr style="text-align:center;"><td style="padding:10px;">10%</td><td>100 g</td><td>US$100-160</td><td>غير موصى به</td></tr>
-  </table>
-  <p style="font-size:13px; color:#666;">*بافتراض 400 كجم سماد للفدان وسعر LDH من US$2.5-4 للكيلو (IndexBox, 2025). طلاء 5% سمكه حوالي 50 µm.</p>
-  
-  <p style="font-size:13px; color:#888; text-align:center; margin-top:20px;">
-    All graphs show expected trends, not measured data; they will be replaced with our results. 
-    Leaching reduction R (%) = (control - coated) / control x 100, ANOVA p &lt; 0.05.
-  </p>
-</div>
+  <!-- Main Content -->
+  <section class="section">
+    <div class="sim-wrapper">
 
+      <h2 class="sim-heading" data-i18n="sim.probTitle">المشكلة: النترات بتضيع من التربة</h2>
+      <p class="sim-text" data-i18n-html="sim.probText">
+        النبات بيستخدم أقل من نص النيتروجين اللي المزارع بيحطه. الباقي بيتحول لنترات (NO₃⁻)
+        والتربة مش بتمسكها لأن حبيبات التربة سالبة الشحنة وبتطردها، فمية الري بتغسلها لتحت الجذور
+        وتوصل للمصارف والبحيرات وتسبب موت السمك. في مصر، <b>43.9% من النيتروجين اللي بيوصل لبحيرة البرلس
+        جاي من الأراضي الزراعية</b> (Moussa &amp; Mostafa, 2021).
+      </p>
+
+      <h2 class="sim-heading spaced" data-i18n="sim.solTitle">الحل: طلاء Mg₄Al-Cl LDH</h2>
+      <p class="sim-text" data-i18n-html="sim.solText">
+        بنغطي حبيبات KNO₃ بطبقة رقيقة من Mg-Al Layered Double Hydroxide بنسبة <b>Mg:Al = 4:1</b>
+        وهي النسبة الأفضل لانتقائية النترات (Halajnia et al., 2012). الطبقة دي موجبة الشحنة
+        وبتبادل الأنيونات، لكن وظيفتها الأساسية إنها <b>تبطأ ذوبان الحبيبة نفسها</b>،
+        لأن سعة الـ LDH القصوى 1.9 mmol NO₃⁻/g بس، فطلاء 5% بيخزن حوالي 1% بس من نترات الحبيبة.
+        في دراسة على تربة جيرية، الـ Mg-Al LDH قلل تسرب النترات لحد <b>76%</b> وزود امتصاص الذرة للنيتروجين (Halajnia et al., 2016).
+      </p>
+
+      <!-- Interactive Control Panel -->
+      <div class="sim-controls-card" id="simControls">
+        <div class="sim-controls-header">
+          <h2 data-i18n="sim.ctrlTitle">🎛️ لوحة التحكم في المحاكاة</h2>
+          <div class="sim-presets">
+            <button type="button" class="preset-btn" id="presetRec" data-i18n="sim.presetRec">⭐ الإعداد الموصى به (5%)</button>
+            <button type="button" class="preset-btn" id="presetSandy" data-i18n="sim.presetSandy">🏜️ تربة رملية + ري غزير</button>
+            <button type="button" class="preset-btn" id="presetZero" data-i18n="sim.presetZero">⚠️ بدون تغليف (0%)</button>
+          </div>
         </div>
-    </section>
 
-    <!-- Footer - لا تعدلي هنا -->
-    <footer class="footer">
-        <div class="container">
-            <p>© 2025 Nitrate Buffer Project</p>
+        <div class="controls-grid">
+          <!-- Coating Slider -->
+          <div class="control-box">
+            <div class="control-label-row">
+              <label for="coatingSlider" data-i18n="sim.lblCoating">نسبة التغليف (LDH)</label>
+              <span class="coating-badge" id="coatingValue">5%</span>
+            </div>
+            <input type="range" id="coatingSlider" class="sim-range" min="0" max="10" step="1" value="5" aria-label="نسبة التغليف">
+            <div class="range-ticks">
+              <span>0%</span><span>2%</span><span>5%</span><span>8%</span><span>10%</span>
+            </div>
+          </div>
+
+          <!-- Soil Type -->
+          <div class="control-box">
+            <div class="control-label-row">
+              <label data-i18n="sim.lblSoil">نوع التربة</label>
+            </div>
+            <div class="seg-group" id="soilGroup" role="group" aria-label="Soil Type">
+              <button type="button" class="seg-btn" data-soil="sandy" data-i18n="sim.soilSandy">رملية</button>
+              <button type="button" class="seg-btn active" data-soil="loam" data-i18n="sim.soilLoam">طميية</button>
+              <button type="button" class="seg-btn" data-soil="clay" data-i18n="sim.soilClay">طينية</button>
+            </div>
+          </div>
+
+          <!-- Irrigation Intensity -->
+          <div class="control-box">
+            <div class="control-label-row">
+              <label data-i18n="sim.lblIrr">كثافة الري</label>
+            </div>
+            <div class="seg-group" id="irrGroup" role="group" aria-label="Irrigation Intensity">
+              <button type="button" class="seg-btn" data-irr="light" data-i18n="sim.irrLight">خفيف / تنقيط</button>
+              <button type="button" class="seg-btn active" data-irr="moderate" data-i18n="sim.irrMod">متوسط</button>
+              <button type="button" class="seg-btn" data-irr="heavy" data-i18n="sim.irrHeavy">غزير / غمر</button>
+            </div>
+          </div>
         </div>
-    </footer>
 
-    <!-- Assistant / JavaScript - ضيفي كودك هنا تحت -->
-    <script>
-        // مثال: تشغيل مساعد ذكي أو كود تفاعلي
-    </script>
+        <!-- Live KPI Strip -->
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpiReduction">70%</div>
+            <div class="kpi-lbl" data-i18n="sim.kpiRed">تقليل التسرب المتوقع</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val blue" id="kpiThickness">~50 µm</div>
+            <div class="kpi-lbl" id="kpiLdhSub" data-i18n="sim.kpiThick">سُمك الغلاف (50 جم/كجم)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpiCost">$50–$80</div>
+            <div class="kpi-lbl" data-i18n="sim.kpiCost">التكلفة المضافة / فدان</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpiDay1">63%</div>
+            <div class="kpi-lbl" data-i18n="sim.kpiDay1">الإطلاق خلال أول 24 ساعة</div>
+          </div>
+        </div>
 
-<script>
-// Graph 1: Release in water 7 days
-new Chart(document.getElementById('chartRelease'), {
-  type: 'line',
-  data: {
-    labels: [0, 0.5, 1, 2, 3, 4, 5, 6, 7],
-    datasets: [
-      { label: 'Uncoated', data: [0, 85, 95, 99, 100, 100, 100, 100, 100], borderColor: '#000000', tension: 0.3 },
-      { label: '2% LDH', data: [0, 60, 75, 85, 90, 93, 95, 97, 98], borderColor: '#f59e0b', tension: 0.3 },
-      { label: '5% LDH', data: [0, 35, 50, 65, 75, 82, 88, 92, 95], borderColor: '#0f766e', tension: 0.3 },
-      { label: '10% LDH', data: [0, 20, 30, 45, 55, 65, 72, 78, 83], borderColor: '#2563eb', tension: 0.3 }
-    ]
-  },
-  options: { scales: { y: { min:0, max:100, title:{display:true, text:'Nitrate released (%)'} }, x: { title:{display:true, text:'Days in water'} } } }
-});
+        <div class="sim-status-banner opt" id="simStatusBanner"></div>
+      </div>
 
-// Graph 2: Leachate per irrigation 1-5
-new Chart(document.getElementById('chartLeach'), {
-  type: 'line',
-  data: {
-    labels: [1,2,3,4,5],
-    datasets: [
-      { label: 'Uncoated', data: [100, 40, 15, 5, 2], borderColor: '#000000', tension: 0.3 },
-      { label: '2% LDH', data: [85, 45, 25, 12, 6], borderColor: '#f59e0b', tension: 0.3 },
-      { label: '5% LDH', data: [60, 50, 35, 22, 12], borderColor: '#0f766e', tension: 0.3 },
-      { label: '10% LDH', data: [45, 40, 32, 24, 16], borderColor: '#2563eb', tension: 0.3 }
-    ]
-  },
-  options: { scales: { y: { min:0, max:100, title:{display:true, text:'Nitrate leached (relative)'} }, x: { title:{display:true, text:'Irrigation number'} } } }
-});
+      <div class="sim-card">
+        <h3 data-i18n="sim.g1.title">Graph (1): إطلاق النترات في الميه خلال 7 أيام</h3>
+        <p class="sim-card-sub" data-i18n="sim.g1.sub">قارن بين السماد التقليدي (Control) ونسبة التغليف اللي اخترتها لحظياً</p>
+        <canvas id="chartRelease" height="270"></canvas>
+      </div>
 
-// Graph 3: Total leached % of control (100, 97, 86, 81)
-new Chart(document.getElementById('chartTotal'), {
-  type: 'bar',
-  data: {
-    labels: ['Uncoated','2% LDH','5% LDH','10% LDH'],
-    datasets: [{ data: [100, 97, 86, 81], backgroundColor: ['#7f1d1d','#f59e0b','#0f766e','#2563eb'] }]
-  },
-  options: { plugins:{legend:{display:false}}, scales:{ y:{min:0,max:100,title:{display:true,text:'Total leached (% of control)'} } } }
-});
+      <div class="sim-card">
+        <h3 data-i18n="sim.g2.title">Graph (2): النترات المتسربة مع كل رية (عمود التربة)</h3>
+        <p class="sim-card-sub" data-i18n="sim.g2.sub">يتأثر المنحنى بنسبة التغليف ونوع التربة وكثافة الري — الغلاف يقلل القمة الأولى ويوزع التغذية</p>
+        <canvas id="chartLeach" height="270"></canvas>
+      </div>
 
-// Graph 4: Radish fresh mass % of control (100, 101, 104, 98)
-new Chart(document.getElementById('chartRadish'), {
-  type: 'bar',
-  data: {
-    labels: ['Uncoated','2% LDH','5% LDH','10% LDH'],
-    datasets: [{ data: [100, 101, 104, 98], backgroundColor: ['#7f1d1d','#f59e0b','#0f766e','#2563eb'] }]
-  },
-  options: { plugins:{legend:{display:false}}, scales:{ y:{min:0,max:120,title:{display:true,text:'Radish fresh mass (% of control)'} } } }
-});
-</script>
+      <div class="sim-grid-2">
+        <div class="sim-card">
+          <h3 data-i18n="sim.g3.title">Graph (3): إجمالي التسرب بعد 5 ريات (% من التقليدي)</h3>
+          <canvas id="chartTotal" height="250"></canvas>
+        </div>
+        <div class="sim-card">
+          <h3 data-i18n="sim.g4.title">Graph (4): وزن الفجل المتوقع بعد 4 أسابيع</h3>
+          <canvas id="chartRadish" height="250"></canvas>
+        </div>
+      </div>
+
+      <h3 class="sim-heading spaced" data-i18n="sim.tableTitle">جدول التكلفة والتوصية</h3>
+      <div class="sim-table-wrap">
+        <table class="sim-table">
+          <thead>
+            <tr>
+              <th data-i18n="sim.th1">الطلاء</th>
+              <th data-i18n="sim.th2">LDH لكل كجم سماد</th>
+              <th data-i18n="sim.th3">التكلفة الإضافية / فدان*</th>
+              <th data-i18n="sim.th4">التوصية</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2%</td>
+              <td>20 g</td>
+              <td>US$20–32</td>
+              <td data-i18n="sim.notRec">غير موصى به</td>
+            </tr>
+            <tr class="rec-row">
+              <td>5%</td>
+              <td>50 g</td>
+              <td>US$50–80</td>
+              <td data-i18n="sim.rec">RECOMMENDED - أفضل توازن</td>
+            </tr>
+            <tr>
+              <td>10%</td>
+              <td>100 g</td>
+              <td>US$100–160</td>
+              <td data-i18n="sim.notRec">غير موصى به</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sim-footnote" data-i18n="sim.footnote">*بافتراض 400 كجم سماد للفدان وسعر LDH من US$2.5–4 للكيلو (IndexBox, 2025). طلاء 5% سمكه حوالي 50 µm.</p>
+
+      <p class="sim-note-center" data-i18n="sim.disclaimer">
+        جميع الرسوم البيانية تعرض نموذجاً محاكياً للاتجاهات المتوقعة بناءً على الدراسات المرجعية، وسيتم معايرتها بنتائج تجارب الفريق المعملية (R% = (control - coated) / control × 100، اختبار ANOVA عند p &lt; 0.05).
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <h3 data-i18n="footer.title">مشروع Nitrate Buffer للأسمدة الذكية</h3>
+    <p data-i18n="footer.desc">تقنية مبتكرة لتغليف الأسمدة النيتروجينية باستخدام مركبات Mg-Al LDH لحماية المياه الجوفية وزيادة إنتاجية المحاصيل.</p>
+    <div class="copyright" data-i18n="footer.copy">© 2026 جميع الحقوق محفوظة لفريق Nitrate Buffer</div>
+  </footer>
+
+  <script>
+    window.PAGE_I18N = {
+      en: {
+        _title: 'Interactive Release Simulator | Nitrate Buffer',
+        'sim.heroTitle': 'Interactive Release Simulator & Scientific Data',
+        'sim.heroDesc': 'Adjust Mg₄Al-Cl LDH coating ratio, soil type, and irrigation intensity to see real-time effects on dissolution, nitrate leaching, and crop growth.',
+        'sim.probTitle': 'The Problem: Nitrates Are Lost from the Soil',
+        'sim.probText': 'Crops use less than half of the nitrogen applied by farmers. The rest turns into nitrates (NO₃⁻), which negatively charged soil particles repel, allowing irrigation water to wash them below the root zone into drains and lakes, causing fish mortality. In Egypt, <b>43.9% of the nitrogen reaching Lake Burullus comes from agricultural lands</b> (Moussa &amp; Mostafa, 2021).',
+        'sim.solTitle': 'The Solution: Mg₄Al-Cl LDH Coating',
+        'sim.solText': 'We coat KNO₃ granules with a thin layer of Mg-Al Layered Double Hydroxide at a <b>Mg:Al = 4:1</b> ratio—the optimal ratio for nitrate selectivity (Halajnia et al., 2012). This positively charged layer exchanges anions, yet its primary role is <b>slowing down granule dissolution</b>, since LDH max capacity is 1.9 mmol NO₃⁻/g (a 5% coating stores only ~1% of the granule nitrate). In calcareous soil studies, Mg-Al LDH reduced nitrate leaching by up to <b>76%</b> and boosted maize nitrogen uptake (Halajnia et al., 2016).',
+        'sim.ctrlTitle': '🎛️ Simulation Control Panel',
+        'sim.presetRec': '⭐ Recommended (5%)',
+        'sim.presetSandy': '🏜️ Sandy + Flood Irrigation',
+        'sim.presetZero': '⚠️ Uncoated (0%)',
+        'sim.lblCoating': 'Coating Ratio (LDH)',
+        'sim.lblSoil': 'Soil Type',
+        'sim.soilSandy': 'Sandy',
+        'sim.soilLoam': 'Loamy',
+        'sim.soilClay': 'Clay',
+        'sim.lblIrr': 'Irrigation Intensity',
+        'sim.irrLight': 'Light / Drip',
+        'sim.irrMod': 'Moderate',
+        'sim.irrHeavy': 'Heavy / Flood',
+        'sim.kpiRed': 'Expected Leaching Reduction',
+        'sim.kpiThick': 'Estimated Shell Thickness',
+        'sim.kpiCost': 'Added Cost / Feddan',
+        'sim.kpiDay1': 'Released in First 24h',
+        'sim.g1.title': 'Graph (1): Nitrate Release in Water Over 7 Days',
+        'sim.g1.sub': 'Compare conventional uncoated fertilizer (Control) against your selected coating in real time',
+        'sim.g2.title': 'Graph (2): Leached Nitrate per Irrigation (Soil Column)',
+        'sim.g2.sub': 'Responds to coating %, soil texture, and irrigation intensity — dampening the initial leaching spike',
+        'sim.g3.title': 'Graph (3): Total Leaching After 5 Irrigations (% of Control)',
+        'sim.g4.title': 'Graph (4): Expected Radish Fresh Mass After 4 Weeks',
+        'sim.tableTitle': 'Cost & Recommendation Table',
+        'sim.th1': 'Coating',
+        'sim.th2': 'LDH per kg Fertilizer',
+        'sim.th3': 'Added Cost / Feddan*',
+        'sim.th4': 'Recommendation',
+        'sim.notRec': 'Not Recommended',
+        'sim.rec': 'RECOMMENDED — Best Balance',
+        'sim.footnote': '*Assuming 400 kg fertilizer per feddan and LDH price of US$2.5–4/kg (IndexBox, 2025). A 5% coating is ~50 µm thick.',
+        'sim.disclaimer': 'All charts display modeled expected trends based on reference studies and will be calibrated with our lab data (R% = (control - coated) / control × 100, ANOVA p < 0.05).'
+      }
+    };
+
+    const simState = {
+      coating: 5,
+      soil: 'loam',
+      irr: 'moderate'
+    };
+
+    const chartInstances = {};
+
+    function computeReleaseCurve(coating) {
+      const days = [0, 0.5, 1, 2, 3, 4, 5, 6, 7];
+      const k = 3.0 * Math.exp(-0.22 * coating);
+      const n = 1.0 - 0.04 * Math.min(coating, 10);
+      return days.map(t => {
+        if (t === 0) return 0;
+        const val = 100 * (1 - Math.exp(-Math.pow(k * t, n)));
+        return Math.round(Math.min(100, val) * 10) / 10;
+      });
+    }
+
+    function computeLeaching(coating, soil, irr) {
+      const soilFactor = { sandy: 1.28, loam: 1.0, clay: 0.72 }[soil];
+      const irrFactor = { light: 0.72, moderate: 1.0, heavy: 1.28 }[irr];
+      const baseCtrl = [52, 24, 12, 7, 5];
+
+      const ctrl = baseCtrl.map(v => Math.round(Math.min(100, v * soilFactor * irrFactor) * 10) / 10);
+      const ctrlTotal = ctrl.reduce((a, b) => a + b, 0);
+
+      const envMod =
+        ({ light: 1.06, moderate: 1.0, heavy: 0.92 }[irr]) *
+        ({ clay: 1.04, loam: 1.0, sandy: 0.94 }[soil]);
+
+      const rawRed = 0.86 * (1 - Math.exp(-0.34 * coating)) * envMod;
+      const reduction = Math.max(0, Math.min(0.84, rawRed));
+
+      const w0 = [0.52, 0.24, 0.12, 0.07, 0.05];
+      const w10 = [0.22, 0.23, 0.21, 0.19, 0.15];
+      const alpha = coating / 10;
+      const weights = w0.map((a, i) => (1 - alpha) * a + alpha * w10[i]);
+
+      const coatedTotal = ctrlTotal * (1 - reduction);
+      const coated = weights.map(w => Math.round(coatedTotal * w * 10) / 10);
+
+      return {
+        ctrl,
+        coated,
+        reductionPct: Math.round(reduction * 100),
+        totalPctOfCtrl: Math.round((coatedTotal / ctrlTotal) * 100)
+      };
+    }
+
+    function computeRadishMass(coating, soil, irr) {
+      if (coating === 0) return 100;
+      const leachPressure =
+        ({ sandy: 1.4, loam: 1.0, clay: 0.65 }[soil]) *
+        ({ light: 0.75, moderate: 1.0, heavy: 1.3 }[irr]);
+      // Benefit peaks around 5-6% coating; >7% can slightly slow early N availability for fast 4-week radish
+      const gain = 10 * leachPressure * Math.sin(Math.min(coating, 8.5) / 8.5 * Math.PI * 0.82);
+      const slowPenalty = coating > 6 ? (coating - 6) * 2.6 * (soil === 'clay' ? 1.25 : 0.9) : 0;
+      return Math.round(Math.max(92, Math.min(122, 100 + gain - slowPenalty)));
+    }
+
+    function getChartPalette() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      return {
+        text: isDark ? '#CBD5E1' : '#334155',
+        grid: isDark ? 'rgba(148,163,184,0.18)' : 'rgba(15,23,42,0.08)',
+        ctrlLine: '#EF4444',
+        selectedLine: isDark ? '#52B788' : '#1B4332',
+        refLine: isDark ? '#38BDF8' : '#0077B6'
+      };
+    }
+
+    function updateKPIs() {
+      const isEn = window.NB && window.NB.lang === 'en';
+      const c = simState.coating;
+      const leach = computeLeaching(c, simState.soil, simState.irr);
+      const release = computeReleaseCurve(c);
+
+      document.getElementById('coatingValue').textContent = c + '%';
+
+      const kpiRed = document.getElementById('kpiReduction');
+      kpiRed.textContent = (c === 0 ? '0%' : '~' + leach.reductionPct + '%');
+      kpiRed.className = 'kpi-val' + (c === 0 ? ' bad' : c < 4 ? ' warn' : '');
+
+      const thickness = c * 10;
+      const gPerKg = c * 10;
+      document.getElementById('kpiThickness').textContent = c === 0 ? '0 µm' : '~' + thickness + ' µm';
+      document.getElementById('kpiLdhSub').textContent = isEn
+        ? 'Shell thickness (' + gPerKg + ' g LDH / kg)'
+        : 'سُمك الغلاف (' + gPerKg + ' جم LDH / كجم)';
+
+      const minCost = c * 10;
+      const maxCost = c * 16;
+      document.getElementById('kpiCost').textContent = c === 0 ? '$0' : '$' + minCost + '–$' + maxCost;
+
+      // Index 2 corresponds to Day 1 (24h)
+      document.getElementById('kpiDay1').textContent = Math.round(release[2]) + '%';
+
+      const banner = document.getElementById('simStatusBanner');
+      if (c === 0) {
+        banner.className = 'sim-status-banner bad';
+        banner.textContent = isEn
+          ? '⚠️ No coating (Control): Rapid dissolution with high nitrate leaching below the root zone.'
+          : '⚠️ بدون تغليف (سماد عادي): ذوبان سريع جداً وهدر مرتفع للنترات مع أول رية.';
+      } else if (c >= 4 && c <= 6) {
+        banner.className = 'sim-status-banner opt';
+        banner.textContent = isEn
+          ? '✅ Optimal zone (' + c + '%): Best balance between expected leaching reduction (~' + leach.reductionPct + '%) and farmer cost.'
+          : '✅ النطاق الموصى به (' + c + '%): أفضل توازن بين تقليل التسرب المتوقع (~' + leach.reductionPct + '%) والتكلفة المناسبة للفلاح.';
+      } else if (c < 4) {
+        banner.className = 'sim-status-banner warn';
+        banner.textContent = isEn
+          ? '⚡ Light coating (' + c + '%): Lower cost, but protection is limited across 5 irrigations.'
+          : '⚡ تغليف خفيف (' + c + '%): تكلفته أقل، لكن الحماية محدودة ومش كافية لـ 5 ريات كاملة.';
+      } else {
+        banner.className = 'sim-status-banner warn';
+        banner.textContent = isEn
+          ? '💰 Thick coating (' + c + '%): Maximum leaching protection (~' + leach.reductionPct + '%), but higher cost and slower early nitrogen release.'
+          : '💰 تغليف سميك (' + c + '%): أعلى حماية من التسرب (~' + leach.reductionPct + '%)، لكن تكلفته مرتفعة وإطلاقه أبطأ لبعض المحاصيل السريعة.';
+      }
+    }
+
+    function renderCharts(rebuild) {
+      const pal = getChartPalette();
+      const isEn = window.NB && window.NB.lang === 'en';
+      const c = simState.coating;
+
+      const lblUncoated = isEn ? 'Uncoated (0% Control)' : 'تقليدي بدون تغليف (0%)';
+      const lblSelected = isEn
+        ? 'Your Selection (' + c + '% LDH)'
+        : 'اختيارك (' + c + '% LDH)';
+      const lblRef5 = isEn ? 'Recommended Benchmark (5%)' : 'المرجع الموصى به (5%)';
+
+      const ctrlRel = computeReleaseCurve(0);
+      const selRel = computeReleaseCurve(c);
+      const ref5Rel = computeReleaseCurve(5);
+
+      const leachSel = computeLeaching(c, simState.soil, simState.irr);
+      const leach5 = computeLeaching(5, simState.soil, simState.irr);
+
+      // Bar chart categories: always show 0%, 2%, 5%, 10%, plus custom if different
+      const barCoatings = [0, 2, 5, 10];
+      if (!barCoatings.includes(c)) {
+        barCoatings.push(c);
+        barCoatings.sort((a, b) => a - b);
+      }
+      const barLabels = barCoatings.map(v => {
+        if (v === 0) return isEn ? '0% (Control)' : '0% (تقليدي)';
+        if (v === c) return isEn ? v + '% ★ Selected' : v + '% ★ اختيارك';
+        return v + '% LDH';
+      });
+      const barTotalData = barCoatings.map(v => computeLeaching(v, simState.soil, simState.irr).totalPctOfCtrl);
+      const barRadishData = barCoatings.map(v => computeRadishMass(v, simState.soil, simState.irr));
+      const barColors = barCoatings.map(v => {
+        if (v === c) return pal.selectedLine;
+        if (v === 0) return '#DC2626';
+        if (v === 5) return '#10B981';
+        return '#94A3B8';
+      });
+
+      const releaseDatasets = [
+        {
+          label: lblUncoated,
+          data: ctrlRel,
+          borderColor: pal.ctrlLine,
+          borderDash: [6, 4],
+          borderWidth: 2.5,
+          tension: 0.3,
+          pointRadius: 3
+        },
+        {
+          label: lblSelected,
+          data: selRel,
+          borderColor: pal.selectedLine,
+          backgroundColor: 'rgba(64, 145, 108, 0.12)',
+          fill: true,
+          borderWidth: 3.5,
+          tension: 0.3,
+          pointRadius: 4
+        }
+      ];
+      if (c !== 5 && c !== 0) {
+        releaseDatasets.push({
+          label: lblRef5,
+          data: ref5Rel,
+          borderColor: pal.refLine,
+          borderDash: [3, 3],
+          borderWidth: 2,
+          tension: 0.3,
+          pointRadius: 2
+        });
+      }
+
+      const leachDatasets = [
+        {
+          label: lblUncoated,
+          data: leachSel.ctrl,
+          borderColor: pal.ctrlLine,
+          borderDash: [6, 4],
+          borderWidth: 2.5,
+          tension: 0.3,
+          pointRadius: 3
+        },
+        {
+          label: lblSelected,
+          data: leachSel.coated,
+          borderColor: pal.selectedLine,
+          backgroundColor: 'rgba(64, 145, 108, 0.14)',
+          fill: true,
+          borderWidth: 3.5,
+          tension: 0.3,
+          pointRadius: 4
+        }
+      ];
+      if (c !== 5 && c !== 0) {
+        leachDatasets.push({
+          label: lblRef5,
+          data: leach5.coated,
+          borderColor: pal.refLine,
+          borderDash: [3, 3],
+          borderWidth: 2,
+          tension: 0.3,
+          pointRadius: 2
+        });
+      }
+
+      if (rebuild || !chartInstances.release) {
+        Object.keys(chartInstances).forEach(k => {
+          if (chartInstances[k]) chartInstances[k].destroy();
+        });
+
+        const makeAxes = (yTitle, xTitle, yMax) => ({
+          y: {
+            min: 0,
+            max: yMax,
+            ticks: { color: pal.text },
+            grid: { color: pal.grid },
+            title: { display: true, text: yTitle, color: pal.text }
+          },
+          x: {
+            ticks: { color: pal.text },
+            grid: { color: pal.grid },
+            title: xTitle ? { display: true, text: xTitle, color: pal.text } : { display: false }
+          }
+        });
+
+        chartInstances.release = new Chart(document.getElementById('chartRelease'), {
+          type: 'line',
+          data: { labels: [0, 0.5, 1, 2, 3, 4, 5, 6, 7], datasets: releaseDatasets },
+          options: {
+            animation: { duration: 250 },
+            plugins: { legend: { labels: { color: pal.text } } },
+            scales: makeAxes(
+              isEn ? 'Nitrate released (%)' : 'النترات المطلقة (%)',
+              isEn ? 'Days in water' : 'الأيام في الماء',
+              100
+            )
+          }
+        });
+
+        chartInstances.leach = new Chart(document.getElementById('chartLeach'), {
+          type: 'line',
+          data: {
+            labels: isEn ? ['Irrig. 1', 'Irrig. 2', 'Irrig. 3', 'Irrig. 4', 'Irrig. 5'] : ['الرية 1', 'الرية 2', 'الرية 3', 'الرية 4', 'الرية 5'],
+            datasets: leachDatasets
+          },
+          options: {
+            animation: { duration: 250 },
+            plugins: { legend: { labels: { color: pal.text } } },
+            scales: makeAxes(
+              isEn ? 'Nitrate leached (relative index)' : 'النترات المتسربة (مؤشر نسبي)',
+              isEn ? 'Irrigation number' : 'رقم الرية',
+              100
+            )
+          }
+        });
+
+        chartInstances.total = new Chart(document.getElementById('chartTotal'), {
+          type: 'bar',
+          data: {
+            labels: barLabels,
+            datasets: [{ data: barTotalData, backgroundColor: barColors, borderRadius: 6 }]
+          },
+          options: {
+            animation: { duration: 250 },
+            plugins: { legend: { display: false } },
+            scales: makeAxes(isEn ? 'Total leached (% of control)' : 'إجمالي التسرب (% من التقليدي)', '', 100)
+          }
+        });
+
+        chartInstances.radish = new Chart(document.getElementById('chartRadish'), {
+          type: 'bar',
+          data: {
+            labels: barLabels,
+            datasets: [{ data: barRadishData, backgroundColor: barColors, borderRadius: 6 }]
+          },
+          options: {
+            animation: { duration: 250 },
+            plugins: { legend: { display: false } },
+            scales: makeAxes(isEn ? 'Radish fresh mass (% of control)' : 'وزن الفجل الطازج (% من التقليدي)', '', 125)
+          }
+        });
+      } else {
+        chartInstances.release.data.datasets = releaseDatasets;
+        chartInstances.release.update();
+
+        chartInstances.leach.data.datasets = leachDatasets;
+        chartInstances.leach.update();
+
+        chartInstances.total.data.labels = barLabels;
+        chartInstances.total.data.datasets[0].data = barTotalData;
+        chartInstances.total.data.datasets[0].backgroundColor = barColors;
+        chartInstances.total.update();
+
+        chartInstances.radish.data.labels = barLabels;
+        chartInstances.radish.data.datasets[0].data = barRadishData;
+        chartInstances.radish.data.datasets[0].backgroundColor = barColors;
+        chartInstances.radish.update();
+      }
+    }
+
+    function syncControlButtons() {
+      document.getElementById('coatingSlider').value = simState.coating;
+      document.querySelectorAll('#soilGroup .seg-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.soil === simState.soil);
+      });
+      document.querySelectorAll('#irrGroup .seg-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.irr === simState.irr);
+      });
+    }
+
+    function refreshAll(rebuild) {
+      syncControlButtons();
+      updateKPIs();
+      renderCharts(rebuild);
+    }
+
+    document.getElementById('coatingSlider').addEventListener('input', function () {
+      simState.coating = Number(this.value);
+      refreshAll(false);
+    });
+
+    document.querySelectorAll('#soilGroup .seg-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        simState.soil = this.dataset.soil;
+        refreshAll(false);
+      });
+    });
+
+    document.querySelectorAll('#irrGroup .seg-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        simState.irr = this.dataset.irr;
+        refreshAll(false);
+      });
+    });
+
+    document.getElementById('presetRec').addEventListener('click', () => {
+      simState.coating = 5; simState.soil = 'loam'; simState.irr = 'moderate';
+      refreshAll(false);
+    });
+    document.getElementById('presetSandy').addEventListener('click', () => {
+      simState.coating = 5; simState.soil = 'sandy'; simState.irr = 'heavy';
+      refreshAll(false);
+    });
+    document.getElementById('presetZero').addEventListener('click', () => {
+      simState.coating = 0; simState.soil = 'sandy'; simState.irr = 'moderate';
+      refreshAll(false);
+    });
+
+    document.addEventListener('themechange', () => refreshAll(true));
+    document.addEventListener('langchange', () => refreshAll(true));
+  </script>
+
+  <script>
+    window.ASSISTANT_CONFIG = {
+      self: 'simulator.html',
+      topic: 'متخصص في محاكي الإطلاق والرسوم البيانية',
+      scope: 'محاكي الإطلاق',
+      chips: ['إزاي أستخدم المحاكي', 'ليش 5% هو الأفضل', 'تأثير التربة الرملية'],
+      intents: [
+        { keys: ['ازاي', 'استخدم', 'محاكي', 'تحكم', 'سلايدر'],
+          answer: 'حرّك مؤشر نسبة التغليف من 0% لـ 10%، واختار نوع تربتك (رملية/طميية/طينية) وكثافة الري، وهتشوف الرسوم الأربعة والأرقام بتتغير قدامك لحظياً.' },
+        { keys: ['5%', 'افضل', 'توصيه', 'توازن', 'تكلفه'],
+          answer: 'طلاء 5% (50 جم LDH لكل كجم سماد، بتكلفة 50–80 دولار للفدان) هو التوصية الأفضل لأنه يحقق أفضل توازن بين تقليل التسرب (حتى 76%) والسعر.' },
+        { keys: ['رمليه', 'تربه', 'ري', 'غمر', 'تنقيط'],
+          answer: 'في التربة الرملية ومع الري الغزير بيضيع معظم السماد العادي في أول رية، عشان كده فايدة تغليف Nitrate Buffer بتبان أوضح بكتير فيها.' },
+        { keys: ['4:1', 'نسبه', 'ldh', 'طلاء', 'ذوبان'],
+          answer: 'نسبة Mg:Al = 4:1 هي الأفضل لانتقائية النترات، وتعمل الطبقة كحاجز يبطئ ذوبان الحبيبة نفسها تدريجياً.' },
+        { keys: ['برلس', 'بحيره', '43', 'مشكله', 'تسرب'],
+          answer: 'في مصر، 43.9% من النيتروجين الواصل لبحيرة البرلس ناتج عن الصرف الزراعي، ويمكن للـ Mg-Al LDH تقليل التسرب حتى 76%.' }
+      ],
+      en: {
+        topic: 'specialist in the Interactive Release Simulator',
+        scope: 'the Release Simulator',
+        chips: ['How to use simulator', 'Why is 5% recommended?', 'Sandy soil effect'],
+        intents: [
+          { keys: ['how', 'use', 'simulator', 'slider', 'control'],
+            answer: 'Slide the LDH coating percentage from 0% to 10% and pick your soil type and irrigation intensity — all four charts and KPI metrics update in real time.' },
+          { keys: ['5%', 'best', 'recommended', 'balance', 'cost'],
+            answer: 'The 5% coating (50 g LDH per kg fertilizer, $50–80/feddan) is recommended because it achieves the best balance between leaching reduction (up to 76%) and affordability.' },
+          { keys: ['sandy', 'soil', 'irrigation', 'flood', 'drip'],
+            answer: 'In sandy soils with heavy irrigation, uncoated fertilizer loses a huge spike on the first irrigation — making Nitrate Buffer protection even more impactful.' },
+          { keys: ['4:1', 'ratio', 'ldh', 'coating', 'dissolve'],
+            answer: 'The Mg:Al = 4:1 ratio provides the best nitrate selectivity, and the coating primarily acts as a physical barrier that slows granule dissolution.' },
+          { keys: ['burullus', 'lake', '43', 'problem', 'leaching'],
+            answer: 'In Egypt, 43.9% of nitrogen reaching Lake Burullus originates from agricultural runoff, and Mg-Al LDH can reduce nitrate leaching by up to 76%.' }
+        ]
+      }
+    };
+  </script>
+  <script src="site.js"></script>
+  <script src="assistant.js"></script>
 </body>
 </html>

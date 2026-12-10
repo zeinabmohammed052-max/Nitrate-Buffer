@@ -4,6 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nitrate Buffer | سماد ذكي مستدام</title>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1B4332">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('nb-theme') || 'light';
+        var l = localStorage.getItem('nb-lang') || 'ar';
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        document.documentElement.lang = l === 'en' ? 'en' : 'ar';
+        document.documentElement.dir = l === 'en' ? 'ltr' : 'rtl';
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,98 +26,151 @@
   <nav class="navbar">
     <a href="index.html" class="logo">🌱 Nitrate <span>Buffer</span></a>
     <ul class="nav-links">
-      <li><a href="index.html" class="active">الرئيسية</a></li>
-      <li><a href="calculator.html">الحاسبة الذكية</a></li>
-      <li><a href="simulator.html">محاكي الإطلاق</a></li>
-      <li><a href="prototype.html">التجارب والبروتوتايب</a></li>
-      <li><a href="guide.html">دليل المزارع</a></li>
+      <li><a href="index.html" class="active" data-i18n="nav.home">الرئيسية</a></li>
+      <li><a href="calculator.html" data-i18n="nav.calculator">الحاسبة الذكية</a></li>
+      <li><a href="simulator.html" data-i18n="nav.simulator">محاكي الإطلاق</a></li>
+      <li><a href="prototype.html" data-i18n="nav.prototype">التجارب والبروتوتايب</a></li>
+      <li><a href="guide.html" data-i18n="nav.guide">دليل المزارع</a></li>
     </ul>
+    <div class="nav-controls">
+      <button type="button" id="langToggle" class="nav-toggle-btn" aria-label="Switch to English">🌐 EN</button>
+      <button type="button" id="themeToggle" class="nav-toggle-btn" aria-label="التبديل للوضع الداكن" aria-pressed="false">🌙 داكن</button>
+    </div>
   </nav>
 
   <!-- Hero Section -->
   <header class="hero">
-    <span class="badge">الجيل الجديد من الأسمدة بطيئة الإطلاق</span>
-    <h1>سماد ذكي يغذي نباتك.. ويحمي مياهنا من التلوث</h1>
-    <p>في <strong>Nitrate Buffer</strong> نستخدم تقنية <strong>Mg-Al LDH</strong> للتحكم في إطلاق النيتروجين حسب حاجة النبات، مما يمنع تسرب النترات ويوفر تكاليف الزراعة.</p>
+    <span class="badge" data-i18n="hero.badge">الجيل الجديد من الأسمدة بطيئة الإطلاق</span>
+    <h1 data-i18n="hero.title">سماد ذكي يغذي نباتك.. ويحمي مياهنا من التلوث</h1>
+    <p data-i18n-html="hero.desc">في <strong>Nitrate Buffer</strong> نستخدم تقنية <strong>Mg-Al LDH</strong> للتحكم في إطلاق النيتروجين حسب حاجة النبات، مما يمنع تسرب النترات ويوفر تكاليف الزراعة.</p>
     <div class="hero-buttons">
-      <a href="calculator.html" class="btn btn-white">احسب توفيرك الآن</a>
-      <a href="simulator.html" class="btn btn-blue">جرب محاكي الإطلاق</a>
+      <a href="calculator.html" class="btn btn-white" data-i18n="hero.btnCalc">احسب توفيرك الآن</a>
+      <a href="simulator.html" class="btn btn-blue" data-i18n="hero.btnSim">جرب محاكي الإطلاق</a>
     </div>
   </header>
 
   <!-- Problem & Solution Section -->
   <section class="section">
-    <h2 class="section-title">لماذا نحتاج إلى حل جذري؟</h2>
+    <h2 class="section-title" data-i18n="prob.title">لماذا نحتاج إلى حل جذري؟</h2>
     <div class="cards-grid">
       <div class="card">
         <h3>50%</h3>
-        <h4>سماد مهدر في التربة</h4>
-        <p>نصف السماد التقليدي يذوب سريعاً مع مياه الري قبل أن يمتصه الجذر.</p>
+        <h4 data-i18n="prob.c1.h4">سماد مهدر في التربة</h4>
+        <p data-i18n="prob.c1.p">نصف السماد التقليدي يذوب سريعاً مع مياه الري قبل أن يمتصه الجذر.</p>
       </div>
       <div class="card">
-        <h3 style="color: var(--secondary);">تلوث النترات</h3>
-        <h4>تهديد للمياه الجوفية</h4>
-        <p>تسرب النترات للمياه الجوفية والمصارف يسبب أضراراً بيئية وصحية جسيمة.</p>
+        <h3 style="color: var(--secondary);" data-i18n="prob.c2.h3">تلوث النترات</h3>
+        <h4 data-i18n="prob.c2.h4">تهديد للمياه الجوفية</h4>
+        <p data-i18n="prob.c2.p">تسرب النترات للمياه الجوفية والمصارف يسبب أضراراً بيئية وصحية جسيمة.</p>
       </div>
       <div class="card">
         <h3 style="color: var(--accent);">Nitrate Buffer</h3>
-        <h4>إطلاق ذكي ومُتحكم فيه</h4>
-        <p>تغليف الحبيبات بطبقات نانوية تعمل كمنظم (Buffer) يطلق الغذاء ببطء طوال الموسم.</p>
+        <h4 data-i18n="prob.c3.h4">إطلاق ذكي ومُتحكم فيه</h4>
+        <p data-i18n="prob.c3.p">تغليف الحبيبات بطبقات نانوية تعمل كمنظم (Buffer) يطلق الغذاء ببطء طوال الموسم.</p>
       </div>
     </div>
   </section>
 
   <!-- How It Works Section -->
   <section class="section" style="padding-top: 0;">
-    <h2 class="section-title">كيف يعمل Nitrate Buffer؟</h2>
+    <h2 class="section-title" data-i18n="how.title">كيف يعمل Nitrate Buffer؟</h2>
     <div class="cards-grid">
       <div class="card" style="border-top: 4px solid var(--primary);">
-        <h3 style="font-size: 1.4rem;">1. التغليف الذكي</h3>
-        <p>يتم دمج أيونات النترات بين طبقات مركب <strong>Mg-Al LDH</strong> الآمن بيئياً، مما يحميها من الذوبان المفاجئ.</p>
+        <h3 style="font-size: 1.4rem;" data-i18n="how.c1.h3">1. التغليف الذكي</h3>
+        <p data-i18n-html="how.c1.p">يتم دمج أيونات النترات بين طبقات مركب <strong>Mg-Al LDH</strong> الآمن بيئياً، مما يحميها من الذوبان المفاجئ.</p>
       </div>
       <div class="card" style="border-top: 4px solid var(--secondary);">
-        <h3 style="font-size: 1.4rem;">2. التبادل الأيوني</h3>
-        <p>عند الري، يحدث تبادل أيوني تدريجي يطلق النيتروجين ببطء يتناسب مع معدل امتصاص جذور النبات.</p>
+        <h3 style="font-size: 1.4rem;" data-i18n="how.c2.h3">2. التبادل الأيوني</h3>
+        <p data-i18n="how.c2.p">عند الري، يحدث تبادل أيوني تدريجي يطلق النيتروجين ببطء يتناسب مع معدل امتصاص جذور النبات.</p>
       </div>
       <div class="card" style="border-top: 4px solid var(--accent);">
-        <h3 style="font-size: 1.4rem;">3. صفر تلوث</h3>
-        <p>يستفيد النبات بأقصى كمية من السماد، وتبقى المياه الجوفية نظيفة تماماً من تسرب النترات.</p>
+        <h3 style="font-size: 1.4rem;" data-i18n="how.c3.h3">3. صفر تلوث</h3>
+        <p data-i18n="how.c3.p">يستفيد النبات بأقصى كمية من السماد، وتبقى المياه الجوفية نظيفة تماماً من تسرب النترات.</p>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
   <footer>
-    <h3>مشروع Nitrate Buffer للأسمدة الذكية</h3>
-    <p>تقنية مبتكرة لتغليف الأسمدة النيتروجينية باستخدام مركبات Mg-Al LDH لحماية المياه الجوفية وزيادة إنتاجية المحاصيل.</p>
-    <div class="copyright">© 2026 جميع الحقوق محفوظة لفريق Nitrate Buffer</div>
+    <h3 data-i18n="footer.title">مشروع Nitrate Buffer للأسمدة الذكية</h3>
+    <p data-i18n="footer.desc">تقنية مبتكرة لتغليف الأسمدة النيتروجينية باستخدام مركبات Mg-Al LDH لحماية المياه الجوفية وزيادة إنتاجية المحاصيل.</p>
+    <div class="copyright" data-i18n="footer.copy">© 2026 جميع الحقوق محفوظة لفريق Nitrate Buffer</div>
   </footer>
 
-<script>
-  window.ASSISTANT_CONFIG = {
-    self: 'index.html',
-    topic: 'متخصص في فكرة المشروع',
-    scope: 'فكرة المشروع',
-    chips: ['إيه هو Nitrate Buffer', 'إزاي بيشتغل', 'المشكلة'],
-    intents: [
-      { keys: ['ايه', 'يعني', 'nitrate', 'buffer', 'مشروع', 'فكره'],
-        answer: 'Nitrate Buffer سماد ذكي بيستخدم تقنية Mg-Al LDH للتحكم في إطلاق النيتروجين حسب حاجة النبات، فيمنع تسرب النترات ويوفر تكاليف الزراعة.',
-        next: ['إزاي بيشتغل', 'المشكلة'] },
-      { keys: ['ازاي', 'بيشتغل', 'تغليف', 'تبادل', 'ldh'],
-        answer: 'بيشتغل في 3 خطوات: 1) التغليف الذكي: النترات بتتدمج بين طبقات Mg-Al LDH. 2) التبادل الأيوني: مع الري بيطلق النيتروجين ببطء. 3) صفر تلوث: النبات بيستفيد والمياه الجوفية بتفضل نضيفة.',
-        link: ['simulator.html', 'جرّب محاكي الإطلاق'] },
-      { keys: ['مشكله', 'هدر', 'مهدر', 'تلوث', 'جوفيه', 'نترات'],
-        answer: 'نص السماد التقليدي تقريباً بيذوب بسرعة مع الري قبل ما الجذر يمتصه، والنترات بتتسرب للمياه الجوفية والمصارف وبتسبب أضرار بيئية وصحية.',
-        link: ['prototype.html', 'شوف التجارب والدراسات'] },
-      { keys: ['حاسبه', 'توفير', 'احسب', 'كميه', 'فلوس'],
-        answer: 'الحاسبة الذكية بتحسبلك كمية السماد المناسبة وحجم التوفير حسب محصولك ومساحتك.',
-        link: ['calculator.html', 'افتح الحاسبة الذكية'] },
-      { keys: ['استخدام', 'استخدم', 'مزارع', 'خطوات', 'دليل'],
-        answer: 'في صفحة دليل المزارع هتلاقي خطوات الاستخدام والأسئلة الشائعة وشرح صوتي بالمصري.',
-        link: ['guide.html', 'افتح دليل المزارع'] }
-    ]
-  };
-</script>
-<script src="assistant.js"></script>
+  <script>
+    window.PAGE_I18N = {
+      en: {
+        _title: 'Nitrate Buffer | Sustainable Smart Fertilizer',
+        'hero.badge': 'Next-Generation Slow-Release Fertilizers',
+        'hero.title': 'Smart Fertilizer That Feeds Your Crops.. and Protects Our Water',
+        'hero.desc': 'At <strong>Nitrate Buffer</strong>, we use <strong>Mg-Al LDH</strong> technology to regulate nitrogen release according to crop demand, preventing nitrate leaching and cutting farming costs.',
+        'hero.btnCalc': 'Calculate Your Savings',
+        'hero.btnSim': 'Try Release Simulator',
+        'prob.title': 'Why Do We Need a Radical Solution?',
+        'prob.c1.h4': 'Wasted Fertilizer in Soil',
+        'prob.c1.p': 'Half of conventional fertilizer dissolves rapidly with irrigation water before roots can absorb it.',
+        'prob.c2.h3': 'Nitrate Pollution',
+        'prob.c2.h4': 'Threat to Groundwater',
+        'prob.c2.p': 'Nitrate leaching into groundwater and agricultural drains causes serious environmental and health harm.',
+        'prob.c3.h4': 'Smart Controlled Release',
+        'prob.c3.p': 'Coating granules with nano-layers that act as a buffer, releasing nutrients gradually throughout the season.',
+        'how.title': 'How Does Nitrate Buffer Work?',
+        'how.c1.h3': '1. Smart Coating',
+        'how.c1.p': 'Nitrate ions are protected by environmentally safe <strong>Mg-Al LDH</strong> layers, shielding them from rapid dissolution.',
+        'how.c2.h3': '2. Ion Exchange',
+        'how.c2.p': 'During irrigation, gradual ion exchange releases nitrogen slowly to match root absorption rates.',
+        'how.c3.h3': '3. Zero Pollution',
+        'how.c3.p': 'Crops absorb the maximum amount of nutrients while groundwater stays clean from nitrate runoff.'
+      }
+    };
+
+    window.ASSISTANT_CONFIG = {
+      self: 'index.html',
+      topic: 'متخصص في فكرة المشروع',
+      scope: 'فكرة المشروع',
+      chips: ['إيه هو Nitrate Buffer', 'إزاي بيشتغل', 'المشكلة'],
+      intents: [
+        { keys: ['ايه', 'يعني', 'nitrate', 'buffer', 'مشروع', 'فكره'],
+          answer: 'Nitrate Buffer سماد ذكي بيستخدم تقنية Mg-Al LDH للتحكم في إطلاق النيتروجين حسب حاجة النبات، فيمنع تسرب النترات ويوفر تكاليف الزراعة.',
+          next: ['إزاي بيشتغل', 'المشكلة'] },
+        { keys: ['ازاي', 'بيشتغل', 'تغليف', 'تبادل', 'ldh'],
+          answer: 'بيشتغل في 3 خطوات: 1) التغليف الذكي: النترات بتتدمج بين طبقات Mg-Al LDH. 2) التبادل الأيوني: مع الري بيطلق النيتروجين ببطء. 3) صفر تلوث: النبات بيستفيد والمياه الجوفية بتفضل نضيفة.',
+          link: ['simulator.html', 'جرّب محاكي الإطلاق'] },
+        { keys: ['مشكله', 'هدر', 'مهدر', 'تلوث', 'جوفيه', 'نترات'],
+          answer: 'نص السماد التقليدي تقريباً بيذوب بسرعة مع الري قبل ما الجذر يمتصه، والنترات بتتسرب للمياه الجوفية والمصارف وبتسبب أضرار بيئية وصحية.',
+          link: ['prototype.html', 'شوف التجارب والدراسات'] },
+        { keys: ['حاسبه', 'توفير', 'احسب', 'كميه', 'فلوس'],
+          answer: 'الحاسبة الذكية بتحسبلك كمية السماد المناسبة وحجم التوفير حسب محصولك ومساحتك.',
+          link: ['calculator.html', 'افتح الحاسبة الذكية'] },
+        { keys: ['استخدام', 'استخدم', 'مزارع', 'خطوات', 'دليل'],
+          answer: 'في صفحة دليل المزارع هتلاقي خطوات الاستخدام والأسئلة الشائعة وشرح صوتي بالمصري.',
+          link: ['guide.html', 'افتح دليل المزارع'] }
+      ],
+      en: {
+        topic: 'specialist in the project overview',
+        scope: 'the project overview',
+        chips: ['What is Nitrate Buffer?', 'How does it work?', 'The problem'],
+        intents: [
+          { keys: ['what', 'nitrate', 'buffer', 'project', 'idea', 'about'],
+            answer: 'Nitrate Buffer is a smart fertilizer using Mg-Al LDH technology to regulate nitrogen release according to crop demand, preventing nitrate leaching and saving farming costs.',
+            next: ['How does it work?', 'The problem'] },
+          { keys: ['how', 'work', 'works', 'coating', 'exchange', 'ldh'],
+            answer: 'It works in 3 steps: 1) Smart Coating with Mg-Al LDH layers protects granules. 2) Gradual Ion Exchange releases nitrogen slowly during irrigation. 3) Zero Pollution keeps groundwater clean.',
+            link: ['simulator.html', 'Try Release Simulator'] },
+          { keys: ['problem', 'waste', 'pollution', 'groundwater', 'leaching'],
+            answer: 'Nearly half of conventional fertilizer dissolves too fast with irrigation before roots absorb it, leaching nitrates into groundwater and drains.',
+            link: ['prototype.html', 'View Experiments & Studies'] },
+          { keys: ['calculator', 'save', 'savings', 'calculate', 'amount', 'cost'],
+            answer: 'The Smart Calculator estimates the exact fertilizer amount and cost savings for your crop, area, and soil type.',
+            link: ['calculator.html', 'Open Smart Calculator'] },
+          { keys: ['use', 'usage', 'farmer', 'steps', 'guide'],
+            answer: 'Check the Farmer Guide page for easy usage steps, FAQs, and audio instructions.',
+            link: ['guide.html', 'Open Farmer Guide'] }
+        ]
+      }
+    };
+  </script>
+  <script src="site.js"></script>
+  <script src="assistant.js"></script>
 </body>
 </html>

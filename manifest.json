@@ -1,0 +1,26 @@
+{
+  "name": "Nitrate Buffer | سماد ذكي مستدام",
+  "short_name": "Nitrate Buffer",
+  "description": "منصة Nitrate Buffer التفاعلية لتغليف الأسمدة النيتروجينية بمركبات Mg-Al LDH: حاسبة التسميد للفلاح، محاكي الإطلاق، ودليل الاستخدام بدون إنترنت.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F8FAFC",
+  "theme_color": "#1B4332",
+  "dir": "rtl",
+  "lang": "ar",
+  "categories": [
+    "agriculture",
+    "education",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
