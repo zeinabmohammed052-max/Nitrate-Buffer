@@ -1,781 +1,987 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>التجارب والبروتوتايب | Nitrate Buffer</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التجارب والبروتوتايب | Nitrate Buffer</title>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1B4332">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('nb-theme') || 'light';
+        var l = localStorage.getItem('nb-lang') || 'ar';
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        document.documentElement.lang = l === 'en' ? 'en' : 'ar';
+        document.documentElement.dir = l === 'en' ? 'ltr' : 'rtl';
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
 
-    <style>
-        :root {
-            --primary-green: var(--primary);
-            --secondary-blue: var(--secondary);
-            --accent-green: var(--accent);
-            --white: #FFFFFF;
-            --border-color: #E2E8F0;
-        }
+  <style>
+    :root {
+      --primary-green: var(--heading);
+      --secondary-blue: var(--secondary);
+      --accent-green: var(--accent);
+      --white: var(--surface);
+      --border-color: var(--border);
+    }
 
-        /* Lab Preparation Steps */
-        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
-        .step-card {
-            background: var(--white);
-            border-radius: 14px;
-            padding: 25px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-            border-top: 4px solid var(--accent-green);
-            transition: transform 0.3s ease;
-        }
-        .step-card:hover { transform: translateY(-5px); }
-        .step-number {
-            background-color: var(--primary-green);
-            color: var(--white);
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            margin-bottom: 15px;
-        }
-        .step-card h3 { color: var(--primary-green); font-size: 1.2rem; margin-bottom: 10px; }
-        .step-card p { font-size: 0.95rem; color: var(--text-muted); }
-        .chem-badge {
-            display: inline-block;
-            background: #E0F2FE;
-            color: var(--secondary-blue);
-            font-weight: 700;
-            font-size: 0.85rem;
-            padding: 4px 10px;
-            border-radius: 6px;
-            margin-top: 10px;
-            direction: ltr;
-        }
+    /* Lab Preparation Steps */
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 25px;
+      box-shadow: 0 4px 15px var(--shadow);
+      border-top: 4px solid var(--accent-green);
+      transition: transform 0.3s ease, background-color 0.25s ease;
+    }
+    .step-card:hover { transform: translateY(-5px); }
+    .step-number {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+    .step-card h3 { color: var(--heading); font-size: 1.2rem; margin-bottom: 10px; }
+    .step-card p { font-size: 0.95rem; color: var(--text-muted); }
+    .chem-badge {
+      display: inline-block;
+      background: #E0F2FE;
+      color: #0077B6;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-top: 10px;
+      direction: ltr;
+    }
+    [data-theme="dark"] .chem-badge {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7DD3FC;
+    }
 
-        /* Visual Comparison */
-        .method-compare-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 24px;
-            margin-top: 40px;
-        }
-        .method-box {
-            border-radius: 16px;
-            padding: 28px;
-            position: relative;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-        }
-        .method-box.winner {
-            background: linear-gradient(135deg, #ECFDF5 0%, #D8F3DC 100%);
-            border: 2px solid var(--accent-green);
-        }
-        .method-box.loser {
-            background: #FEF2F2;
-            border: 2px dashed #FCA5A5;
-        }
-        .method-tag {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-        .tag-win { background: var(--primary-green); color: var(--white); }
-        .tag-lose { background: #DC2626; color: var(--white); }
-        .method-box h3 { font-size: 1.25rem; margin-bottom: 10px; color: var(--text-dark); }
-        .method-box ul { list-style: none; margin-top: 12px; }
-        .method-box ul li { font-size: 0.95rem; margin-bottom: 8px; }
+    /* Visual Comparison */
+    .method-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .method-box {
+      border-radius: 16px;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 4px 15px var(--shadow);
+    }
+    .method-box.winner {
+      background: linear-gradient(135deg, #ECFDF5 0%, #D8F3DC 100%);
+      border: 2px solid var(--accent-green);
+    }
+    [data-theme="dark"] .method-box.winner {
+      background: linear-gradient(135deg, #0E291F 0%, #153B2C 100%);
+    }
+    .method-box.loser {
+      background: #FEF2F2;
+      border: 2px dashed #FCA5A5;
+    }
+    [data-theme="dark"] .method-box.loser {
+      background: #2C1518;
+      border-color: #991B1B;
+    }
+    .method-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .tag-win { background: #1B4332; color: #FFFFFF; }
+    .tag-lose { background: #DC2626; color: #FFFFFF; }
+    .method-box h3 { font-size: 1.25rem; margin-bottom: 10px; color: var(--text-dark); }
+    .method-box ul { list-style: none; margin-top: 12px; }
+    .method-box ul li { font-size: 0.95rem; margin-bottom: 8px; color: var(--text-dark); }
 
-        /* Granule Journey Timeline */
-        .timeline-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 20px;
-            position: relative;
-        }
-        .timeline-step {
-            background: var(--white);
-            border-radius: 14px;
-            padding: 24px 20px;
-            text-align: center;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-            border-bottom: 4px solid var(--secondary-blue);
-        }
-        .time-pill {
-            background: #E0F2FE;
-            color: var(--secondary-blue);
-            font-weight: 800;
-            font-size: 0.85rem;
-            padding: 5px 14px;
-            border-radius: 20px;
-            display: inline-block;
-            margin-bottom: 12px;
-        }
-        .timeline-icon { font-size: 2rem; display: block; margin-bottom: 8px; }
-        .timeline-step h3 { color: var(--primary-green); font-size: 1.15rem; margin-bottom: 8px; }
-        .timeline-step p { font-size: 0.9rem; color: var(--text-muted); }
+    /* Granule Journey Timeline */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+      position: relative;
+    }
+    .timeline-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 4px 15px var(--shadow);
+      border-bottom: 4px solid var(--secondary-blue);
+    }
+    .time-pill {
+      background: #E0F2FE;
+      color: #0077B6;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 14px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+    [data-theme="dark"] .time-pill {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7DD3FC;
+    }
+    .timeline-icon { font-size: 2rem; display: block; margin-bottom: 8px; }
+    .timeline-step h3 { color: var(--heading); font-size: 1.15rem; margin-bottom: 8px; }
+    .timeline-step p { font-size: 0.9rem; color: var(--text-muted); }
 
-        /* Test Plan */
-        .test-plan-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-        .plan-col {
-            background: var(--white);
-            border-radius: 16px;
-            padding: 25px 20px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
-            border: 1px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.3s ease;
-        }
-        .plan-col:hover { transform: translateY(-5px); }
-        .plan-col.recommended {
-            border: 2px solid var(--accent-green);
-            background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 35%);
-            position: relative;
-        }
-        .rec-ribbon {
-            background-color: var(--accent-green);
-            color: var(--white);
-            font-size: 0.8rem;
-            font-weight: 700;
-            padding: 4px 12px;
-            border-radius: 20px;
-            display: inline-block;
-            margin-bottom: 10px;
-        }
-        .plan-col h3 { font-size: 1.35rem; color: var(--primary-green); margin-bottom: 6px; }
-        .plan-col .subtitle {
-            font-size: 0.9rem;
-            color: var(--secondary-blue);
-            font-weight: 700;
-            margin-bottom: 16px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--border-color);
-        }
-        .plan-details { list-style: none; margin-bottom: 20px; }
-        .plan-details li {
-            font-size: 0.92rem;
-            margin-bottom: 12px;
-            color: var(--text-dark);
-            padding-right: 14px;
-            position: relative;
-        }
-        .plan-details li::before {
-            content: "•";
-            color: var(--accent-green);
-            font-weight: bold;
-            position: absolute;
-            right: 0;
-        }
-        .plan-verdict {
-            padding: 10px;
-            border-radius: 8px;
-            text-align: center;
-            font-size: 0.88rem;
-            font-weight: 700;
-        }
-        .verdict-bad { background: #FEE2E2; color: #991B1B; }
-        .verdict-neutral { background: #F1F5F9; color: var(--text-muted); }
-        .verdict-best { background: var(--primary-green); color: var(--white); }
+    /* Test Plan */
+    .test-plan-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .plan-col {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 25px 20px;
+      box-shadow: 0 6px 20px var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s ease;
+    }
+    .plan-col:hover { transform: translateY(-5px); }
+    .plan-col.recommended {
+      border: 2px solid var(--accent-green);
+      background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 35%);
+      position: relative;
+    }
+    [data-theme="dark"] .plan-col.recommended {
+      background: linear-gradient(180deg, #132A20 0%, #1E293B 40%);
+    }
+    .rec-ribbon {
+      background-color: var(--accent-green);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+    .plan-col h3 { font-size: 1.35rem; color: var(--heading); margin-bottom: 6px; }
+    .plan-col .subtitle {
+      font-size: 0.9rem;
+      color: var(--secondary-blue);
+      font-weight: 700;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .plan-details { list-style: none; margin-bottom: 20px; }
+    .plan-details li {
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+      padding-inline-start: 14px;
+      position: relative;
+    }
+    .plan-details li::before {
+      content: "•";
+      color: var(--accent-green);
+      font-weight: bold;
+      position: absolute;
+      inset-inline-start: 0;
+    }
+    .plan-verdict {
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .verdict-bad { background: #FEE2E2; color: #991B1B; }
+    [data-theme="dark"] .verdict-bad { background: rgba(220, 38, 38, 0.22); color: #FCA5A5; }
+    .verdict-neutral { background: var(--surface-alt); color: var(--text-muted); }
+    .verdict-best { background: var(--primary); color: #FFFFFF; }
 
-        /* Interactive Chart */
-        .chart-card {
-            background: var(--white);
-            border-radius: 16px;
-            padding: 30px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        .chart-controls {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 25px;
-            flex-wrap: wrap;
-        }
-        .chart-btn {
-            padding: 10px 20px;
-            border: 2px solid var(--primary-green);
-            background: var(--white);
-            color: var(--primary-green);
-            font-family: 'Cairo', sans-serif;
-            font-weight: 700;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        .chart-btn.active, .chart-btn:hover {
-            background: var(--primary-green);
-            color: var(--white);
-        }
-        .chart-legend {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            margin-bottom: 15px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            flex-wrap: wrap;
-        }
-        .legend-dot {
-            display: inline-block;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            margin-left: 6px;
-        }
-        .chart-caption {
-            text-align: center;
-            margin-top: 15px;
-            font-size: 0.92rem;
-            color: var(--text-muted);
-            background: #F8FAFC;
-            padding: 10px;
-            border-radius: 8px;
-        }
+    /* Interactive Chart */
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 6px 20px var(--shadow);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .chart-controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+    .chart-btn {
+      padding: 10px 20px;
+      border: 2px solid var(--heading);
+      background: var(--surface);
+      color: var(--heading);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .chart-btn.active, .chart-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .chart-legend {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-bottom: 15px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      flex-wrap: wrap;
+      color: var(--text-dark);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-inline-end: 6px;
+      vertical-align: middle;
+    }
+    .chart-caption {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 10px;
+      border-radius: 8px;
+    }
 
-        /* Results */
-        .results-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 24px;
-        }
-        .result-card {
-            background: var(--white);
-            border-radius: 14px;
-            padding: 25px;
-            border-right: 5px solid var(--secondary-blue);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-            position: relative;
-        }
-        .expected-badge {
-            display: inline-block;
-            background-color: #FEF3C7;
-            color: #92400E;
-            font-size: 0.78rem;
-            font-weight: 700;
-            padding: 3px 10px;
-            border-radius: 12px;
-            margin-bottom: 10px;
-        }
-        .result-card h3 { color: var(--primary-green); font-size: 1.2rem; margin-bottom: 10px; }
-        .result-card p { color: var(--text-muted); font-size: 0.95rem; }
-        .stat-number {
-            font-size: 1.75rem;
-            font-weight: 800;
-            color: var(--secondary-blue);
-            display: block;
-            margin-bottom: 6px;
-        }
+    /* Results */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 25px;
+      border-inline-start: 5px solid var(--secondary-blue);
+      box-shadow: 0 4px 15px var(--shadow);
+      position: relative;
+    }
+    .expected-badge {
+      display: inline-block;
+      background-color: #FEF3C7;
+      color: #92400E;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    [data-theme="dark"] .expected-badge {
+      background-color: rgba(245, 158, 11, 0.2);
+      color: #FCD34D;
+    }
+    .result-card h3 { color: var(--heading); font-size: 1.2rem; margin-bottom: 10px; }
+    .result-card p { color: var(--text-muted); font-size: 0.95rem; }
+    .stat-number {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--secondary-blue);
+      display: block;
+      margin-bottom: 6px;
+    }
 
-        /* Safety Banner */
-        .safety-banner {
-            background: linear-gradient(135deg, #1B4332 0%, #0077B6 100%);
-            color: var(--white);
-            border-radius: 18px;
-            padding: 35px;
-            margin-top: 45px;
-        }
-        .safety-banner h3 { font-size: 1.5rem; margin-bottom: 20px; text-align: center; }
-        .safety-items {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-        }
-        .safety-item {
-            background: rgba(255, 255, 255, 0.12);
-            padding: 18px;
-            border-radius: 12px;
-            backdrop-filter: blur(4px);
-        }
-        .safety-item strong { display: block; font-size: 1.05rem; margin-bottom: 6px; color: #95D5B2; }
-        .safety-item span { font-size: 0.9rem; opacity: 0.95; }
+    /* Safety Banner */
+    .safety-banner {
+      background: linear-gradient(135deg, #1B4332 0%, #0077B6 100%);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 35px;
+      margin-top: 45px;
+    }
+    [data-theme="dark"] .safety-banner {
+      background: linear-gradient(135deg, #0E291F 0%, #0C4A6E 100%);
+    }
+    .safety-banner h3 { font-size: 1.5rem; margin-bottom: 20px; text-align: center; }
+    .safety-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .safety-item {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 18px;
+      border-radius: 12px;
+      backdrop-filter: blur(4px);
+    }
+    .safety-item strong { display: block; font-size: 1.05rem; margin-bottom: 6px; color: #95D5B2; }
+    .safety-item span { font-size: 0.9rem; opacity: 0.95; }
 
-        /* Before & After Slider */
-        .comparison-wrapper {
-            background: var(--white);
-            padding: 35px;
-            border-radius: 16px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
-            max-width: 850px;
-            margin: 0 auto;
-        }
-        .ba-container {
-            position: relative;
-            width: 100%;
-            height: 340px;
-            border-radius: 12px;
-            overflow: hidden;
-            user-select: none;
-            border: 2px solid var(--primary-green);
-        }
-        .ba-image {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 30px;
-            text-align: center;
-        }
-        .ba-after { background: linear-gradient(135deg, #D8F3DC 0%, #95D5B2 100%); color: var(--primary-green); }
-        .ba-before {
-            background: linear-gradient(135deg, #FDE68A 0%, #FCA5A5 100%);
-            color: #7F1D1D;
-            width: 50%;
-            overflow: hidden;
-            border-left: 4px solid var(--white);
-            z-index: 2;
-        }
-        .ba-badge { position: absolute; top: 15px; padding: 6px 14px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; z-index: 3; }
-        .badge-before { left: 15px; background: #DC2626; color: var(--white); }
-        .badge-after { right: 15px; background: var(--primary-green); color: var(--white); }
-        .ba-slider-control { width: 100%; margin-top: 20px; cursor: ew-resize; accent-color: var(--primary-green); }
+    /* Before & After Slider */
+    .comparison-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 35px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px var(--shadow);
+      max-width: 850px;
+      margin: 0 auto;
+    }
+    .ba-container {
+      position: relative;
+      width: 100%;
+      height: 340px;
+      border-radius: 12px;
+      overflow: hidden;
+      user-select: none;
+      border: 2px solid var(--accent);
+      direction: ltr;
+    }
+    .ba-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      text-align: center;
+    }
+    .ba-after { background: linear-gradient(135deg, #D8F3DC 0%, #95D5B2 100%); color: #1B4332; }
+    [data-theme="dark"] .ba-after { background: linear-gradient(135deg, #132A20 0%, #1B4332 100%); color: #D8F3DC; }
+    .ba-before {
+      background: linear-gradient(135deg, #FDE68A 0%, #FCA5A5 100%);
+      color: #7F1D1D;
+      width: 50%;
+      overflow: hidden;
+      border-right: 4px solid #FFFFFF;
+      z-index: 2;
+    }
+    [data-theme="dark"] .ba-before {
+      background: linear-gradient(135deg, #451A03 0%, #7F1D1D 100%);
+      color: #FECACA;
+    }
+    .ba-badge { position: absolute; top: 15px; padding: 6px 14px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; z-index: 3; }
+    .badge-before { left: 15px; background: #DC2626; color: #FFFFFF; }
+    .badge-after { right: 15px; background: #1B4332; color: #FFFFFF; }
+    .ba-slider-control { width: 100%; margin-top: 20px; cursor: ew-resize; accent-color: var(--accent); direction: ltr; }
 
-        /* Comparison Table */
-        .table-responsive { overflow-x: auto; background: var(--white); border-radius: 14px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); }
-        table { width: 100%; border-collapse: collapse; text-align: right; min-width: 560px; }
-        thead { background-color: var(--primary-green); color: var(--white); }
-        th, td { padding: 16px 20px; border-bottom: 1px solid var(--border-color); }
-        .highlight-col { background-color: #ECFDF5; font-weight: 700; color: var(--primary-green); }
+    /* Comparison Table */
+    .table-responsive {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 4px 15px var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; text-align: start; min-width: 560px; }
+    thead { background-color: var(--nav-bg); color: #FFFFFF; }
+    th, td { padding: 16px 20px; border-bottom: 1px solid var(--border); text-align: start; color: var(--text-dark); }
+    thead th { color: #FFFFFF; }
+    .highlight-col { background-color: var(--surface-tint); font-weight: 700; color: var(--heading); }
 
-        @media (max-width: 992px) {
-            .test-plan-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (max-width: 600px) {
-            .test-plan-grid { grid-template-columns: 1fr; }
-            .ba-container { height: 280px; }
-        }
-    </style>
+    @media (max-width: 992px) {
+      .test-plan-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .test-plan-grid { grid-template-columns: 1fr; }
+      .ba-container { height: 280px; }
+    }
+  </style>
 </head>
 <body>
 
   <nav class="navbar">
     <a href="index.html" class="logo">🌱 Nitrate <span>Buffer</span></a>
     <ul class="nav-links">
-      <li><a href="index.html">الرئيسية</a></li>
-      <li><a href="calculator.html">الحاسبة الذكية</a></li>
-      <li><a href="simulator.html">محاكي الإطلاق</a></li>
-      <li><a href="prototype.html" class="active">التجارب والبروتوتايب</a></li>
-      <li><a href="guide.html">دليل المزارع</a></li>
+      <li><a href="index.html" data-i18n="nav.home">الرئيسية</a></li>
+      <li><a href="calculator.html" data-i18n="nav.calculator">الحاسبة الذكية</a></li>
+      <li><a href="simulator.html" data-i18n="nav.simulator">محاكي الإطلاق</a></li>
+      <li><a href="prototype.html" class="active" data-i18n="nav.prototype">التجارب والبروتوتايب</a></li>
+      <li><a href="guide.html" data-i18n="nav.guide">دليل المزارع</a></li>
     </ul>
+    <div class="nav-controls">
+      <button type="button" id="langToggle" class="nav-toggle-btn" aria-label="Switch to English">🌐 EN</button>
+      <button type="button" id="themeToggle" class="nav-toggle-btn" aria-label="التبديل للوضع الداكن" aria-pressed="false">🌙 داكن</button>
+    </div>
   </nav>
 
   <header class="hero compact">
-    <span class="badge">التجارب والبروتوتايب</span>
-    <h1>كيف يعمل Nitrate Buffer والنتائج العلمية</h1>
-    <p>تعرف على طريقة تجهيز طبقة الحماية Mg₄Al–Cl LDH، ومقارنة التركيزات المختلفة لضمان بقاء السماد في أرضك وتقليل الفاقد مع الري.</p>
+    <span class="badge" data-i18n="pt.badge">التجارب والبروتوتايب</span>
+    <h1 data-i18n="pt.heroTitle">كيف يعمل Nitrate Buffer والنتائج العلمية</h1>
+    <p data-i18n="pt.heroDesc">تعرف على طريقة تجهيز طبقة الحماية Mg₄Al–Cl LDH، ومقارنة التركيزات المختلفة لضمان بقاء السماد في أرضك وتقليل الفاقد مع الري.</p>
   </header>
 
   <section class="section" id="prep">
-    <h2 class="section-title">خطوات تجهيز طبقة الحماية في المعمل</h2>
-    <p class="section-sub">نستخدم معادن آمنة وبسيطة (المغنيسيوم والألومنيوم بنسبة 4:1) لتكوين غلاف رقيق يحمي حبيبات السماد من الذوبان السريع.</p>
+    <h2 class="section-title" data-i18n="pt.prepTitle">خطوات تجهيز طبقة الحماية في المعمل</h2>
+    <p class="section-sub" data-i18n="pt.prepSub">نستخدم معادن آمنة وبسيطة (المغنيسيوم والألومنيوم بنسبة 4:1) لتكوين غلاف رقيق يحمي حبيبات السماد من الذوبان السريع.</p>
 
     <div class="steps-grid">
-        <div class="step-card">
-            <div class="step-number">1</div>
-            <h3>تحضير المحاليل والترسيب</h3>
-            <p>إذابة <strong>21 جم</strong> من كلوريد المغنيسيوم و <strong>6.3 جم</strong> من كلوريد الألومنيوم في 100 مل ماء مقطر خالي من CO₂، والتنقيط مع ضبط القلوية باستخدام NaOH (2M).</p>
-            <span class="chem-badge">Mg:Al (4:1) | pH ≈ 10</span>
-        </div>
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <h3 data-i18n="pt.s1.h">تحضير المحاليل والترسيب</h3>
+        <p data-i18n-html="pt.s1.p">إذابة <strong>21 جم</strong> من كلوريد المغنيسيوم و <strong>6.3 جم</strong> من كلوريد الألومنيوم في 100 مل ماء مقطر خالي من CO₂، والتنقيط مع ضبط القلوية باستخدام NaOH (2M).</p>
+        <span class="chem-badge">Mg:Al (4:1) | pH ≈ 10</span>
+      </div>
 
-        <div class="step-card">
-            <div class="step-number">2</div>
-            <h3>التعتيق الحراري (Aging)</h3>
-            <p>ترك الراسب في حمام مائي دافئ لمدة 24 ساعة حتى تترتب الطبقات الموجبة القادرة على تنظيم حركة أيونات النترات.</p>
-            <span class="chem-badge">65 °C for 24 Hours</span>
-        </div>
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <h3 data-i18n="pt.s2.h">التعتيق الحراري (Aging)</h3>
+        <p data-i18n="pt.s2.p">ترك الراسب في حمام مائي دافئ لمدة 24 ساعة حتى تترتب الطبقات الموجبة القادرة على تنظيم حركة أيونات النترات.</p>
+        <span class="chem-badge">65 °C for 24 Hours</span>
+      </div>
 
-        <div class="step-card">
-            <div class="step-number">3</div>
-            <h3>الغسيل والتجفيف</h3>
-            <p>غسل المادة بالماء المقطر حتى التعادل ثم تجفيفها بدون حرق (بدون تكليس) للحفاظ على قدرتها الطبيعية على التبادل الأيوني في التربة.</p>
-            <span class="chem-badge">pH 7–8 | Dry at 70 °C</span>
-        </div>
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <h3 data-i18n="pt.s3.h">الغسيل والتجفيف</h3>
+        <p data-i18n="pt.s3.p">غسل المادة بالماء المقطر حتى التعادل ثم تجفيفها بدون حرق (بدون تكليس) للحفاظ على قدرتها الطبيعية على التبادل الأيوني في التربة.</p>
+        <span class="chem-badge">pH 7–8 | Dry at 70 °C</span>
+      </div>
 
-        <div class="step-card">
-            <div class="step-number">4</div>
-            <h3>خلط وتغليف حبيبات السماد</h3>
-            <p>خلط حبيبات نترات البوتاسيوم (KNO₃) وتغليفها بمسحوق LDH مباشرة؛ حيث تعطي نسبة <strong>5%</strong> غلافاً متوازناً بسمك ~50 ميكرومتر.</p>
-            <span class="chem-badge">5% Coating (~50 µm)</span>
-        </div>
+      <div class="step-card">
+        <div class="step-number">4</div>
+        <h3 data-i18n="pt.s4.h">خلط وتغليف حبيبات السماد</h3>
+        <p data-i18n-html="pt.s4.p">خلط حبيبات نترات البوتاسيوم (KNO₃) وتغليفها بمسحوق LDH مباشرة؛ حيث تعطي نسبة <strong>5%</strong> غلافاً متوازناً بسمك ~50 ميكرومتر.</p>
+        <span class="chem-badge">5% Coating (~50 µm)</span>
+      </div>
     </div>
 
     <div class="method-compare-grid">
-        <div class="method-box winner">
-            <span class="method-tag tag-win">✅ طريقتنا: التغليف بالخلط المباشر</span>
-            <h3>خلط وتغليف الحبيبات بـ LDH قبل النثر</h3>
-            <ul>
-                <li>✔ <strong>كمية أقل وتكلفة أوفر:</strong> نحتاج 50 جم فقط لكل كجم سماد (5% فقط).</li>
-                <li>✔ <strong>حماية مباشرة للحبيبة:</strong> الغلاف يحيط بحبيبة السماد نفسها ويمنع ذوبانها المفاجئ.</li>
-                <li>✔ <strong>سهولة التطبيق:</strong> الفلاح ينثر السماد المغلف في أرضه بنفس طريقته المعتادة بدون خطوات إضافية.</li>
-            </ul>
-        </div>
+      <div class="method-box winner">
+        <span class="method-tag tag-win" data-i18n="pt.mWin.tag">✅ طريقتنا: التغليف بالخلط المباشر</span>
+        <h3 data-i18n="pt.mWin.h">خلط وتغليف الحبيبات بـ LDH قبل النثر</h3>
+        <ul>
+          <li data-i18n-html="pt.mWin.l1">✔ <strong>كمية أقل وتكلفة أوفر:</strong> نحتاج 50 جم فقط لكل كجم سماد (5% فقط).</li>
+          <li data-i18n-html="pt.mWin.l2">✔ <strong>حماية مباشرة للحبيبة:</strong> الغلاف يحيط بحبيبة السماد نفسها ويمنع ذوبانها المفاجئ.</li>
+          <li data-i18n-html="pt.mWin.l3">✔ <strong>سهولة التطبيق:</strong> الفلاح ينثر السماد المغلف في أرضه بنفس طريقته المعتادة بدون خطوات إضافية.</li>
+        </ul>
+      </div>
 
-        <div class="method-box loser">
-            <span class="method-tag tag-lose">❌ الطريقة التقليدية المكلفة</span>
-            <h3>نثر مادة الـ LDH على التربة بعد التسميد</h3>
-            <ul>
-                <li>✖ <strong>استهلاك ضخم ومكلف:</strong> تتطلب أطناناً لتغطية مساحة الفدان بالكامل.</li>
-                <li>✖ <strong>حماية غير متساوية:</strong> تظل معظم حبيبات السماد مكشوفة وتذوب مع أول رية.</li>
-                <li>✖ <strong>مجهود إضافي:</strong> تحتاج لعملية نثر ثانية منفصلة في الأرض.</li>
-            </ul>
-        </div>
+      <div class="method-box loser">
+        <span class="method-tag tag-lose" data-i18n="pt.mLose.tag">❌ الطريقة التقليدية المكلفة</span>
+        <h3 data-i18n="pt.mLose.h">نثر مادة الـ LDH على التربة بعد التسميد</h3>
+        <ul>
+          <li data-i18n-html="pt.mLose.l1">✖ <strong>استهلاك ضخم ومكلف:</strong> تتطلب أطناناً لتغطية مساحة الفدان بالكامل.</li>
+          <li data-i18n-html="pt.mLose.l2">✖ <strong>حماية غير متساوية:</strong> تظل معظم حبيبات السماد مكشوفة وتذوب مع أول رية.</li>
+          <li data-i18n-html="pt.mLose.l3">✖ <strong>مجهود إضافي:</strong> تحتاج لعملية نثر ثانية منفصلة في الأرض.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <div class="band">
     <section class="section" id="journey">
-      <h2 class="section-title">رحلة حبيبة Nitrate Buffer في أرضك</h2>
-      <p class="section-sub">شاهد كيف تعمل الطبقة الواقية خطوة بخطوة منذ لحظة نثر السماد وحتى نهاية الموسم.</p>
+      <h2 class="section-title" data-i18n="pt.jTitle">رحلة حبيبة Nitrate Buffer في أرضك</h2>
+      <p class="section-sub" data-i18n="pt.jSub">شاهد كيف تعمل الطبقة الواقية خطوة بخطوة منذ لحظة نثر السماد وحتى نهاية الموسم.</p>
 
       <div class="timeline-grid">
-          <div class="timeline-step">
-              <span class="time-pill">الساعة 1 (يوم التسميد)</span>
-              <span class="timeline-icon">🌱</span>
-              <h3>نثر الحبيبات المغلفة</h3>
-              <p>تستقر حبيبات KNO₃ المغلفة بطبقة الـ LDH بسمك 50 ميكرومتر في منطقة الجذور.</p>
-          </div>
+        <div class="timeline-step">
+          <span class="time-pill" data-i18n="pt.j1.t">الساعة 1 (يوم التسميد)</span>
+          <span class="timeline-icon">🌱</span>
+          <h3 data-i18n="pt.j1.h">نثر الحبيبات المغلفة</h3>
+          <p data-i18n="pt.j1.p">تستقر حبيبات KNO₃ المغلفة بطبقة الـ LDH بسمك 50 ميكرومتر في منطقة الجذور.</p>
+        </div>
 
-          <div class="timeline-step">
-              <span class="time-pill">اليوم 1 (أول رية)</span>
-              <span class="timeline-icon">💧</span>
-              <h3>تفعيل الحاجز الفيزيائي</h3>
-              <p>تمنع طبقة الـ LDH الذوبان الفوري للسماد وتنظم خروج أيونات النترات ببطء.</p>
-          </div>
+        <div class="timeline-step">
+          <span class="time-pill" data-i18n="pt.j2.t">اليوم 1 (أول رية)</span>
+          <span class="timeline-icon">💧</span>
+          <h3 data-i18n="pt.j2.h">تفعيل الحاجز الفيزيائي</h3>
+          <p data-i18n="pt.j2.p">تمنع طبقة الـ LDH الذوبان الفوري للسماد وتنظم خروج أيونات النترات ببطء.</p>
+        </div>
 
-          <div class="timeline-step">
-              <span class="time-pill">الأسبوع 1 – 3 (5 ريات)</span>
-              <span class="timeline-icon">🌾</span>
-              <h3>تغذية مستمرة للجذور</h3>
-              <p>يمتص النبات النيتروجين بانتظام مع كل رية، وينخفض التسرب للمياه الجوفية بنسبة متوقعة تصل إلى 76%.</p>
-          </div>
+        <div class="timeline-step">
+          <span class="time-pill" data-i18n="pt.j3.t">الأسبوع 1 – 3 (5 ريات)</span>
+          <span class="timeline-icon">🌾</span>
+          <h3 data-i18n="pt.j3.h">تغذية مستمرة للجذور</h3>
+          <p data-i18n="pt.j3.p">يمتص النبات النيتروجين بانتظام مع كل رية، وينخفض التسرب للمياه الجوفية بنسبة متوقعة تصل إلى 76%.</p>
+        </div>
 
-          <div class="timeline-step">
-              <span class="time-pill">نهاية الموسم</span>
-              <span class="timeline-icon">♻️</span>
-              <h3>تحلل آمن في التربة</h3>
-              <p>تتحول طبقة المغنيسيوم والألومنيوم إلى معادن طبيعية غير ضارة دون ترك أي مخلفات بلاستيكية.</p>
-          </div>
+        <div class="timeline-step">
+          <span class="time-pill" data-i18n="pt.j4.t">نهاية الموسم</span>
+          <span class="timeline-icon">♻️</span>
+          <h3 data-i18n="pt.j4.h">تحلل آمن في التربة</h3>
+          <p data-i18n="pt.j4.p">تتحول طبقة المغنيسيوم والألومنيوم إلى معادن طبيعية غير ضارة دون ترك أي مخلفات بلاستيكية.</p>
+        </div>
       </div>
     </section>
   </div>
 
   <section class="section" id="plan">
-    <h2 class="section-title">خطة الاختبارات والمقارنة (Test Plan)</h2>
-    <p class="section-sub">مقارنة بين 4 معاملات مختلفة (ذوبان في الماء 7 أيام، 5 ريات في عمود تربة، وزراعة الفجل 4 أسابيع) لتحديد أنسب تركيز للمزارع.</p>
+    <h2 class="section-title" data-i18n="pt.planTitle">خطة الاختبارات والمقارنة (Test Plan)</h2>
+    <p class="section-sub" data-i18n="pt.planSub">مقارنة بين 4 معاملات مختلفة (ذوبان في الماء 7 أيام، 5 ريات في عمود تربة، وزراعة الفجل 4 أسابيع) لتحديد أنسب تركيز للمزارع.</p>
 
     <div class="test-plan-grid">
-        <div class="plan-col">
-            <div>
-                <h3>Control</h3>
-                <div class="subtitle">سماد عادي بدون تغليف (0%)</div>
-                <ul class="plan-details">
-                    <li><strong>كمية الـ LDH:</strong> 0 جم / كجم سماد</li>
-                    <li><strong>سرعة الذوبان:</strong> يذوب بالكامل خلال ساعات من أول رية.</li>
-                    <li><strong>الفاقد مع الري:</strong> يُفقد أكثر من 50% من النترات أسفل الجذور.</li>
-                    <li><strong>التكلفة المضافة:</strong> $0 (لكن خسارة كبيرة في السماد المهدر).</li>
-                </ul>
-            </div>
-            <div class="plan-verdict verdict-bad">هدر مرتفع للسماد وتلوث للمصارف</div>
+      <div class="plan-col">
+        <div>
+          <h3>Control</h3>
+          <div class="subtitle" data-i18n="pt.p0.sub">سماد عادي بدون تغليف (0%)</div>
+          <ul class="plan-details">
+            <li data-i18n-html="pt.p0.l1"><strong>كمية الـ LDH:</strong> 0 جم / كجم سماد</li>
+            <li data-i18n-html="pt.p0.l2"><strong>سرعة الذوبان:</strong> يذوب بالكامل خلال ساعات من أول رية.</li>
+            <li data-i18n-html="pt.p0.l3"><strong>الفاقد مع الري:</strong> يُفقد أكثر من 50% من النترات أسفل الجذور.</li>
+            <li data-i18n-html="pt.p0.l4"><strong>التكلفة المضافة:</strong> $0 (لكن خسارة كبيرة في السماد المهدر).</li>
+          </ul>
         </div>
+        <div class="plan-verdict verdict-bad" data-i18n="pt.p0.v">هدر مرتفع للسماد وتلوث للمصارف</div>
+      </div>
 
-        <div class="plan-col">
-            <div>
-                <h3>تغليف 2%</h3>
-                <div class="subtitle">طبقة حماية خفيفة</div>
-                <ul class="plan-details">
-                    <li><strong>كمية الـ LDH:</strong> 20 جم / كجم سماد</li>
-                    <li><strong>سرعة الذوبان:</strong> يبطئ الذوبان بشكل طفيف في البداية فقط.</li>
-                    <li><strong>الفاقد مع الري:</strong> يقلل التسرب بنسبة محدودة ولا يصمد لـ 5 ريات.</li>
-                    <li><strong>التكلفة المضافة للفدان:</strong> $20 – $32</li>
-                </ul>
-            </div>
-            <div class="plan-verdict verdict-neutral">غير موصى به (حماية غير كافية)</div>
+      <div class="plan-col">
+        <div>
+          <h3 data-i18n="pt.p2.h">تغليف 2%</h3>
+          <div class="subtitle" data-i18n="pt.p2.sub">طبقة حماية خفيفة</div>
+          <ul class="plan-details">
+            <li data-i18n-html="pt.p2.l1"><strong>كمية الـ LDH:</strong> 20 جم / كجم سماد</li>
+            <li data-i18n-html="pt.p2.l2"><strong>سرعة الذوبان:</strong> يبطئ الذوبان بشكل طفيف في البداية فقط.</li>
+            <li data-i18n-html="pt.p2.l3"><strong>الفاقد مع الري:</strong> يقلل التسرب بنسبة محدودة ولا يصمد لـ 5 ريات.</li>
+            <li data-i18n-html="pt.p2.l4"><strong>التكلفة المضافة للفدان:</strong> $20 – $32</li>
+          </ul>
         </div>
+        <div class="plan-verdict verdict-neutral" data-i18n="pt.p2.v">غير موصى به (حماية غير كافية)</div>
+      </div>
 
-        <div class="plan-col recommended">
-            <div>
-                <span class="rec-ribbon">⭐ الاختيار الموصى به</span>
-                <h3>تغليف 5%</h3>
-                <div class="subtitle">سمك الغلاف ≈ 50 ميكرومتر</div>
-                <ul class="plan-details">
-                    <li><strong>كمية الـ LDH:</strong> 50 جم / كجم سماد</li>
-                    <li><strong>سرعة الذوبان:</strong> إطلاق بطيء ومنتظم طوال فترة نمو المحصول.</li>
-                    <li><strong>الفاقد مع الري:</strong> تقليل تسرب النترات بنسبة <strong>متوقعة</strong> تصل إلى <strong>76%</strong>.</li>
-                    <li><strong>التكلفة المضافة للفدان:</strong> $50 – $80 (أقل من قيمة السماد المُوفَّر).</li>
-                </ul>
-            </div>
-            <div class="plan-verdict verdict-best">أفضل توازن بين السعر وكفاءة التسميد</div>
+      <div class="plan-col recommended">
+        <div>
+          <span class="rec-ribbon" data-i18n="pt.p5.rib">⭐ الاختيار الموصى به</span>
+          <h3 data-i18n="pt.p5.h">تغليف 5%</h3>
+          <div class="subtitle" data-i18n="pt.p5.sub">سمك الغلاف ≈ 50 ميكرومتر</div>
+          <ul class="plan-details">
+            <li data-i18n-html="pt.p5.l1"><strong>كمية الـ LDH:</strong> 50 جم / كجم سماد</li>
+            <li data-i18n-html="pt.p5.l2"><strong>سرعة الذوبان:</strong> إطلاق بطيء ومنتظم طوال فترة نمو المحصول.</li>
+            <li data-i18n-html="pt.p5.l3"><strong>الفاقد مع الري:</strong> تقليل تسرب النترات بنسبة <strong>متوقعة</strong> تصل إلى <strong>76%</strong>.</li>
+            <li data-i18n-html="pt.p5.l4"><strong>التكلفة المضافة للفدان:</strong> $50 – $80 (أقل من قيمة السماد المُوفَّر).</li>
+          </ul>
         </div>
+        <div class="plan-verdict verdict-best" data-i18n="pt.p5.v">أفضل توازن بين السعر وكفاءة التسميد</div>
+      </div>
 
-        <div class="plan-col">
-            <div>
-                <h3>تغليف 10%</h3>
-                <div class="subtitle">طبقة حماية سميكة</div>
-                <ul class="plan-details">
-                    <li><strong>كمية الـ LDH:</strong> 100 جم / كجم سماد</li>
-                    <li><strong>سرعة الذوبان:</strong> أبطأ معدل إطلاق في الماء والتربة.</li>
-                    <li><strong>الفاقد مع الري:</strong> أقل نسبة تسرب لكن الإطلاق قد يكون أبطأ من حاجة المحصول السريعة.</li>
-                    <li><strong>التكلفة المضافة للفدان:</strong> $100 – $160</li>
-                </ul>
-            </div>
-            <div class="plan-verdict verdict-neutral">غير موصى به (تكلفة مرتفعة على الفلاح)</div>
+      <div class="plan-col">
+        <div>
+          <h3 data-i18n="pt.p10.h">تغليف 10%</h3>
+          <div class="subtitle" data-i18n="pt.p10.sub">طبقة حماية سميكة</div>
+          <ul class="plan-details">
+            <li data-i18n-html="pt.p10.l1"><strong>كمية الـ LDH:</strong> 100 جم / كجم سماد</li>
+            <li data-i18n-html="pt.p10.l2"><strong>سرعة الذوبان:</strong> أبطأ معدل إطلاق في الماء والتربة.</li>
+            <li data-i18n-html="pt.p10.l3"><strong>الفاقد مع الري:</strong> أقل نسبة تسرب لكن الإطلاق قد يكون أبطأ من حاجة المحصول السريعة.</li>
+            <li data-i18n-html="pt.p10.l4"><strong>التكلفة المضافة للفدان:</strong> $100 – $160</li>
+          </ul>
         </div>
+        <div class="plan-verdict verdict-neutral" data-i18n="pt.p10.v">غير موصى به (تكلفة مرتفعة على الفلاح)</div>
+      </div>
     </div>
   </section>
 
   <div class="band">
     <section class="section" id="chart">
-      <h2 class="section-title">مقارنة بيانية تفاعلية: الذوبان وتسرب النترات</h2>
-      <p class="section-sub">اضغط على الأزرار للتبديل بين اختبار الذوبان في الماء (7 أيام) واختبار الغسيل في التربة (5 ريات).</p>
+      <h2 class="section-title" data-i18n="pt.chartTitle">مقارنة بيانية تفاعلية: الذوبان وتسرب النترات</h2>
+      <p class="section-sub" data-i18n="pt.chartSub">اضغط على الأزرار للتبديل بين اختبار الذوبان في الماء (7 أيام) واختبار الغسيل في التربة (5 ريات).</p>
 
       <div class="chart-card">
-          <div class="chart-controls">
-              <button class="chart-btn active" id="btnDissolution" onclick="drawChart('dissolution')">اختبار الذوبان في الماء (7 أيام)</button>
-              <button class="chart-btn" id="btnLeaching" onclick="drawChart('leaching')">اختبار التسرب مع الري (5 ريات)</button>
-          </div>
+        <div class="chart-controls">
+          <button class="chart-btn active" id="btnDissolution" onclick="drawChart('dissolution')" data-i18n="pt.btnDis">اختبار الذوبان في الماء (7 أيام)</button>
+          <button class="chart-btn" id="btnLeaching" onclick="drawChart('leaching')" data-i18n="pt.btnLea">اختبار التسرب مع الري (5 ريات)</button>
+        </div>
 
-          <div class="chart-legend">
-              <span><span class="legend-dot" style="background:#DC2626;"></span>السماد التقليدي (Control)</span>
-              <span><span class="legend-dot" style="background:#1B4332;"></span>Nitrate Buffer (تغليف 5%)</span>
-          </div>
+        <div class="chart-legend">
+          <span><span class="legend-dot" style="background:#DC2626;"></span><span data-i18n="pt.legCtrl">السماد التقليدي (Control)</span></span>
+          <span><span class="legend-dot" id="bufLegendDot" style="background:#1B4332;"></span><span data-i18n="pt.legBuf">Nitrate Buffer (تغليف 5%)</span></span>
+        </div>
 
-          <canvas id="comparisonCanvas" width="800" height="320" style="width:100%; height:auto; display:block;"></canvas>
+        <canvas id="comparisonCanvas" width="800" height="320" style="width:100%; height:auto; display:block;"></canvas>
 
-          <div class="chart-caption" id="chartCaption">
-              في اختبار الذوبان بالماء: يذوب السماد التقليدي بالكامل خلال أول يومين، بينما يتحرر Nitrate Buffer (5%) تدريجياً على مدار 7 أيام.
-          </div>
+        <div class="chart-caption" id="chartCaption"></div>
       </div>
     </section>
   </div>
 
   <section class="section" id="results">
-    <h2 class="section-title">النتائج والدراسات العلمية المرجعية</h2>
-    <p class="section-sub">أرقام وحقائق موثقة من الدراسات العلمية توضح حجم مشكلة هدر الأسمدة النيتروجينية وكفاءة الحل المقترح.</p>
+    <h2 class="section-title" data-i18n="pt.resTitle">النتائج والدراسات العلمية المرجعية</h2>
+    <p class="section-sub" data-i18n="pt.resSub">أرقام وحقائق موثقة من الدراسات العلمية توضح حجم مشكلة هدر الأسمدة النيتروجينية وكفاءة الحل المقترح.</p>
 
     <div class="results-grid">
-        <div class="result-card">
-            <span class="expected-badge">نتيجة متوقعة (Expected Result)</span>
-            <span class="stat-number">حتى 76%</span>
-            <h3>تقليل تسرب النترات في التربة</h3>
-            <p>بناءً على الدراسات المرجعية على التربة الجيرية، يُتوقع أن يقلل غلاف Mg–Al LDH فقدان النترات مع مياه الري بنسبة تصل إلى 76% ويرفع كفاءة امتصاص النبات للنيتروجين.</p>
-        </div>
+      <div class="result-card">
+        <span class="expected-badge" data-i18n="pt.r1.badge">نتيجة متوقعة (Expected Result)</span>
+        <span class="stat-number" data-i18n="pt.r1.num">حتى 76%</span>
+        <h3 data-i18n="pt.r1.h">تقليل تسرب النترات في التربة</h3>
+        <p data-i18n="pt.r1.p">بناءً على الدراسات المرجعية على التربة الجيرية، يُتوقع أن يقلل غلاف Mg–Al LDH فقدان النترات مع مياه الري بنسبة تصل إلى 76% ويرفع كفاءة امتصاص النبات للنيتروجين.</p>
+      </div>
 
-        <div class="result-card">
-            <span class="stat-number">آلية الحاجز الفيزيائي</span>
-            <h3>تنظيم الذوبان بذكاء</h3>
-            <p>سعة التخزين الأيوني للـ LDH تبلغ 1.9 mmol NO₃⁻/g (ما يعادل ~1% من نترات الحبيبة عند تغليف 5%)، لذا يعمل الغلاف كحاجز فيزيائي يبطئ ذوبان الحبيبة تدريجياً.</p>
-        </div>
+      <div class="result-card">
+        <span class="stat-number" data-i18n="pt.r2.num">آلية الحاجز الفيزيائي</span>
+        <h3 data-i18n="pt.r2.h">تنظيم الذوبان بذكاء</h3>
+        <p data-i18n="pt.r2.p">سعة التخزين الأيوني للـ LDH تبلغ 1.9 mmol NO₃⁻/g (ما يعادل ~1% من نترات الحبيبة عند تغليف 5%)، لذا يعمل الغلاف كحاجز فيزيائي يبطئ ذوبان الحبيبة تدريجياً.</p>
+      </div>
 
-        <div class="result-card">
-            <span class="stat-number">43.9%</span>
-            <h3>تلوث بحيرة البرلس (دراسة 2021)</h3>
-            <p>أثبتت دراسة علمية أُجريت عام <strong>2021</strong> أن <strong>43.9%</strong> من تلوث النيتروجين في بحيرة البرلس ناتج عن الصرف الزراعي، مما يهدد الثروة السمكية وجودة المياه.</p>
-        </div>
+      <div class="result-card">
+        <span class="stat-number">43.9%</span>
+        <h3 data-i18n="pt.r3.h">تلوث بحيرة البرلس (دراسة 2021)</h3>
+        <p data-i18n-html="pt.r3.p">أثبتت دراسة علمية أُجريت عام <strong>2021</strong> أن <strong>43.9%</strong> من تلوث النيتروجين في بحيرة البرلس ناتج عن الصرف الزراعي، مما يهدد الثروة السمكية وجودة المياه.</p>
+      </div>
 
-        <div class="result-card">
-            <span class="stat-number">73 من 171 Tg</span>
-            <h3>هدر الأسمدة والخسائر العالمية (دراسة 2010)</h3>
-            <p>أثبتت دراسة عام <strong>2010</strong> أنه من أصل <strong>171 تيراجرام</strong> من الأسمدة النيتروجينية المستخدمة، لم تستفد التربة والمحاصيل سوى بـ <strong>73 تيراجرام</strong> فقط، وتتسبب هذه الخسائر في أضرار اقتصادية وبيئية تتجاوز <strong>200 مليار دولار</strong> سنوياً عالمياً.</p>
-        </div>
+      <div class="result-card">
+        <span class="stat-number" data-i18n="pt.r4.num">73 من 171 Tg</span>
+        <h3 data-i18n="pt.r4.h">هدر الأسمدة والخسائر العالمية (دراسة 2010)</h3>
+        <p data-i18n-html="pt.r4.p">أثبتت دراسة عام <strong>2010</strong> أنه من أصل <strong>171 تيراجرام</strong> من الأسمدة النيتروجينية المستخدمة، لم تستفد التربة والمحاصيل سوى بـ <strong>73 تيراجرام</strong> فقط، وتتسبب هذه الخسائر في أضرار اقتصادية وبيئية تتجاوز <strong>200 مليار دولار</strong> سنوياً عالمياً.</p>
+      </div>
     </div>
 
     <div class="safety-banner">
-        <h3>🛡️ أمان تام لأرضك ومحصولك ومياه الري</h3>
-        <div class="safety-items">
-            <div class="safety-item">
-                <strong>معادن طبيعية 100%</strong>
-                <span>يتكون الغلاف من أملاح المغنيسيوم والألومنيوم الآمنة والخالية من أي بوليمرات بلاستيكية ضارة.</span>
-            </div>
-            <div class="safety-item">
-                <strong>لا يرفع ملوحة التربة</strong>
-                <span>نسبة الإضافة 5% فقط لا تؤثر سلباً على درجة حموضة التربة (pH) أو خصوبتها على المدى الطويل.</span>
-            </div>
-            <div class="safety-item">
-                <strong>حماية الترع والمصارف</strong>
-                <span>يمنع وصول النترات الزائدة للمصارف الزراعية، مما يحمي الأسماك والمياه الجوفية من التلوث.</span>
-            </div>
+      <h3 data-i18n="pt.safeTitle">🛡️ أمان تام لأرضك ومحصولك ومياه الري</h3>
+      <div class="safety-items">
+        <div class="safety-item">
+          <strong data-i18n="pt.safe1.h">معادن طبيعية 100%</strong>
+          <span data-i18n="pt.safe1.p">يتكون الغلاف من أملاح المغنيسيوم والألومنيوم الآمنة والخالية من أي بوليمرات بلاستيكية ضارة.</span>
         </div>
+        <div class="safety-item">
+          <strong data-i18n="pt.safe2.h">لا يرفع ملوحة التربة</strong>
+          <span data-i18n="pt.safe2.p">نسبة الإضافة 5% فقط لا تؤثر سلباً على درجة حموضة التربة (pH) أو خصوبتها على المدى الطويل.</span>
+        </div>
+        <div class="safety-item">
+          <strong data-i18n="pt.safe3.h">حماية الترع والمصارف</strong>
+          <span data-i18n="pt.safe3.p">يمنع وصول النترات الزائدة للمصارف الزراعية، مما يحمي الأسماك والمياه الجوفية من التلوث.</span>
+        </div>
+      </div>
     </div>
   </section>
 
   <div class="band">
     <section class="section" id="ba">
-      <h2 class="section-title">مقارنة تفاعلية: قبل وبعد استخدام Nitrate Buffer</h2>
-      <p class="section-sub">اسحب المؤشر يميناً ويساراً لمقارنة سلوك السماد التقليدي مقابل السماد المغلف بنسبة 5%.</p>
+      <h2 class="section-title" data-i18n="pt.baTitle">مقارنة تفاعلية: قبل وبعد استخدام Nitrate Buffer</h2>
+      <p class="section-sub" data-i18n="pt.baSub">اسحب المؤشر يميناً ويساراً لمقارنة سلوك السماد التقليدي مقابل السماد المغلف بنسبة 5%.</p>
 
       <div class="comparison-wrapper">
-          <div class="ba-container" id="baContainer">
-              <div class="ba-image ba-after">
-                  <span class="ba-badge badge-after">مع Nitrate Buffer (مغلف 5%)</span>
-                  <h3>إطلاق بطيء ومتحكم به (Slow Release)</h3>
-                  <p style="max-width: 400px; margin-top: 10px;">
-                      غلاف Mg–Al LDH بسمك 50 ميكرومتر يحمي الحبيبة، فيبقى النيتروجين في منطقة الجذور ويستفيد منه المحصول بالكامل.
-                  </p>
-              </div>
-
-              <div class="ba-image ba-before" id="baBefore">
-                  <span class="ba-badge badge-before">السماد التقليدي (Control)</span>
-                  <h3>ذوبان سريع وفقدان أكثر من 50%</h3>
-                  <p style="max-width: 380px; margin-top: 10px;">
-                      تذوب الحبيبات خلال ساعات مع أول رية، وتتنافر أيونات النترات (NO₃⁻) مع حبيبات التربة فتُغسل بعيداً عن الجذور.
-                  </p>
-              </div>
+        <div class="ba-container" id="baContainer">
+          <div class="ba-image ba-after">
+            <span class="ba-badge badge-after" data-i18n="pt.baAfterBadge">مع Nitrate Buffer (مغلف 5%)</span>
+            <h3 data-i18n="pt.baAfterH">إطلاق بطيء ومتحكم به (Slow Release)</h3>
+            <p style="max-width: 400px; margin-top: 10px;" data-i18n="pt.baAfterP">
+              غلاف Mg–Al LDH بسمك 50 ميكرومتر يحمي الحبيبة، فيبقى النيتروجين في منطقة الجذور ويستفيد منه المحصول بالكامل.
+            </p>
           </div>
 
-          <input type="range" min="5" max="95" value="50" class="ba-slider-control" id="baSlider" aria-label="مقارنة قبل وبعد">
+          <div class="ba-image ba-before" id="baBefore">
+            <span class="ba-badge badge-before" data-i18n="pt.baBeforeBadge">السماد التقليدي (Control)</span>
+            <h3 data-i18n="pt.baBeforeH">ذوبان سريع وفقدان أكثر من 50%</h3>
+            <p style="max-width: 380px; margin-top: 10px;" data-i18n="pt.baBeforeP">
+              تذوب الحبيبات خلال ساعات مع أول رية، وتتنافر أيونات النترات (NO₃⁻) مع حبيبات التربة فتُغسل بعيداً عن الجذور.
+            </p>
+          </div>
+        </div>
+
+        <input type="range" min="5" max="95" value="50" class="ba-slider-control" id="baSlider" aria-label="مقارنة قبل وبعد" data-i18n-aria="pt.baAria">
       </div>
     </section>
   </div>
 
   <section class="section" id="summary">
-    <h2 class="section-title">ملخص المقارنة للمزارع</h2>
+    <h2 class="section-title" data-i18n="pt.sumTitle">ملخص المقارنة للمزارع</h2>
 
     <div class="table-responsive">
-        <table>
-            <thead>
-                <tr>
-                    <th>وجه المقارنة</th>
-                    <th>السماد التقليدي (Control)</th>
-                    <th>سماد Nitrate Buffer (مغلف 5%)</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>سرعة الذوبان في الماء</strong></td>
-                    <td>سريع جداً (يذوب بالكامل خلال ساعات)</td>
-                    <td class="highlight-col">بطيء ومنتظم على مدار أسابيع</td>
-                </tr>
-                <tr>
-                    <td><strong>نسبة الفاقد بالغسيل (Leaching)</strong></td>
-                    <td>أكثر من 50% يُفقد أسفل منطقة الجذور</td>
-                    <td class="highlight-col">انخفاض متوقع في الفاقد بنسبة تصل إلى 76%</td>
-                </tr>
-                <tr>
-                    <td><strong>نمو المحصول (تجربة الفجل 4 أسابيع)</strong></td>
-                    <td>نمو طبيعي مع الحاجة لتكرار التسميد</td>
-                    <td class="highlight-col">نفس قوة النمو أو أفضل مع توفير السماد</td>
-                </tr>
-                <tr>
-                    <td><strong>طريقة التطبيق والاستخدام</strong></td>
-                    <td>نثر السماد العادي في التربة</td>
-                    <td class="highlight-col">خلط وتغليف الحبيبات قبل النثر (أوفر ولا يحتاج معدات إضافية)</td>
-                </tr>
-            </tbody>
-        </table>
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="pt.th1">وجه المقارنة</th>
+            <th data-i18n="pt.th2">السماد التقليدي (Control)</th>
+            <th data-i18n="pt.th3">سماد Nitrate Buffer (مغلف 5%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong data-i18n="pt.r1c1">سرعة الذوبان في الماء</strong></td>
+            <td data-i18n="pt.r1c2">سريع جداً (يذوب بالكامل خلال ساعات)</td>
+            <td class="highlight-col" data-i18n="pt.r1c3">بطيء ومنتظم على مدار أسابيع</td>
+          </tr>
+          <tr>
+            <td><strong data-i18n="pt.r2c1">نسبة الفاقد بالغسيل (Leaching)</strong></td>
+            <td data-i18n="pt.r2c2">أكثر من 50% يُفقد أسفل منطقة الجذور</td>
+            <td class="highlight-col" data-i18n="pt.r2c3">انخفاض متوقع في الفاقد بنسبة تصل إلى 76%</td>
+          </tr>
+          <tr>
+            <td><strong data-i18n="pt.r3c1">نمو المحصول (تجربة الفجل 4 أسابيع)</strong></td>
+            <td data-i18n="pt.r3c2">نمو طبيعي مع الحاجة لتكرار التسميد</td>
+            <td class="highlight-col" data-i18n="pt.r3c3">نفس قوة النمو أو أفضل مع توفير السماد</td>
+          </tr>
+          <tr>
+            <td><strong data-i18n="pt.r4c1">طريقة التطبيق والاستخدام</strong></td>
+            <td data-i18n="pt.r4c2">نثر السماد العادي في التربة</td>
+            <td class="highlight-col" data-i18n="pt.r4c3">خلط وتغليف الحبيبات قبل النثر (أوفر ولا يحتاج معدات إضافية)</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
   <footer>
-    <h3>مشروع Nitrate Buffer للأسمدة الذكية</h3>
-    <p>تقنية مبتكرة لتغليف الأسمدة النيتروجينية باستخدام مركبات Mg-Al LDH لحماية المياه الجوفية وزيادة إنتاجية المحاصيل.</p>
-    <div class="copyright">© 2026 جميع الحقوق محفوظة لفريق Nitrate Buffer</div>
+    <h3 data-i18n="footer.title">مشروع Nitrate Buffer للأسمدة الذكية</h3>
+    <p data-i18n="footer.desc">تقنية مبتكرة لتغليف الأسمدة النيتروجينية باستخدام مركبات Mg-Al LDH لحماية المياه الجوفية وزيادة إنتاجية المحاصيل.</p>
+    <div class="copyright" data-i18n="footer.copy">© 2026 جميع الحقوق محفوظة لفريق Nitrate Buffer</div>
   </footer>
 
   <script>
+    window.PAGE_I18N = {
+      en: {
+        _title: 'Experiments & Prototype | Nitrate Buffer',
+        'pt.badge': 'Experiments & Prototype',
+        'pt.heroTitle': 'How Nitrate Buffer Works & Scientific Results',
+        'pt.heroDesc': 'Learn how we prepare the Mg₄Al–Cl LDH protective layer and compare concentrations to keep nutrients in your soil and reduce irrigation loss.',
+        'pt.prepTitle': 'Lab Preparation Steps for the Protective Layer',
+        'pt.prepSub': 'We use safe, simple minerals (Magnesium & Aluminum at a 4:1 ratio) to create a thin coating that protects granules from rapid dissolution.',
+        'pt.s1.h': 'Solution Prep & Co-precipitation',
+        'pt.s1.p': 'Dissolve <strong>21 g</strong> MgCl₂ and <strong>6.3 g</strong> AlCl₃ in 100 mL CO₂-free distilled water, then add dropwise while maintaining alkalinity using NaOH (2M).',
+        'pt.s2.h': 'Thermal Aging',
+        'pt.s2.p': 'Keep the precipitate in a warm water bath for 24 hours so positively charged layers organize to regulate nitrate ion movement.',
+        'pt.s3.h': 'Washing & Drying',
+        'pt.s3.p': 'Wash with distilled water until neutral, then dry without calcination to preserve its natural ion-exchange capacity in soil.',
+        'pt.s4.h': 'Granule Mixing & Coating',
+        'pt.s4.p': 'Mix potassium nitrate (KNO₃) granules directly with LDH powder; a <strong>5%</strong> ratio yields a balanced ~50 µm coating.',
+        'pt.mWin.tag': '✅ Our Method: Direct Granule Coating',
+        'pt.mWin.h': 'Coat Granules with LDH Before Spreading',
+        'pt.mWin.l1': '✔ <strong>Lower Dose & Cost:</strong> Only 50 g per kg of fertilizer (just 5%).',
+        'pt.mWin.l2': '✔ <strong>Direct Granule Protection:</strong> The shell wraps each granule to prevent sudden dissolution.',
+        'pt.mWin.l3': '✔ <strong>Easy Application:</strong> Farmers spread the coated fertilizer normally with no extra steps.',
+        'pt.mLose.tag': '❌ Costly Traditional Approach',
+        'pt.mLose.h': 'Spreading LDH Powder Over Soil After Fertilizing',
+        'pt.mLose.l1': '✖ <strong>Huge, Costly Quantity:</strong> Requires tons of material to cover a whole feddan.',
+        'pt.mLose.l2': '✖ <strong>Uneven Protection:</strong> Most granules remain exposed and dissolve on the first irrigation.',
+        'pt.mLose.l3': '✖ <strong>Extra Labor:</strong> Requires a separate second spreading pass.',
+        'pt.jTitle': 'Journey of a Nitrate Buffer Granule in Your Field',
+        'pt.jSub': 'Follow how the protective coating works step-by-step from spreading until harvest.',
+        'pt.j1.t': 'Hour 1 (Application Day)',
+        'pt.j1.h': 'Spreading Coated Granules',
+        'pt.j1.p': 'KNO₃ granules coated with a 50 µm LDH shell settle in the root zone.',
+        'pt.j2.t': 'Day 1 (First Irrigation)',
+        'pt.j2.h': 'Physical Barrier Activated',
+        'pt.j2.p': 'The LDH shell prevents instant dissolution and regulates gradual nitrate release.',
+        'pt.j3.t': 'Weeks 1–3 (5 Irrigations)',
+        'pt.j3.h': 'Continuous Root Nutrition',
+        'pt.j3.p': 'Crops absorb nitrogen steadily with each irrigation, cutting expected groundwater leaching by up to 76%.',
+        'pt.j4.t': 'End of Season',
+        'pt.j4.h': 'Safe Soil Breakdown',
+        'pt.j4.p': 'Magnesium and aluminum layers break down into harmless natural minerals with zero plastic residue.',
+        'pt.planTitle': 'Test Plan & Concentration Comparison',
+        'pt.planSub': 'Comparing 4 treatments (7-day water dissolution, 5-irrigation soil column, and 4-week radish growth) to find the optimal farmer dose.',
+        'pt.p0.sub': 'Uncoated conventional fertilizer (0%)',
+        'pt.p0.l1': '<strong>LDH Amount:</strong> 0 g / kg fertilizer',
+        'pt.p0.l2': '<strong>Dissolution Rate:</strong> Dissolves completely within hours of first irrigation.',
+        'pt.p0.l3': '<strong>Irrigation Loss:</strong> Over 50% of nitrates leach below roots.',
+        'pt.p0.l4': '<strong>Added Cost:</strong> $0 (but heavy financial loss in wasted fertilizer).',
+        'pt.p0.v': 'High Fertilizer Waste & Drain Pollution',
+        'pt.p2.h': '2% Coating',
+        'pt.p2.sub': 'Light protective layer',
+        'pt.p2.l1': '<strong>LDH Amount:</strong> 20 g / kg fertilizer',
+        'pt.p2.l2': '<strong>Dissolution Rate:</strong> Slightly slows dissolution initially only.',
+        'pt.p2.l3': '<strong>Irrigation Loss:</strong> Limited reduction; does not last 5 irrigations.',
+        'pt.p2.l4': '<strong>Added Cost / Feddan:</strong> $20 – $32',
+        'pt.p2.v': 'Not Recommended (Insufficient Protection)',
+        'pt.p5.rib': '⭐ Recommended Choice',
+        'pt.p5.h': '5% Coating',
+        'pt.p5.sub': 'Shell thickness ≈ 50 µm',
+        'pt.p5.l1': '<strong>LDH Amount:</strong> 50 g / kg fertilizer',
+        'pt.p5.l2': '<strong>Dissolution Rate:</strong> Slow, steady release throughout crop growth.',
+        'pt.p5.l3': '<strong>Irrigation Loss:</strong> <strong>Expected</strong> nitrate leaching reduction of up to <strong>76%</strong>.',
+        'pt.p5.l4': '<strong>Added Cost / Feddan:</strong> $50 – $80 (less than the value of saved fertilizer).',
+        'pt.p5.v': 'Best Balance of Cost & Fertilization Efficiency',
+        'pt.p10.h': '10% Coating',
+        'pt.p10.sub': 'Thick protective layer',
+        'pt.p10.l1': '<strong>LDH Amount:</strong> 100 g / kg fertilizer',
+        'pt.p10.l2': '<strong>Dissolution Rate:</strong> Slowest release rate in water and soil.',
+        'pt.p10.l3': '<strong>Irrigation Loss:</strong> Lowest leaching, but release may be too slow for fast-growing crops.',
+        'pt.p10.l4': '<strong>Added Cost / Feddan:</strong> $100 – $160',
+        'pt.p10.v': 'Not Recommended (Too Costly for Farmers)',
+        'pt.chartTitle': 'Interactive Chart: Dissolution & Nitrate Leaching',
+        'pt.chartSub': 'Click the buttons to switch between the 7-day water dissolution test and the 5-irrigation soil column test.',
+        'pt.btnDis': 'Water Dissolution Test (7 Days)',
+        'pt.btnLea': 'Irrigation Leaching Test (5 Irrigations)',
+        'pt.legCtrl': 'Conventional Fertilizer (Control)',
+        'pt.legBuf': 'Nitrate Buffer (5% Coated)',
+        'pt.resTitle': 'Expected Results & Reference Studies',
+        'pt.resSub': 'Documented figures from peer-reviewed studies showing the scale of nitrogen loss and the potential of our solution.',
+        'pt.r1.badge': 'Expected Result',
+        'pt.r1.num': 'Up to 76%',
+        'pt.r1.h': 'Reduced Nitrate Leaching in Soil',
+        'pt.r1.p': 'Based on reference studies in calcareous soils, Mg–Al LDH coating is expected to cut irrigation nitrate loss by up to 76% while improving nitrogen uptake.',
+        'pt.r2.num': 'Physical Barrier',
+        'pt.r2.h': 'Smart Dissolution Control',
+        'pt.r2.p': 'LDH ion capacity is 1.9 mmol NO₃⁻/g (~1% of granule nitrate at 5% coating), so the shell primarily acts as a physical barrier slowing dissolution gradually.',
+        'pt.r3.h': 'Lake Burullus Pollution (2021 Study)',
+        'pt.r3.p': 'A <strong>2021</strong> scientific study found that <strong>43.9%</strong> of nitrogen pollution in Lake Burullus comes from agricultural drainage, threatening fisheries and water quality.',
+        'pt.r4.num': '73 of 171 Tg',
+        'pt.r4.h': 'Global Fertilizer Waste (2010 Study)',
+        'pt.r4.p': 'A <strong>2010</strong> study showed that out of <strong>171 Tg</strong> of nitrogen fertilizer applied globally, crops utilized only <strong>73 Tg</strong>, causing over <strong>$200 billion</strong> annually in economic and environmental damages.',
+        'pt.safeTitle': '🛡️ Complete Safety for Your Soil, Crops & Water',
+        'pt.safe1.h': '100% Natural Minerals',
+        'pt.safe1.p': 'The coating consists of safe magnesium and aluminum salts with zero harmful plastic polymers.',
+        'pt.safe2.h': 'Does Not Raise Soil Salinity',
+        'pt.safe2.p': 'At just 5% addition, it has no negative long-term impact on soil pH or fertility.',
+        'pt.safe3.h': 'Protects Canals & Drains',
+        'pt.safe3.p': 'Prevents excess nitrates from reaching agricultural drains, protecting fish and groundwater.',
+        'pt.baTitle': 'Interactive Comparison: Before & After Nitrate Buffer',
+        'pt.baSub': 'Drag the slider left and right to compare conventional fertilizer against 5% coated granules.',
+        'pt.baAfterBadge': 'With Nitrate Buffer (5% Coated)',
+        'pt.baAfterH': 'Slow, Controlled Release',
+        'pt.baAfterP': 'The 50 µm Mg–Al LDH shell protects the granule, keeping nitrogen in the root zone for full crop uptake.',
+        'pt.baBeforeBadge': 'Conventional Fertilizer (Control)',
+        'pt.baBeforeH': 'Rapid Dissolution & >50% Loss',
+        'pt.baBeforeP': 'Granules dissolve within hours on the first irrigation, and negatively charged nitrate ions (NO₃⁻) are washed past the roots.',
+        'pt.baAria': 'Before and after comparison slider',
+        'pt.sumTitle': 'Farmer Comparison Summary',
+        'pt.th1': 'Comparison Factor',
+        'pt.th2': 'Conventional Fertilizer (Control)',
+        'pt.th3': 'Nitrate Buffer (5% Coated)',
+        'pt.r1c1': 'Water Dissolution Speed',
+        'pt.r1c2': 'Very fast (dissolves fully within hours)',
+        'pt.r1c3': 'Slow and steady over weeks',
+        'pt.r2c1': 'Leaching Loss Rate',
+        'pt.r2c2': 'Over 50% lost below root zone',
+        'pt.r2c3': 'Expected loss reduction up to 76%',
+        'pt.r3c1': 'Crop Growth (4-Week Radish Trial)',
+        'pt.r3c2': 'Normal growth requiring repeat dosing',
+        'pt.r3c3': 'Equal or stronger growth with less fertilizer',
+        'pt.r4c1': 'Application Method',
+        'pt.r4c2': 'Standard spreading in soil',
+        'pt.r4c3': 'Pre-coated granules before spreading (cheaper, no extra tools)'
+      }
+    };
+
     const slider = document.getElementById('baSlider');
     const beforeBox = document.getElementById('baBefore');
 
     slider.addEventListener('input', function () {
-        beforeBox.style.width = this.value + '%';
+      beforeBox.style.width = this.value + '%';
     });
 
+    let currentChartMode = 'dissolution';
+
     function drawChart(mode) {
-        const canvas = document.getElementById('comparisonCanvas');
-        const ctx = canvas.getContext('2d');
-        const caption = document.getElementById('chartCaption');
-        const btnDis = document.getElementById('btnDissolution');
-        const btnLea = document.getElementById('btnLeaching');
+      if (mode) currentChartMode = mode;
+      const canvas = document.getElementById('comparisonCanvas');
+      const ctx = canvas.getContext('2d');
+      const caption = document.getElementById('chartCaption');
+      const btnDis = document.getElementById('btnDissolution');
+      const btnLea = document.getElementById('btnLeaching');
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const isEn = window.NB && window.NB.lang === 'en';
 
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const bufColor = isDark ? '#52B788' : '#1B4332';
+      const legDot = document.getElementById('bufLegendDot');
+      if (legDot) legDot.style.background = bufColor;
 
-        let labels, controlData, bufferData;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        if (mode === 'dissolution') {
-            btnDis.classList.add('active');
-            btnLea.classList.remove('active');
-            labels = ['اليوم 1', 'اليوم 2', 'اليوم 3', 'اليوم 4', 'اليوم 5', 'اليوم 6', 'اليوم 7'];
-            controlData = [85, 98, 100, 100, 100, 100, 100];
-            bufferData = [18, 32, 46, 60, 74, 86, 95];
-            caption.textContent = 'في اختبار الذوبان بالماء: يذوب السماد التقليدي بالكامل خلال أول يومين، بينما يتحرر Nitrate Buffer (5%) تدريجياً على مدار 7 أيام.';
-        } else {
-            btnLea.classList.add('active');
-            btnDis.classList.remove('active');
-            labels = ['الرية 1', 'الرية 2', 'الرية 3', 'الرية 4', 'الرية 5'];
-            controlData = [35, 52, 60, 64, 65];
-            bufferData = [6, 10, 13, 15, 16];
-            caption.textContent = 'في اختبار عمود التربة (5 ريات): ينخفض الفاقد المتراكم للنترات أسفل الجذور بنسبة متوقعة تصل إلى 76% مقارنة بالسماد العادي.';
-        }
+      let labels, controlData, bufferData;
 
-        const padLeft = 65, padRight = 35, padTop = 30, padBottom = 45;
-        const w = canvas.width - padLeft - padRight;
-        const h = canvas.height - padTop - padBottom;
+      if (currentChartMode === 'dissolution') {
+        btnDis.classList.add('active');
+        btnLea.classList.remove('active');
+        labels = isEn
+          ? ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7']
+          : ['اليوم 1', 'اليوم 2', 'اليوم 3', 'اليوم 4', 'اليوم 5', 'اليوم 6', 'اليوم 7'];
+        controlData = [85, 98, 100, 100, 100, 100, 100];
+        bufferData = [18, 32, 46, 60, 74, 86, 95];
+        caption.textContent = isEn
+          ? 'In the water dissolution test: conventional fertilizer dissolves completely within the first two days, while Nitrate Buffer (5%) releases gradually over 7 days.'
+          : 'في اختبار الذوبان بالماء: يذوب السماد التقليدي بالكامل خلال أول يومين، بينما يتحرر Nitrate Buffer (5%) تدريجياً على مدار 7 أيام.';
+      } else {
+        btnLea.classList.add('active');
+        btnDis.classList.remove('active');
+        labels = isEn
+          ? ['Irrig. 1', 'Irrig. 2', 'Irrig. 3', 'Irrig. 4', 'Irrig. 5']
+          : ['الرية 1', 'الرية 2', 'الرية 3', 'الرية 4', 'الرية 5'];
+        controlData = [35, 52, 60, 64, 65];
+        bufferData = [6, 10, 13, 15, 16];
+        caption.textContent = isEn
+          ? 'In the 5-irrigation soil column test: cumulative nitrate leaching below the root zone drops by up to an expected 76% compared to conventional fertilizer.'
+          : 'في اختبار عمود التربة (5 ريات): ينخفض الفاقد المتراكم للنترات أسفل الجذور بنسبة متوقعة تصل إلى 76% مقارنة بالسماد العادي.';
+      }
 
-        ctx.strokeStyle = '#E2E8F0';
-        ctx.fillStyle = '#64748B';
-        ctx.font = 'bold 13px Cairo, sans-serif';
-        ctx.textAlign = 'right';
+      const padLeft = 65, padRight = 35, padTop = 30, padBottom = 45;
+      const w = canvas.width - padLeft - padRight;
+      const h = canvas.height - padTop - padBottom;
 
-        for (let i = 0; i <= 5; i++) {
-            const val = i * 20;
-            const y = padTop + h - (val / 100) * h;
-            ctx.beginPath();
-            ctx.moveTo(padLeft, y);
-            ctx.lineTo(padLeft + w, y);
-            ctx.stroke();
-            ctx.fillText(val + '%', padLeft - 10, y + 4);
-        }
+      ctx.strokeStyle = isDark ? '#334155' : '#E2E8F0';
+      ctx.fillStyle = isDark ? '#CBD5E1' : '#64748B';
+      ctx.font = 'bold 13px Cairo, sans-serif';
+      ctx.textAlign = 'right';
 
-        ctx.textAlign = 'center';
-        const stepX = w / (labels.length - 1);
-        labels.forEach((lbl, idx) => {
-            const x = padLeft + idx * stepX;
-            ctx.fillText(lbl, x, padTop + h + 28);
+      for (let i = 0; i <= 5; i++) {
+        const val = i * 20;
+        const y = padTop + h - (val / 100) * h;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(padLeft + w, y);
+        ctx.stroke();
+        ctx.fillText(val + '%', padLeft - 10, y + 4);
+      }
+
+      ctx.textAlign = 'center';
+      const stepX = w / (labels.length - 1);
+      labels.forEach((lbl, idx) => {
+        const x = padLeft + idx * stepX;
+        ctx.fillText(lbl, x, padTop + h + 28);
+      });
+
+      function plotLine(data, color) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        data.forEach((val, idx) => {
+          const x = padLeft + idx * stepX;
+          const y = padTop + h - (val / 100) * h;
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
         });
+        ctx.stroke();
 
-        function plotLine(data, color) {
-            ctx.strokeStyle = color;
-            ctx.lineWidth = 4;
-            ctx.beginPath();
-            data.forEach((val, idx) => {
-                const x = padLeft + idx * stepX;
-                const y = padTop + h - (val / 100) * h;
-                if (idx === 0) ctx.moveTo(x, y);
-                else ctx.lineTo(x, y);
-            });
-            ctx.stroke();
+        data.forEach((val, idx) => {
+          const x = padLeft + idx * stepX;
+          const y = padTop + h - (val / 100) * h;
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.arc(x, y, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = isDark ? '#1E293B' : '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
 
-            data.forEach((val, idx) => {
-                const x = padLeft + idx * stepX;
-                const y = padTop + h - (val / 100) * h;
-                ctx.fillStyle = color;
-                ctx.beginPath();
-                ctx.arc(x, y, 6, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = '#FFFFFF';
-                ctx.beginPath();
-                ctx.arc(x, y, 2.5, 0, Math.PI * 2);
-                ctx.fill();
-            });
-        }
-
-        plotLine(controlData, '#DC2626');
-        plotLine(bufferData, '#1B4332');
+      plotLine(controlData, '#EF4444');
+      plotLine(bufferData, bufColor);
     }
 
-    drawChart('dissolution');
+    document.addEventListener('themechange', () => drawChart());
+    document.addEventListener('langchange', () => drawChart());
   </script>
 
   <script>
@@ -830,9 +1036,56 @@
         { keys: ['فجل', 'نمو', 'زراعه', 'ملخص', 'جدول'],
           answer: 'خطتنا فيها زراعة الفجل 4 أسابيع كاختبار نمو. ملخص المقارنة كله في الجدول اللي تحت.',
           link: ['#summary', 'شوف الجدول'] }
-      ]
+      ],
+      en: {
+        topic: 'specialist in lab experiments & results',
+        scope: 'Experiments & Prototype',
+        chips: ['Preparation steps', 'Recommended ratio', 'Cost', '76% reduction'],
+        intents: [
+          { keys: ['prep', 'preparation', 'steps', 'lab', 'solution', 'chloride', 'make'],
+            answer: 'Preparation takes 4 steps: 1) Dissolve 21 g MgCl₂ and 6.3 g AlCl₃ in 100 mL CO₂-free water and adjust pH to ~10 with NaOH. 2) Thermal aging at 65°C for 24h. 3) Wash to pH 7–8 and dry at 70°C without calcination. 4) Mix KNO₃ granules with 5% LDH powder.',
+            link: ['#prep', 'View preparation steps'],
+            next: ['Recommended ratio', 'Cost'] },
+          { keys: ['aging', 'thermal', 'bath', 'hours'],
+            answer: 'Thermal aging is done in a warm water bath at 65°C for 24 hours so the positively charged LDH layers organize properly.',
+            link: ['#prep', 'View preparation steps'] },
+          { keys: ['recommended', 'best', 'optimal', 'ratio', 'concentration', '5%'],
+            answer: 'The 5% coating is recommended: 50 g LDH per kg fertilizer (~50 µm shell), giving the best balance between cost and efficiency.',
+            more: '2% coating lacks sufficient protection across 5 irrigations, while 10% is too expensive and may release nitrogen too slowly.',
+            link: ['#plan', 'View test plan'],
+            next: ['Cost', '76% reduction'] },
+          { keys: ['cost', 'price', 'dollar', 'expensive'],
+            answer: 'Added cost per feddan: 2% coating is $20–32, 5% coating is $50–80, and 10% coating is $100–160.',
+            link: ['#plan', 'View test plan'] },
+          { keys: ['76', 'leaching', 'reduction', 'expected', 'loss'],
+            answer: 'Expected nitrate leaching reduction is up to 76% based on calcareous soil reference studies. This is an expected benchmark pending final trials.',
+            link: ['#results', 'View results'] },
+          { keys: ['chart', 'graph', 'dissolution', 'curve'],
+            answer: 'The interactive chart compares conventional fertilizer to 5% Nitrate Buffer in both 7-day water dissolution and 5-irrigation soil leaching tests.',
+            link: ['#chart', 'View interactive chart'] },
+          { keys: ['before', 'after', 'slider', 'compare'],
+            answer: 'Drag the Before & After slider to compare fast-dissolving conventional fertilizer with 5% coated granules.',
+            link: ['#ba', 'Go to comparison slider'] },
+          { keys: ['safe', 'safety', 'salinity', 'plastic', 'natural'],
+            answer: 'The coating is made of natural magnesium and aluminum salts with zero plastics, and 5% addition does not harm soil pH or fertility.',
+            link: ['#results', 'View safety section'] },
+          { keys: ['burullus', 'lake', '43', 'drainage'],
+            answer: 'A 2021 study found that 43.9% of nitrogen pollution in Lake Burullus comes from agricultural drainage.',
+            link: ['#results', 'View studies'] },
+          { keys: ['2010', 'teragram', 'billion', 'global'],
+            answer: 'A 2010 study showed only 73 out of 171 Tg of applied nitrogen fertilizer was used by crops, causing over $200B/year in global losses.',
+            link: ['#results', 'View studies'] },
+          { keys: ['journey', 'granule', 'stages', 'season'],
+            answer: 'Granule journey: spread coated granules → barrier activates on first irrigation → steady feeding over 5 irrigations → breaks down into safe minerals at season end.',
+            link: ['#journey', 'View journey'] },
+          { keys: ['radish', 'growth', 'summary', 'table'],
+            answer: 'Our test plan includes a 4-week radish growth trial. Check the summary table below for the full comparison.',
+            link: ['#summary', 'View summary table'] }
+        ]
+      }
     };
   </script>
+  <script src="site.js"></script>
   <script src="assistant.js"></script>
 </body>
 </html>

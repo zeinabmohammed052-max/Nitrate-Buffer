@@ -4,6 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>دليل المزارع | Nitrate Buffer</title>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1B4332">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('nb-theme') || 'light';
+        var l = localStorage.getItem('nb-lang') || 'ar';
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        document.documentElement.lang = l === 'en' ? 'en' : 'ar';
+        document.documentElement.dir = l === 'en' ? 'ltr' : 'rtl';
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -31,63 +45,78 @@
       font-size: 2.2rem; border-radius: 50%;
       background: #E8F3EC;
     }
+    [data-theme="dark"] .step-icon { background: rgba(82, 183, 136, 0.16); }
     .step-card:nth-child(2) { border-top-color: var(--secondary); }
     .step-card:nth-child(2) .step-icon { background: #E3F1F9; }
+    [data-theme="dark"] .step-card:nth-child(2) .step-icon { background: rgba(56, 189, 248, 0.16); }
     .step-card:nth-child(3) { border-top-color: var(--primary); }
     .step-card .step-num {
-      position: absolute; top: 12px; right: 16px;
+      position: absolute; top: 12px; inset-inline-start: 16px;
       font-weight: 800; color: var(--accent); font-size: 1rem;
     }
     .step-card h3 { font-size: 1.3rem; }
 
-    .compare-wrap { max-width: 860px; margin: 0 auto; overflow-x: auto; border-radius: 15px; border: 1px solid #e2e8f0; background: white; }
+    .compare-wrap {
+      max-width: 860px; margin: 0 auto; overflow-x: auto;
+      border-radius: 15px; border: 1px solid var(--border); background: var(--surface);
+    }
     table.compare { width: 100%; border-collapse: collapse; min-width: 560px; }
-    .compare th, .compare td { padding: 0.9rem 1rem; text-align: right; border-bottom: 1px solid #e2e8f0; line-height: 1.6; }
-    .compare thead th { background: var(--primary); color: white; font-weight: 700; }
-    .compare thead th:last-child { background: var(--accent); }
-    .compare tbody th { color: var(--text-dark); font-weight: 700; background: #F8FAFC; }
+    .compare th, .compare td {
+      padding: 0.9rem 1rem; text-align: start;
+      border-bottom: 1px solid var(--border); line-height: 1.6;
+    }
+    .compare thead th { background: var(--nav-bg); color: white; font-weight: 700; }
+    .compare thead th:last-child { background: var(--accent); color: white; }
+    .compare tbody th { color: var(--text-dark); font-weight: 700; background: var(--surface-alt); }
     .compare td { color: var(--text-muted); }
-    .compare td:last-child { color: var(--primary); font-weight: 700; background: #F1F7F3; }
+    .compare td:last-child { color: var(--heading); font-weight: 700; background: var(--surface-tint); }
     .compare tbody tr:last-child th, .compare tbody tr:last-child td { border-bottom: 0; }
     .table-note { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 0.8rem; }
 
-    .mistake-card { text-align: right; border-right: 4px solid #D97706; }
+    .mistake-card { text-align: start; border-inline-start: 4px solid #D97706; }
     .mistake-card .m-icon { font-size: 1.6rem; margin-bottom: 0.4rem; }
     .mistake-card h3 { font-size: 1.1rem; }
 
-    .timeline { max-width: 760px; margin: 0 auto; border-right: 3px solid var(--accent); padding-right: 1.5rem; display: grid; gap: 1.2rem; }
-    .t-item { position: relative; background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1rem 1.25rem; }
+    .timeline {
+      max-width: 760px; margin: 0 auto;
+      border-inline-start: 3px solid var(--accent);
+      padding-inline-start: 1.5rem; display: grid; gap: 1.2rem;
+    }
+    .t-item {
+      position: relative; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.25rem;
+    }
     .t-item::before {
-      content: ""; position: absolute; right: -2.15rem; top: 1.2rem;
+      content: ""; position: absolute; inset-inline-start: -2.15rem; top: 1.2rem;
       width: 16px; height: 16px; border-radius: 50%;
       background: var(--accent); border: 3px solid var(--bg-light);
     }
-    .t-item h3 { color: var(--primary); font-size: 1.05rem; margin-bottom: 0.25rem; }
+    .t-item h3 { color: var(--heading); font-size: 1.05rem; margin-bottom: 0.25rem; }
     .t-item p { color: var(--text-muted); line-height: 1.7; font-size: 0.95rem; }
 
     .audio-box {
-      background: white; border: 1px solid #e2e8f0; border-radius: 15px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 15px;
       padding: 1.5rem; max-width: 640px; margin: 0 auto; text-align: center;
     }
     .audio-box p { color: var(--text-muted); margin-bottom: 1rem; line-height: 1.7; }
     .audio-box audio { width: 100%; }
 
     .faq { max-width: 760px; margin: 0 auto; display: grid; gap: 0.75rem; }
-    .faq-item { background: white; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
     .faq-q {
       width: 100%; background: none; border: 0; cursor: pointer;
       display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-      padding: 1rem 1.25rem; text-align: right;
-      font-size: 1.05rem; font-weight: 700; color: var(--primary);
+      padding: 1rem 1.25rem; text-align: start;
+      font-size: 1.05rem; font-weight: 700; color: var(--heading);
     }
-    .faq-q:hover { background: #F1F7F3; }
+    .faq-q:hover { background: var(--surface-tint); }
     .faq-q:focus-visible { outline: 3px solid var(--secondary); outline-offset: -3px; }
     .faq-q .arrow { transition: transform 0.25s; color: var(--accent); }
     .faq-item.open .arrow { transform: rotate(180deg); }
     .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
     .faq-a p { padding: 0 1.25rem 1.1rem; color: var(--text-muted); line-height: 1.8; }
 
-    .impact { background: var(--primary); color: white; }
+    .impact { background: var(--nav-bg); color: white; }
     .impact-inner { max-width: 1200px; margin: 0 auto; padding: 4rem 5%; }
     .impact .section-title { color: white; margin-bottom: 0.5rem; }
     .impact-note { text-align: center; color: #cbd5e1; font-size: 0.9rem; margin-bottom: 2.5rem; }
@@ -103,85 +132,159 @@
     .impact-item .num.blue { color: #7CC6EA; }
     .impact-item p { color: #e2e8f0; margin-top: 0.4rem; }
 
-    .path-wrap { max-width: 860px; margin: 0 auto; background: white; border: 1px solid #e2e8f0; border-radius: 15px; padding: 1rem; }
+    .path-wrap {
+      max-width: 860px; margin: 0 auto; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 15px; padding: 1rem;
+    }
     .path-wrap svg { width: 100%; height: auto; display: block; }
+    .svg-card { fill: #ffffff; stroke: #e2e8f0; }
+    .svg-title-dark { fill: #1E293B; }
+    .svg-title-green { fill: #1B4332; }
+    .svg-sub { fill: #475569; }
+    .svg-soil { fill: #EADBC8; }
+    .svg-water { fill: #CDE8F5; }
+    .svg-water-txt { fill: #0077B6; }
 
-    .mini-calc { max-width: 640px; margin: 0 auto; background: white; border: 1px solid #e2e8f0; border-radius: 15px; padding: 1.5rem; }
+    [data-theme="dark"] .svg-card { fill: #1E293B; stroke: #334155; }
+    [data-theme="dark"] .svg-title-dark { fill: #F1F5F9; }
+    [data-theme="dark"] .svg-title-green { fill: #74C69D; }
+    [data-theme="dark"] .svg-sub { fill: #CBD5E1; }
+    [data-theme="dark"] .svg-soil { fill: #4A3828; }
+    [data-theme="dark"] .svg-water { fill: #0C4A6E; }
+    [data-theme="dark"] .svg-water-txt { fill: #7DD3FC; }
+
+    .mini-calc {
+      max-width: 640px; margin: 0 auto; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 15px; padding: 1.5rem;
+    }
     .mini-calc .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
-    .mini-calc label { display: block; font-weight: 700; color: var(--primary); margin-bottom: 0.3rem; font-size: 0.95rem; }
-    .mini-calc input { width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.6rem 0.8rem; font-size: 1rem; }
+    .mini-calc label { display: block; font-weight: 700; color: var(--heading); margin-bottom: 0.3rem; font-size: 0.95rem; }
+    .mini-calc input {
+      width: 100%; border: 1px solid var(--input-border); border-radius: 10px;
+      padding: 0.6rem 0.8rem; font-size: 1rem;
+      background: var(--bg-light); color: var(--text-dark);
+    }
     .mini-calc input:focus-visible { outline: 3px solid var(--secondary); outline-offset: 1px; }
     .mini-calc button {
       background: var(--primary); color: white; border: 0; border-radius: 10px;
       padding: 0.7rem 1.5rem; font-weight: 700; font-size: 1rem; cursor: pointer;
     }
     .mini-calc button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-    .calc-result { margin-top: 1rem; padding: 1rem; border-radius: 10px; background: #F1F7F3; color: var(--primary); font-weight: 700; line-height: 1.8; display: none; }
+    .calc-result {
+      margin-top: 1rem; padding: 1rem; border-radius: 10px;
+      background: var(--surface-tint); color: var(--heading);
+      font-weight: 700; line-height: 1.8; display: none;
+    }
     .calc-result.show { display: block; }
     .calc-result small { display: block; font-weight: 400; color: var(--text-muted); }
 
-    .sdg-card { text-align: right; display: flex; gap: 1rem; align-items: flex-start; }
+    .sdg-card { text-align: start; display: flex; gap: 1rem; align-items: flex-start; }
     .sdg-num {
       flex: 0 0 auto; width: 52px; height: 52px; border-radius: 12px;
       display: grid; place-items: center; font-size: 1.6rem;
       background: #E8F3EC;
     }
+    [data-theme="dark"] .sdg-num { background: rgba(82, 183, 136, 0.16); }
     .sdg-card:nth-child(2) .sdg-num { background: #E3F1F9; }
+    [data-theme="dark"] .sdg-card:nth-child(2) .sdg-num { background: rgba(56, 189, 248, 0.16); }
     .sdg-card:nth-child(3) .sdg-num { background: #DDEBE3; }
+    [data-theme="dark"] .sdg-card:nth-child(3) .sdg-num { background: rgba(82, 183, 136, 0.2); }
     .sdg-card h3 { font-size: 1.05rem; margin-bottom: 0.2rem; }
 
-    .story { max-width: 720px; margin: 0 auto; background: white; border: 1px solid #e2e8f0; border-right: 4px solid var(--accent); border-radius: 12px; padding: 1.5rem; }
-    .story .tag { display: inline-block; background: #E8F3EC; color: var(--primary); font-weight: 700; font-size: 0.8rem; padding: 0.2rem 0.8rem; border-radius: 50px; margin-bottom: 0.8rem; }
+    .story {
+      max-width: 720px; margin: 0 auto; background: var(--surface);
+      border: 1px solid var(--border); border-inline-start: 4px solid var(--accent);
+      border-radius: 12px; padding: 1.5rem;
+    }
+    .story .tag {
+      display: inline-block; background: var(--surface-tint); color: var(--heading);
+      font-weight: 700; font-size: 0.8rem; padding: 0.2rem 0.8rem;
+      border-radius: 50px; margin-bottom: 0.8rem;
+    }
     .story p { color: var(--text-muted); line-height: 1.9; }
 
-    .sources { max-width: 720px; margin: 0 auto; background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem 1.5rem; }
+    .sources {
+      max-width: 720px; margin: 0 auto; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem;
+    }
     .sources ul { list-style: none; display: grid; gap: 0.6rem; }
-    .sources li { color: var(--text-muted); line-height: 1.7; padding-right: 1.2rem; position: relative; }
-    .sources li::before { content: ""; position: absolute; right: 0; top: 0.75rem; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .sources li { color: var(--text-muted); line-height: 1.7; padding-inline-start: 1.2rem; position: relative; }
+    .sources li::before {
+      content: ""; position: absolute; inset-inline-start: 0; top: 0.75rem;
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+    }
     .sources a { color: var(--secondary); font-weight: 700; }
 
-    .contact-form { max-width: 640px; margin: 0 auto; background: white; border: 1px solid #e2e8f0; border-radius: 15px; padding: 1.5rem; }
-    .contact-form label { display: block; font-weight: 700; color: var(--primary); margin-bottom: 0.3rem; }
-    .contact-form textarea { width: 100%; min-height: 120px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.7rem 0.8rem; font-size: 1rem; resize: vertical; margin-bottom: 1rem; }
+    .contact-form {
+      max-width: 640px; margin: 0 auto; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 15px; padding: 1.5rem;
+    }
+    .contact-form label { display: block; font-weight: 700; color: var(--heading); margin-bottom: 0.3rem; }
+    .contact-form textarea {
+      width: 100%; min-height: 120px; border: 1px solid var(--input-border);
+      border-radius: 10px; padding: 0.7rem 0.8rem; font-size: 1rem;
+      resize: vertical; margin-bottom: 1rem;
+      background: var(--bg-light); color: var(--text-dark);
+    }
     .contact-form textarea:focus-visible { outline: 3px solid var(--secondary); outline-offset: 1px; }
-    .contact-form button { background: var(--secondary); color: white; border: 0; border-radius: 10px; padding: 0.7rem 1.5rem; font-weight: 700; font-size: 1rem; cursor: pointer; }
-    .contact-form button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .contact-form button {
+      background: #0077B6; color: white; border: 0; border-radius: 10px;
+      padding: 0.7rem 1.5rem; font-weight: 700; font-size: 1rem; cursor: pointer;
+    }
 
-    .cta { background: linear-gradient(135deg, var(--primary), #2D6A4F, var(--secondary)); color: white; text-align: center; padding: 3.5rem 5%; }
+    .cta { background: var(--hero-grad); color: white; text-align: center; padding: 3.5rem 5%; }
     .cta h2 { font-size: 1.7rem; margin-bottom: 0.6rem; }
     .cta p { color: #e2e8f0; max-width: 560px; margin: 0 auto 1.5rem; line-height: 1.8; }
 
     .chat-fab {
       position: fixed; bottom: 20px; left: 20px; z-index: 200;
-      background: var(--secondary); color: white; border: 0; cursor: pointer;
+      background: #0077B6; color: white; border: 0; cursor: pointer;
       padding: 0.8rem 1.2rem; border-radius: 50px; font-weight: 700; font-size: 1rem;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.3);
     }
+    html[dir="ltr"] .chat-fab { left: auto; right: 20px; }
     .chat-fab:focus-visible, .chat-chip:focus-visible, .chat-form button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
     .chat-box {
       position: fixed; bottom: 80px; left: 20px; z-index: 200;
       width: min(360px, calc(100vw - 40px)); height: 460px;
-      background: white; border: 1px solid #e2e8f0; border-radius: 15px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      background: var(--surface); color: var(--text-dark);
+      border: 1px solid var(--border); border-radius: 15px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.28);
       display: none; flex-direction: column; overflow: hidden;
     }
+    html[dir="ltr"] .chat-box { left: auto; right: 20px; }
     .chat-box.open { display: flex; }
-    .chat-head { background: var(--primary); color: white; padding: 0.8rem 1rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+    .chat-head {
+      background: var(--nav-bg); color: white; padding: 0.8rem 1rem;
+      font-weight: 700; display: flex; justify-content: space-between; align-items: center;
+    }
     .chat-head button { background: none; border: 0; color: white; font-size: 1.2rem; cursor: pointer; }
-    .chat-msgs { flex: 1; overflow-y: auto; padding: 0.8rem; display: flex; flex-direction: column; gap: 0.5rem; background: var(--bg-light); }
+    .chat-msgs {
+      flex: 1; overflow-y: auto; padding: 0.8rem;
+      display: flex; flex-direction: column; gap: 0.5rem; background: var(--bg-light);
+    }
     .msg { max-width: 85%; padding: 0.55rem 0.8rem; border-radius: 12px; line-height: 1.7; font-size: 0.95rem; }
-    .msg.bot { background: white; border: 1px solid #e2e8f0; align-self: flex-start; }
+    .msg.bot { background: var(--surface); color: var(--text-dark); border: 1px solid var(--border); align-self: flex-start; }
     .msg.user { background: var(--accent); color: white; align-self: flex-end; }
     .msg a { color: var(--secondary); font-weight: 700; }
-    .chat-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.5rem 0.8rem 0; }
-    .chat-chip { background: #E8F3EC; color: var(--primary); border: 0; border-radius: 50px; padding: 0.3rem 0.8rem; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
-    .chat-form { display: flex; gap: 0.5rem; padding: 0.6rem 0.8rem; }
-    .chat-form input { flex: 1; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.5rem 0.7rem; font-size: 0.95rem; }
-    .chat-form button { background: var(--primary); color: white; border: 0; border-radius: 10px; padding: 0 1rem; cursor: pointer; font-weight: 700; }
+    .chat-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.5rem 0.8rem 0; background: var(--surface); }
+    .chat-chip {
+      background: var(--surface-tint); color: var(--heading);
+      border: 1px solid var(--border); border-radius: 50px;
+      padding: 0.3rem 0.8rem; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+    }
+    .chat-form { display: flex; gap: 0.5rem; padding: 0.6rem 0.8rem; background: var(--surface); }
+    .chat-form input {
+      flex: 1; border: 1px solid var(--input-border); border-radius: 10px;
+      padding: 0.5rem 0.7rem; font-size: 0.95rem;
+      background: var(--bg-light); color: var(--text-dark);
+    }
+    .chat-form button {
+      background: var(--primary); color: white; border: 0;
+      border-radius: 10px; padding: 0 1rem; cursor: pointer; font-weight: 700;
+    }
 
     @media (max-width: 700px) {
-      .navbar { flex-direction: column; gap: 0.6rem; }
-      .nav-links { flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
       .guide-hero h1 { font-size: 1.6rem; }
       .section { padding: 3rem 5%; }
     }
@@ -196,152 +299,156 @@
   <nav class="navbar">
     <a href="index.html" class="logo">🌱 Nitrate <span>Buffer</span></a>
     <ul class="nav-links">
-      <li><a href="index.html">الرئيسية</a></li>
-      <li><a href="calculator.html">الحاسبة الذكية</a></li>
-      <li><a href="simulator.html">محاكي الإطلاق</a></li>
-      <li><a href="prototype.html">التجارب والبروتوتايب</a></li>
-      <li><a href="guide.html" class="active">دليل المزارع</a></li>
+      <li><a href="index.html" data-i18n="nav.home">الرئيسية</a></li>
+      <li><a href="calculator.html" data-i18n="nav.calculator">الحاسبة الذكية</a></li>
+      <li><a href="simulator.html" data-i18n="nav.simulator">محاكي الإطلاق</a></li>
+      <li><a href="prototype.html" data-i18n="nav.prototype">التجارب والبروتوتايب</a></li>
+      <li><a href="guide.html" class="active" data-i18n="nav.guide">دليل المزارع</a></li>
     </ul>
+    <div class="nav-controls">
+      <button type="button" id="langToggle" class="nav-toggle-btn" aria-label="Switch to English">🌐 EN</button>
+      <button type="button" id="themeToggle" class="nav-toggle-btn" aria-label="التبديل للوضع الداكن" aria-pressed="false">🌙 داكن</button>
+    </div>
   </nav>
 
   <header class="hero guide-hero">
-    <span class="badge">دليل المزارع</span>
-    <h1>استخدام Nitrate Buffer سهل.. زي أي سماد تعرفه</h1>
-    <p>ثلاث خطوات بسيطة، وإجابات على أكتر الأسئلة اللي بتشغل المزارعين، وأثر المشروع على مياهنا وأرضنا.</p>
-    <nav class="quick-links" aria-label="روابط سريعة في الصفحة">
-      <a href="#steps">الخطوات</a>
-      <a href="#compare">المقارنة</a>
-      <a href="#mistakes">أخطاء شائعة</a>
-      <a href="#season">تقويم الموسم</a>
-      <a href="#faq">الأسئلة الشائعة</a>
-      <a href="#impact">الأثر البيئي</a>
+    <span class="badge" data-i18n="gd.badge">دليل المزارع</span>
+    <h1 data-i18n="gd.heroTitle">استخدام Nitrate Buffer سهل.. زي أي سماد تعرفه</h1>
+    <p data-i18n="gd.heroDesc">ثلاث خطوات بسيطة، وإجابات على أكتر الأسئلة اللي بتشغل المزارعين، وأثر المشروع على مياهنا وأرضنا.</p>
+    <nav class="quick-links" aria-label="روابط سريعة في الصفحة" data-i18n-aria="gd.qlAria">
+      <a href="#steps" data-i18n="gd.ql1">الخطوات</a>
+      <a href="#compare" data-i18n="gd.ql2">المقارنة</a>
+      <a href="#mistakes" data-i18n="gd.ql3">أخطاء شائعة</a>
+      <a href="#season" data-i18n="gd.ql4">تقويم الموسم</a>
+      <a href="#faq" data-i18n="gd.ql5">الأسئلة الشائعة</a>
+      <a href="#impact" data-i18n="gd.ql6">الأثر البيئي</a>
     </nav>
   </header>
 
   <section class="section" id="steps">
-    <h2 class="section-title">إزاي تستخدم السماد؟ في 3 خطوات</h2>
+    <h2 class="section-title" data-i18n="gd.stepsTitle">إزاي تستخدم السماد؟ في 3 خطوات</h2>
     <div class="cards-grid">
       <div class="card step-card">
-        <span class="step-num">الخطوة 1</span>
+        <span class="step-num" data-i18n="gd.st1.n">الخطوة 1</span>
         <div class="step-icon" aria-hidden="true">🌾</div>
-        <h3>انثر السماد</h3>
-        <p>انثر الكمية اللي الحاسبة الذكية حددتها على سطح التربة حوالين النبات، زي ما بتسمّد عادي.</p>
+        <h3 data-i18n="gd.st1.h">انثر السماد</h3>
+        <p data-i18n="gd.st1.p">انثر الكمية اللي الحاسبة الذكية حددتها على سطح التربة حوالين النبات، زي ما بتسمّد عادي.</p>
       </div>
       <div class="card step-card">
-        <span class="step-num">الخطوة 2</span>
+        <span class="step-num" data-i18n="gd.st2.n">الخطوة 2</span>
         <div class="step-icon" aria-hidden="true">💧</div>
-        <h3>اروي زي عادتك</h3>
-        <p>مفيش داعي تغيّر مواعيد الري. مع كل رية، السماد بيطلق النيتروجين شوية شوية.</p>
+        <h3 data-i18n="gd.st2.h">اروي زي عادتك</h3>
+        <p data-i18n="gd.st2.p">مفيش داعي تغيّر مواعيد الري. مع كل رية، السماد بيطلق النيتروجين شوية شوية.</p>
       </div>
       <div class="card step-card">
-        <span class="step-num">الخطوة 3</span>
+        <span class="step-num" data-i18n="gd.st3.n">الخطوة 3</span>
         <div class="step-icon" aria-hidden="true">🌿</div>
-        <h3>سيب السماد يشتغل</h3>
-        <p>النبات بياخد احتياجه على مدار الموسم، والنترات مبتتسربش للمياه الجوفية.</p>
+        <h3 data-i18n="gd.st3.h">سيب السماد يشتغل</h3>
+        <p data-i18n="gd.st3.p">النبات بياخد احتياجه على مدار الموسم، والنترات مبتتسربش للمياه الجوفية.</p>
       </div>
     </div>
   </section>
 
   <section class="section tight" id="compare">
-    <h2 class="section-title">الفرق بين السماد العادي و Nitrate Buffer</h2>
+    <h2 class="section-title" data-i18n="gd.cmpTitle">الفرق بين السماد العادي و Nitrate Buffer</h2>
     <div class="compare-wrap">
       <table class="compare">
         <thead>
           <tr>
-            <th scope="col">وجه المقارنة</th>
-            <th scope="col">سماد عادي</th>
+            <th scope="col" data-i18n="gd.cmpH1">وجه المقارنة</th>
+            <th scope="col" data-i18n="gd.cmpH2">سماد عادي</th>
             <th scope="col">Nitrate Buffer</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row">سرعة ذوبان السماد</th>
-            <td>سريعة مع أول ريّات</td>
-            <td>بطيئة ومتحكَّم فيها</td>
+            <th scope="row" data-i18n="gd.cmpR1.k">سرعة ذوبان السماد</th>
+            <td data-i18n="gd.cmpR1.a">سريعة مع أول ريّات</td>
+            <td data-i18n="gd.cmpR1.b">بطيئة ومتحكَّم فيها</td>
           </tr>
           <tr>
-            <th scope="row">التحكم في الإطلاق</th>
-            <td>مفيش</td>
-            <td>إطلاق تدريجي على قد احتياج النبات</td>
+            <th scope="row" data-i18n="gd.cmpR2.k">التحكم في الإطلاق</th>
+            <td data-i18n="gd.cmpR2.a">مفيش</td>
+            <td data-i18n="gd.cmpR2.b">إطلاق تدريجي على قد احتياج النبات</td>
           </tr>
           <tr>
-            <th scope="row">عدد مرات التسميد</th>
-            <td>أكتر</td>
-            <td>أقل</td>
+            <th scope="row" data-i18n="gd.cmpR3.k">عدد مرات التسميد</th>
+            <td data-i18n="gd.cmpR3.a">أكتر</td>
+            <td data-i18n="gd.cmpR3.b">أقل</td>
           </tr>
           <tr>
-            <th scope="row">كمية السماد المهدرة</th>
-            <td>كبيرة</td>
-            <td>أقل</td>
+            <th scope="row" data-i18n="gd.cmpR4.k">كمية السماد المهدرة</th>
+            <td data-i18n="gd.cmpR4.a">كبيرة</td>
+            <td data-i18n="gd.cmpR4.b">أقل</td>
           </tr>
           <tr>
-            <th scope="row">تسرب النترات للمياه الجوفية</th>
-            <td>أعلى</td>
-            <td>أقل</td>
+            <th scope="row" data-i18n="gd.cmpR5.k">تسرب النترات للمياه الجوفية</th>
+            <td data-i18n="gd.cmpR5.a">أعلى</td>
+            <td data-i18n="gd.cmpR5.b">أقل</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="table-note">المقارنة هنا نوعية. الأرقام التفصيلية في صفحتي الحاسبة الذكية ومحاكي الإطلاق.</p>
+    <p class="table-note" data-i18n="gd.cmpNote">المقارنة هنا نوعية. الأرقام التفصيلية في صفحتي الحاسبة الذكية ومحاكي الإطلاق.</p>
   </section>
 
   <section class="section tight" id="mistakes">
-    <h2 class="section-title">أخطاء شائعة لازم تتجنبها</h2>
+    <h2 class="section-title" data-i18n="gd.misTitle">أخطاء شائعة لازم تتجنبها</h2>
     <div class="cards-grid">
       <div class="card mistake-card">
         <div class="m-icon" aria-hidden="true">⚖️</div>
-        <h3>زيادة الكمية عن المحسوبة</h3>
-        <p>استخدم الكمية اللي الحاسبة الذكية حددتها. الزيادة مش بتفيد النبات وبتزود التكلفة.</p>
+        <h3 data-i18n="gd.m1.h">زيادة الكمية عن المحسوبة</h3>
+        <p data-i18n="gd.m1.p">استخدم الكمية اللي الحاسبة الذكية حددتها. الزيادة مش بتفيد النبات وبتزود التكلفة.</p>
       </div>
       <div class="card mistake-card">
         <div class="m-icon" aria-hidden="true">🧪</div>
-        <h3>الخلط بسماد تاني</h3>
-        <p>اسأل مهندس زراعي قبل ما تخلط Nitrate Buffer بأي سماد أو مبيد تاني.</p>
+        <h3 data-i18n="gd.m2.h">الخلط بسماد تاني</h3>
+        <p data-i18n="gd.m2.p">اسأل مهندس زراعي قبل ما تخلط Nitrate Buffer بأي سماد أو مبيد تاني.</p>
       </div>
       <div class="card mistake-card">
         <div class="m-icon" aria-hidden="true">🌧️</div>
-        <h3>التخزين في مكان رطب</h3>
-        <p>خزّن الشيكارة في مكان جاف ومقفول، بعيد عن المية.</p>
+        <h3 data-i18n="gd.m3.h">التخزين في مكان رطب</h3>
+        <p data-i18n="gd.m3.p">خزّن الشيكارة في مكان جاف ومقفول، بعيد عن المية.</p>
       </div>
       <div class="card mistake-card">
         <div class="m-icon" aria-hidden="true">📋</div>
-        <h3>تطبيق نفس الكمية على كل أرض</h3>
-        <p>كل محصول وكل تربة ليها احتياج مختلف. اختار محصولك ونوع تربتك في الحاسبة.</p>
+        <h3 data-i18n="gd.m4.h">تطبيق نفس الكمية على كل أرض</h3>
+        <p data-i18n="gd.m4.p">كل محصول وكل تربة ليها احتياج مختلف. اختار محصولك ونوع تربتك في الحاسبة.</p>
       </div>
     </div>
   </section>
 
   <section class="section tight" id="season">
-    <h2 class="section-title">تقويم الموسم</h2>
+    <h2 class="section-title" data-i18n="gd.seaTitle">تقويم الموسم</h2>
     <div class="timeline">
       <div class="t-item">
-        <h3>قبل الزراعة: حدد الكمية</h3>
-        <p>اختار محصولك ومساحتك ونوع تربتك في الحاسبة الذكية، واعرف الكمية المناسبة.</p>
+        <h3 data-i18n="gd.t1.h">قبل الزراعة: حدد الكمية</h3>
+        <p data-i18n="gd.t1.p">اختار محصولك ومساحتك ونوع تربتك في الحاسبة الذكية، واعرف الكمية المناسبة.</p>
       </div>
       <div class="t-item">
-        <h3>الزراعة والنمو المبكر: انثر السماد</h3>
-        <p>انثر الكمية على سطح التربة حوالين النبات.</p>
+        <h3 data-i18n="gd.t2.h">الزراعة والنمو المبكر: انثر السماد</h3>
+        <p data-i18n="gd.t2.p">انثر الكمية على سطح التربة حوالين النبات.</p>
       </div>
       <div class="t-item">
-        <h3>مرحلة النمو: اروي زي عادتك</h3>
-        <p>مواعيد الري زي ما هي، والسماد بيطلق النيتروجين تدريجياً مع كل ريّة.</p>
+        <h3 data-i18n="gd.t3.h">مرحلة النمو: اروي زي عادتك</h3>
+        <p data-i18n="gd.t3.p">مواعيد الري زي ما هي، والسماد بيطلق النيتروجين تدريجياً مع كل ريّة.</p>
       </div>
       <div class="t-item">
-        <h3>الإزهار والإثمار: النبات بيكمّل</h3>
-        <p>النبات بيفضل ياخد احتياجه تدريجياً. لو حسيت إنه محتاج جرعة إضافية، راجع الحاسبة أو اسأل مهندس زراعي.</p>
+        <h3 data-i18n="gd.t4.h">الإزهار والإثمار: النبات بيكمّل</h3>
+        <p data-i18n="gd.t4.p">النبات بيفضل ياخد احتياجه تدريجياً. لو حسيت إنه محتاج جرعة إضافية، راجع الحاسبة أو اسأل مهندس زراعي.</p>
       </div>
       <div class="t-item">
-        <h3>الحصاد: قارن</h3>
-        <p>قارن عدد مرات التسميد والكمية اللي استخدمتها بالموسم اللي فات.</p>
+        <h3 data-i18n="gd.t5.h">الحصاد: قارن</h3>
+        <p data-i18n="gd.t5.p">قارن عدد مرات التسميد والكمية اللي استخدمتها بالموسم اللي فات.</p>
       </div>
     </div>
-    <p class="table-note">المراحل دي مثال عام، والمواعيد بتختلف من محصول للتاني.</p>
+    <p class="table-note" data-i18n="gd.seaNote">المراحل دي مثال عام، والمواعيد بتختلف من محصول للتاني.</p>
   </section>
 
   <section class="section tight" id="audio">
-    <h2 class="section-title">اسمع الشرح بالمصري</h2>
+    <h2 class="section-title" data-i18n="gd.audTitle">اسمع الشرح بالمصري</h2>
     <div class="audio-box">
-      <p>مش عايز تقرا؟ اسمع طريقة الاستخدام بصوت بسيط وواضح.</p>
+      <p data-i18n="gd.audDesc">مش عايز تقرا؟ اسمع طريقة الاستخدام بصوت بسيط وواضح.</p>
       <audio controls preload="none">
         <source src="audio/guide-ar.mp3" type="audio/mpeg">
         متصفحك مش بيدعم تشغيل الصوت.
@@ -350,105 +457,103 @@
   </section>
 
   <section class="section tight" id="faq">
-    <h2 class="section-title">أسئلة بيسألها المزارعين</h2>
+    <h2 class="section-title" data-i18n="gd.faqTitle">أسئلة بيسألها المزارعين</h2>
     <div class="faq">
-
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
-          <span>السماد ده أغلى من السماد العادي؟</span>
+          <span data-i18n="gd.q1">السماد ده أغلى من السماد العادي؟</span>
           <span class="arrow" aria-hidden="true">▼</span>
         </button>
-        <div class="faq-a"><p>سعر الشيكارة ممكن يبقى أعلى شوية، لكن السماد بيفضل في التربة أطول، فبتحتاج كمية أقل وعدد مرات تسميد أقل. جرّب الحاسبة الذكية عشان تشوف التوفير في الفلوس لمحصولك ومساحتك بالظبط.</p></div>
+        <div class="faq-a"><p data-i18n="gd.a1">سعر الشيكارة ممكن يبقى أعلى شوية، لكن السماد بيفضل في التربة أطول، فبتحتاج كمية أقل وعدد مرات تسميد أقل. جرّب الحاسبة الذكية عشان تشوف التوفير في الفلوس لمحصولك ومساحتك بالظبط.</p></div>
       </div>
 
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
-          <span>هل هو آمن على التربة والمحصول؟</span>
+          <span data-i18n="gd.q2">هل هو آمن على التربة والمحصول؟</span>
           <span class="arrow" aria-hidden="true">▼</span>
         </button>
-        <div class="faq-a"><p>المادة الحاملة للسماد Mg-Al LDH مركب آمن بيئياً، وبيطلق النيتروجين بالتدريج من غير ما يحرق الجذور أو يملّح التربة. وبيقلل كمان نسبة النترات اللي بتروح للمياه الجوفية.</p></div>
+        <div class="faq-a"><p data-i18n="gd.a2">المادة الحاملة للسماد Mg-Al LDH مركب آمن بيئياً، وبيطلق النيتروجين بالتدريج من غير ما يحرق الجذور أو يملّح التربة. وبيقلل كمان نسبة النترات اللي بتروح للمياه الجوفية.</p></div>
       </div>
 
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
-          <span>أستخدمه مع كل المحاصيل؟</span>
+          <span data-i18n="gd.q3">أستخدمه مع كل المحاصيل؟</span>
           <span class="arrow" aria-hidden="true">▼</span>
         </button>
-        <div class="faq-a"><p>الفكرة مناسبة للمحاصيل اللي بتحتاج نيتروجين على فترة طويلة. اختار محصولك ونوع تربتك في الحاسبة الذكية، وهي بتحسبلك الكمية المناسبة.</p></div>
+        <div class="faq-a"><p data-i18n="gd.a3">الفكرة مناسبة للمحاصيل اللي بتحتاج نيتروجين على فترة طويلة. اختار محصولك ونوع تربتك في الحاسبة الذكية، وهي بتحسبلك الكمية المناسبة.</p></div>
       </div>
 
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
-          <span>لو الري زاد أو قل، هيأثر على السماد؟</span>
+          <span data-i18n="gd.q4">لو الري زاد أو قل، هيأثر على السماد؟</span>
           <span class="arrow" aria-hidden="true">▼</span>
         </button>
-        <div class="faq-a"><p>سرعة الإطلاق بتتأثر بمعدل الري. تقدر تجرب ده بنفسك في صفحة محاكي الإطلاق وتشوف الفرق بين السماد العادي وسمادنا على مدار الأيام.</p></div>
+        <div class="faq-a"><p data-i18n="gd.a4">سرعة الإطلاق بتتأثر بمعدل الري. تقدر تجرب ده بنفسك في صفحة محاكي الإطلاق وتشوف الفرق بين السماد العادي وسمادنا على مدار الأيام.</p></div>
       </div>
 
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
-          <span>إزاي أتأكد إن الفكرة شغالة فعلاً؟</span>
+          <span data-i18n="gd.q5">إزاي أتأكد إن الفكرة شغالة فعلاً؟</span>
           <span class="arrow" aria-hidden="true">▼</span>
         </button>
-        <div class="faq-a"><p>في صفحة التجارب والبروتوتايب هتلاقي صور وفيديوهات للتجارب المعملية ونتايجها، علشان تشوف إثبات الفكرة بنفسك.</p></div>
+        <div class="faq-a"><p data-i18n="gd.a5">في صفحة التجارب والبروتوتايب هتلاقي صور وفيديوهات للتجارب المعملية ونتايجها، علشان تشوف إثبات الفكرة بنفسك.</p></div>
       </div>
-
     </div>
   </section>
 
   <section class="impact" id="impact">
     <div class="impact-inner">
-      <h2 class="section-title">الأثر البيئي للمشروع</h2>
-      <p class="impact-note">أرقام تقديرية مبدئية للمشروع، وهتتحدث لما نوصل لنتايج التجارب النهائية.</p>
+      <h2 class="section-title" data-i18n="gd.impTitle">الأثر البيئي للمشروع</h2>
+      <p class="impact-note" data-i18n="gd.impNote">أرقام تقديرية مبدئية للمشروع، وهتتحدث لما نوصل لنتايج التجارب النهائية.</p>
       <div class="impact-grid">
         <div class="impact-item">
           <div class="num"><span class="count" id="saveFert" data-target="55">0</span>%</div>
-          <p>توفير في كمية السماد المستخدم</p>
+          <p data-i18n="gd.imp1">توفير في كمية السماد المستخدم</p>
         </div>
         <div class="impact-item">
           <div class="num blue"><span class="count" data-target="25">0</span>%</div>
-          <p>توفير في مياه الري</p>
+          <p data-i18n="gd.imp2">توفير في مياه الري</p>
         </div>
         <div class="impact-item">
           <div class="num"><span class="count" data-target="40">0</span>%</div>
-          <p>تقليل تسرب النترات للمياه الجوفية</p>
+          <p data-i18n="gd.imp3">تقليل تسرب النترات للمياه الجوفية</p>
         </div>
       </div>
     </div>
   </section>
 
   <section class="section" id="path">
-    <h2 class="section-title">رحلة النترات في الأرض</h2>
+    <h2 class="section-title" data-i18n="gd.pathTitle">رحلة النترات في الأرض</h2>
     <div class="path-wrap">
-      <svg viewBox="0 0 760 340" role="img" aria-label="رسم يوضح أن النترات في السماد العادي تنزل مع الري إلى المياه الجوفية، بينما في Nitrate Buffer تبقى عند الجذور وتُمتص تدريجياً">
+      <svg viewBox="0 0 760 340" role="img" aria-label="رسم يوضح أن النترات في السماد العادي تنزل مع الري إلى المياه الجوفية، بينما في Nitrate Buffer تبقى عند الجذور وتُمتص تدريجياً" data-i18n-aria="gd.svgAria">
         <defs>
           <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-            <path d="M0 0 L10 5 L0 10 z" fill="#C2410C"/>
+            <path d="M0 0 L10 5 L0 10 z" fill="#EF4444"/>
           </marker>
           <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-            <path d="M0 0 L10 5 L0 10 z" fill="#40916C"/>
+            <path d="M0 0 L10 5 L0 10 z" fill="#52B788"/>
           </marker>
         </defs>
 
         <g transform="translate(390,0)">
-          <rect x="0" y="0" width="370" height="340" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
-          <text x="185" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1E293B">سماد عادي</text>
+          <rect x="0" y="0" width="370" height="340" rx="14" class="svg-card"/>
+          <text x="185" y="30" text-anchor="middle" font-size="18" font-weight="700" class="svg-title-dark" data-i18n="gd.svgCtrl">سماد عادي</text>
           <line x1="185" y1="58" x2="185" y2="100" stroke="#40916C" stroke-width="5"/>
           <ellipse cx="160" cy="70" rx="20" ry="9" fill="#52B788" transform="rotate(-25 160 70)"/>
           <ellipse cx="210" cy="70" rx="20" ry="9" fill="#52B788" transform="rotate(25 210 70)"/>
-          <rect x="12" y="100" width="346" height="115" fill="#EADBC8"/>
-          <g stroke="#7A5C3A" stroke-width="2" fill="none">
+          <rect x="12" y="100" width="346" height="115" class="svg-soil"/>
+          <g stroke="#9A7B56" stroke-width="2" fill="none">
             <path d="M185 100 L160 140"/>
             <path d="M185 100 L210 140"/>
             <path d="M185 100 L185 150"/>
           </g>
-          <circle cx="120" cy="125" r="7" fill="#64748B"/>
-          <circle cx="250" cy="125" r="7" fill="#64748B"/>
-          <path d="M120 136 L120 222" stroke="#C2410C" stroke-width="3" stroke-dasharray="6 5" fill="none" marker-end="url(#arrRed)"/>
-          <path d="M250 136 L250 222" stroke="#C2410C" stroke-width="3" stroke-dasharray="6 5" fill="none" marker-end="url(#arrRed)"/>
-          <rect x="12" y="215" width="346" height="75" fill="#CDE8F5"/>
-          <text x="185" y="238" text-anchor="middle" font-size="14" font-weight="700" fill="#0077B6">المياه الجوفية</text>
-          <g fill="#C2410C">
+          <circle cx="120" cy="125" r="7" fill="#94A3B8"/>
+          <circle cx="250" cy="125" r="7" fill="#94A3B8"/>
+          <path d="M120 136 L120 222" stroke="#EF4444" stroke-width="3" stroke-dasharray="6 5" fill="none" marker-end="url(#arrRed)"/>
+          <path d="M250 136 L250 222" stroke="#EF4444" stroke-width="3" stroke-dasharray="6 5" fill="none" marker-end="url(#arrRed)"/>
+          <rect x="12" y="215" width="346" height="75" class="svg-water"/>
+          <text x="185" y="238" text-anchor="middle" font-size="14" font-weight="700" class="svg-water-txt" data-i18n="gd.svgGw">المياه الجوفية</text>
+          <g fill="#EF4444">
             <circle cx="90" cy="262" r="5"/>
             <circle cx="120" cy="272" r="5"/>
             <circle cx="150" cy="260" r="5"/>
@@ -456,124 +561,124 @@
             <circle cx="250" cy="260" r="5"/>
             <circle cx="280" cy="272" r="5"/>
           </g>
-          <text x="185" y="320" text-anchor="middle" font-size="14" fill="#475569">النترات بتنزل مع الري وبتوصل للمياه الجوفية</text>
+          <text x="185" y="320" text-anchor="middle" font-size="13" class="svg-sub" data-i18n="gd.svgCtrlSub">النترات بتنزل مع الري وبتوصل للمياه الجوفية</text>
         </g>
 
         <g>
-          <rect x="0" y="0" width="370" height="340" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
-          <text x="185" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1B4332">Nitrate Buffer</text>
+          <rect x="0" y="0" width="370" height="340" rx="14" class="svg-card"/>
+          <text x="185" y="30" text-anchor="middle" font-size="18" font-weight="700" class="svg-title-green">Nitrate Buffer</text>
           <line x1="185" y1="58" x2="185" y2="100" stroke="#40916C" stroke-width="5"/>
           <ellipse cx="160" cy="70" rx="20" ry="9" fill="#52B788" transform="rotate(-25 160 70)"/>
           <ellipse cx="210" cy="70" rx="20" ry="9" fill="#52B788" transform="rotate(25 210 70)"/>
-          <rect x="12" y="100" width="346" height="115" fill="#EADBC8"/>
-          <g stroke="#7A5C3A" stroke-width="2" fill="none">
+          <rect x="12" y="100" width="346" height="115" class="svg-soil"/>
+          <g stroke="#9A7B56" stroke-width="2" fill="none">
             <path d="M185 100 L160 140"/>
             <path d="M185 100 L210 140"/>
             <path d="M185 100 L185 150"/>
           </g>
-          <circle cx="135" cy="150" r="11" fill="#ffffff" stroke="#40916C" stroke-width="3"/>
-          <circle cx="135" cy="150" r="5" fill="#40916C"/>
-          <circle cx="235" cy="150" r="11" fill="#ffffff" stroke="#40916C" stroke-width="3"/>
-          <circle cx="235" cy="150" r="5" fill="#40916C"/>
-          <path d="M146 146 L170 138" stroke="#40916C" stroke-width="3" fill="none" marker-end="url(#arrGreen)"/>
-          <path d="M224 146 L200 138" stroke="#40916C" stroke-width="3" fill="none" marker-end="url(#arrGreen)"/>
-          <rect x="12" y="215" width="346" height="75" fill="#CDE8F5"/>
-          <text x="185" y="252" text-anchor="middle" font-size="14" font-weight="700" fill="#0077B6">المياه الجوفية نضيفة</text>
-          <text x="185" y="320" text-anchor="middle" font-size="14" fill="#475569">النترات بتفضل عند الجذور وبتتمتص بالتدريج</text>
+          <circle cx="135" cy="150" r="11" fill="#ffffff" stroke="#52B788" stroke-width="3"/>
+          <circle cx="135" cy="150" r="5" fill="#52B788"/>
+          <circle cx="235" cy="150" r="11" fill="#ffffff" stroke="#52B788" stroke-width="3"/>
+          <circle cx="235" cy="150" r="5" fill="#52B788"/>
+          <path d="M146 146 L170 138" stroke="#52B788" stroke-width="3" fill="none" marker-end="url(#arrGreen)"/>
+          <path d="M224 146 L200 138" stroke="#52B788" stroke-width="3" fill="none" marker-end="url(#arrGreen)"/>
+          <rect x="12" y="215" width="346" height="75" class="svg-water"/>
+          <text x="185" y="252" text-anchor="middle" font-size="14" font-weight="700" class="svg-water-txt" data-i18n="gd.svgGwClean">المياه الجوفية نضيفة</text>
+          <text x="185" y="320" text-anchor="middle" font-size="13" class="svg-sub" data-i18n="gd.svgBufSub">النترات بتفضل عند الجذور وبتتمتص بالتدريج</text>
         </g>
       </svg>
     </div>
   </section>
 
   <section class="section tight" id="calc">
-    <h2 class="section-title">كام ممكن توفّر؟</h2>
+    <h2 class="section-title" data-i18n="gd.mcTitle">كام ممكن توفّر؟</h2>
     <div class="mini-calc">
       <form id="miniCalc" novalidate>
         <div class="fields">
           <div>
-            <label for="mcFeddan">عدد الفدادين</label>
-            <input id="mcFeddan" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 5">
+            <label for="mcFeddan" data-i18n="gd.mcFedLbl">عدد الفدادين</label>
+            <input id="mcFeddan" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 5" data-i18n-placeholder="gd.mcFedPh">
           </div>
           <div>
-            <label for="mcDose">كمية السماد اللي بتستخدمها للفدان (كجم)</label>
-            <input id="mcDose" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 100">
+            <label for="mcDose" data-i18n="gd.mcDoseLbl">كمية السماد اللي بتستخدمها للفدان (كجم)</label>
+            <input id="mcDose" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 100" data-i18n-placeholder="gd.mcDosePh">
           </div>
         </div>
-        <button type="submit">احسب التوفير</button>
+        <button type="submit" data-i18n="gd.mcBtn">احسب التوفير</button>
       </form>
       <div class="calc-result" id="mcResult" role="status" aria-live="polite"></div>
     </div>
   </section>
 
   <section class="section tight" id="sdg">
-    <h2 class="section-title">مشروعنا وأهداف التنمية المستدامة</h2>
+    <h2 class="section-title" data-i18n="gd.sdgTitle">مشروعنا وأهداف التنمية المستدامة</h2>
     <div class="cards-grid">
       <div class="card sdg-card">
         <div class="sdg-num" aria-hidden="true">💧</div>
         <div>
-          <h3>المياه النظيفة</h3>
-          <p>تقليل تسرب النترات بيحمي المياه الجوفية من التلوث.</p>
+          <h3 data-i18n="gd.sdg1.h">المياه النظيفة</h3>
+          <p data-i18n="gd.sdg1.p">تقليل تسرب النترات بيحمي المياه الجوفية من التلوث.</p>
         </div>
       </div>
       <div class="card sdg-card">
         <div class="sdg-num" aria-hidden="true">🌾</div>
         <div>
-          <h3>القضاء على الجوع</h3>
-          <p>تغذية أحسن للنبات بتدعم زراعة مستدامة وإنتاجية أعلى.</p>
+          <h3 data-i18n="gd.sdg2.h">القضاء على الجوع</h3>
+          <p data-i18n="gd.sdg2.p">تغذية أحسن للنبات بتدعم زراعة مستدامة وإنتاجية أعلى.</p>
         </div>
       </div>
       <div class="card sdg-card">
         <div class="sdg-num" aria-hidden="true">♻️</div>
         <div>
-          <h3>الاستهلاك المسؤول</h3>
-          <p>سماد أقل مهدر، وموارد أقل بتضيع مع كل موسم.</p>
+          <h3 data-i18n="gd.sdg3.h">الاستهلاك المسؤول</h3>
+          <p data-i18n="gd.sdg3.p">سماد أقل مهدر، وموارد أقل بتضيع مع كل موسم.</p>
         </div>
       </div>
     </div>
   </section>
 
   <section class="section tight" id="story">
-    <h2 class="section-title">مثال من أرض الواقع</h2>
+    <h2 class="section-title" data-i18n="gd.stTitle">مثال من أرض الواقع</h2>
     <div class="story">
-      <span class="tag">مثال توضيحي لمزارع افتراضي</span>
-      <p>مزارع بيسمّد قمحه أكتر من مرة في الموسم، وبيلاحظ إن جزء من السماد بيضيع مع الري. استخدم الحاسبة الذكية عشان يعرف الكمية المناسبة لأرضه، وانثرها حوالين النبات، وكمّل ريه زي ما هو. ومع الوقت قلّل عدد مرات التسميد من غير ما يغيّر أسلوب شغله.</p>
+      <span class="tag" data-i18n="gd.stTag">مثال توضيحي لمزارع افتراضي</span>
+      <p data-i18n="gd.stBody">مزارع بيسمّد قمحه أكتر من مرة في الموسم، وبيلاحظ إن جزء من السماد بيضيع مع الري. استخدم الحاسبة الذكية عشان يعرف الكمية المناسبة لأرضه، وانثرها حوالين النبات، وكمّل ريه زي ما هو. ومع الوقت قلّل عدد مرات التسميد من غير ما يغيّر أسلوب شغله.</p>
     </div>
   </section>
 
   <section class="section tight" id="sources">
-    <h2 class="section-title">المصادر</h2>
+    <h2 class="section-title" data-i18n="gd.srcTitle">المصادر</h2>
     <div class="sources">
       <ul>
-        <li>نتائج التجارب المعملية للفريق، في صفحة <a href="prototype.html">التجارب والبروتوتايب</a>.</li>
-        <li>معادلات التوفير في صفحة <a href="calculator.html">الحاسبة الذكية</a>.</li>
-        <li>منحنيات الإطلاق في صفحة <a href="simulator.html">محاكي الإطلاق</a>.</li>
+        <li data-i18n-html="gd.src1">نتائج التجارب المعملية للفريق، في صفحة <a href="prototype.html">التجارب والبروتوتايب</a>.</li>
+        <li data-i18n-html="gd.src2">معادلات التوفير في صفحة <a href="calculator.html">الحاسبة الذكية</a>.</li>
+        <li data-i18n-html="gd.src3">منحنيات الإطلاق في صفحة <a href="simulator.html">محاكي الإطلاق</a>.</li>
       </ul>
     </div>
   </section>
 
   <section class="section tight" id="contact">
-    <h2 class="section-title">عندك سؤال؟ اتواصل معانا</h2>
+    <h2 class="section-title" data-i18n="gd.cntTitle">عندك سؤال؟ اتواصل معانا</h2>
     <form class="contact-form" id="contactForm">
-      <label for="cfMsg">سؤالك</label>
-      <textarea id="cfMsg" required placeholder="اكتب سؤالك أو ملاحظتك هنا"></textarea>
-      <button type="submit">ابعت</button>
+      <label for="cfMsg" data-i18n="gd.cntLbl">سؤالك</label>
+      <textarea id="cfMsg" required placeholder="اكتب سؤالك أو ملاحظتك هنا" data-i18n-placeholder="gd.cntPh"></textarea>
+      <button type="submit" data-i18n="gd.cntBtn">ابعت</button>
     </form>
   </section>
 
   <section class="cta">
-    <h2>جاهز تبدأ؟</h2>
-    <p>اعرف الكمية المناسبة لمحصولك ومساحتك وحجم التوفير في دقيقة.</p>
-    <a href="calculator.html" class="btn btn-white">احسب توفيرك الآن</a>
+    <h2 data-i18n="gd.ctaH">جاهز تبدأ؟</h2>
+    <p data-i18n="gd.ctaP">اعرف الكمية المناسبة لمحصولك ومساحتك وحجم التوفير في دقيقة.</p>
+    <a href="calculator.html" class="btn btn-white" data-i18n="gd.ctaBtn">احسب توفيرك الآن</a>
   </section>
 
   <footer>
-    <h3>مشروع Nitrate Buffer للأسمدة الذكية</h3>
-    <p>تقنية مبتكرة لتغليف الأسمدة النيتروجينية باستخدام مركبات Mg-Al LDH لحماية المياه الجوفية وزيادة إنتاجية المحاصيل.</p>
-    <div class="copyright">© 2026 جميع الحقوق محفوظة لفريق Nitrate Buffer</div>
+    <h3 data-i18n="footer.title">مشروع Nitrate Buffer للأسمدة الذكية</h3>
+    <p data-i18n="footer.desc">تقنية مبتكرة لتغليف الأسمدة النيتروجينية باستخدام مركبات Mg-Al LDH لحماية المياه الجوفية وزيادة إنتاجية المحاصيل.</p>
+    <div class="copyright" data-i18n="footer.copy">© 2026 جميع الحقوق محفوظة لفريق Nitrate Buffer</div>
   </footer>
 
-  <button class="chat-fab" id="chatFab" aria-expanded="false" aria-controls="chatBox"></button>
-  <div class="chat-box" id="chatBox" role="dialog" aria-label="المساعد السريع">
+  <button class="chat-fab" id="chatFab" aria-expanded="false" aria-controls="chatBox" data-no-i18n></button>
+  <div class="chat-box" id="chatBox" role="dialog" aria-label="المساعد السريع" data-no-i18n>
     <div class="chat-head">
       <span id="chatName"></span>
       <button id="chatClose" aria-label="إغلاق">✕</button>
@@ -582,11 +687,129 @@
     <div class="chat-chips" id="chatChips"></div>
     <form class="chat-form" id="chatForm">
       <input id="chatInput" type="text" placeholder="اكتب سؤالك هنا..." autocomplete="off">
-      <button type="submit">إرسال</button>
+      <button type="submit" id="chatSend">إرسال</button>
     </form>
   </div>
 
   <script>
+    window.PAGE_I18N = {
+      en: {
+        _title: 'Farmer Guide | Nitrate Buffer',
+        'gd.badge': 'Farmer Guide',
+        'gd.heroTitle': 'Using Nitrate Buffer Is Easy.. Just Like Any Fertilizer You Know',
+        'gd.heroDesc': 'Three simple steps, answers to farmers’ top questions, and our project’s positive impact on our water and soil.',
+        'gd.qlAria': 'Quick section links',
+        'gd.ql1': 'Steps',
+        'gd.ql2': 'Comparison',
+        'gd.ql3': 'Common Mistakes',
+        'gd.ql4': 'Season Calendar',
+        'gd.ql5': 'FAQ',
+        'gd.ql6': 'Environmental Impact',
+        'gd.stepsTitle': 'How to Use It? In 3 Simple Steps',
+        'gd.st1.n': 'Step 1',
+        'gd.st1.h': 'Spread the Fertilizer',
+        'gd.st1.p': 'Spread the amount calculated by the Smart Calculator around the plants on the soil surface, just as you normally do.',
+        'gd.st2.n': 'Step 2',
+        'gd.st2.h': 'Irrigate as Usual',
+        'gd.st2.p': 'No need to change your irrigation schedule. With each watering, nitrogen releases gradually.',
+        'gd.st3.n': 'Step 3',
+        'gd.st3.h': 'Let It Work',
+        'gd.st3.p': 'Crops absorb what they need all season long while nitrates stay out of groundwater.',
+        'gd.cmpTitle': 'Conventional Fertilizer vs. Nitrate Buffer',
+        'gd.cmpH1': 'Comparison Point',
+        'gd.cmpH2': 'Conventional Fertilizer',
+        'gd.cmpR1.k': 'Dissolution Speed',
+        'gd.cmpR1.a': 'Fast with the first irrigations',
+        'gd.cmpR1.b': 'Slow and controlled',
+        'gd.cmpR2.k': 'Release Control',
+        'gd.cmpR2.a': 'None',
+        'gd.cmpR2.b': 'Gradual release matching crop demand',
+        'gd.cmpR3.k': 'Application Frequency',
+        'gd.cmpR3.a': 'More often',
+        'gd.cmpR3.b': 'Less often',
+        'gd.cmpR4.k': 'Wasted Fertilizer',
+        'gd.cmpR4.a': 'High',
+        'gd.cmpR4.b': 'Lower',
+        'gd.cmpR5.k': 'Groundwater Nitrate Leaching',
+        'gd.cmpR5.a': 'Higher',
+        'gd.cmpR5.b': 'Lower',
+        'gd.cmpNote': 'This is a qualitative comparison. Detailed figures are available in the Smart Calculator and Release Simulator.',
+        'gd.misTitle': 'Common Mistakes to Avoid',
+        'gd.m1.h': 'Applying More Than Calculated',
+        'gd.m1.p': 'Stick to the Smart Calculator dose. Excess fertilizer does not help crops and raises costs.',
+        'gd.m2.h': 'Mixing With Other Products',
+        'gd.m2.p': 'Consult an agricultural engineer before mixing Nitrate Buffer with another fertilizer or pesticide.',
+        'gd.m3.h': 'Storing in Damp Places',
+        'gd.m3.p': 'Keep bags sealed in a dry area away from moisture and water.',
+        'gd.m4.h': 'Using One Dose for Every Field',
+        'gd.m4.p': 'Each crop and soil type has different needs. Select your crop and soil in the Calculator.',
+        'gd.seaTitle': 'Season Calendar',
+        'gd.t1.h': 'Before Planting: Calculate Dose',
+        'gd.t1.p': 'Choose your crop, area, and soil type in the Smart Calculator to get the right amount.',
+        'gd.t2.h': 'Planting & Early Growth: Spread',
+        'gd.t2.p': 'Spread the recommended dose evenly on the soil surface around plants.',
+        'gd.t3.h': 'Growth Stage: Irrigate Normally',
+        'gd.t3.p': 'Keep your normal watering schedule while nitrogen releases steadily with each irrigation.',
+        'gd.t4.h': 'Flowering & Fruiting: Steady Feeding',
+        'gd.t4.p': 'Plants continue drawing nutrients steadily. If extra support seems needed, check the Calculator or consult an agronomist.',
+        'gd.t5.h': 'Harvest: Compare Results',
+        'gd.t5.p': 'Compare total fertilizer used and number of applications with your previous season.',
+        'gd.seaNote': 'These stages are a general example; exact timing varies by crop.',
+        'gd.audTitle': 'Listen to the Audio Guide (Egyptian Arabic)',
+        'gd.audDesc': 'Prefer listening over reading? Hear a clear, simple voice explanation of how to use it.',
+        'gd.faqTitle': 'Frequently Asked Questions',
+        'gd.q1': 'Is it more expensive than regular fertilizer?',
+        'gd.a1': 'Each bag may cost slightly more, but it lasts longer in the soil so you use less fertilizer and apply it fewer times. Try the Smart Calculator to see your exact savings.',
+        'gd.q2': 'Is it safe for the soil and crop?',
+        'gd.a2': 'The Mg-Al LDH carrier is environmentally safe, releasing nitrogen gradually without burning roots or raising soil salinity, while reducing groundwater nitrate pollution.',
+        'gd.q3': 'Can I use it for all crops?',
+        'gd.a3': 'It works best for crops that need nitrogen over an extended period. Pick your crop and soil type in the Smart Calculator to get the tailored dose.',
+        'gd.q4': 'Will heavier or lighter irrigation affect it?',
+        'gd.a4': 'Release rate is influenced by irrigation. You can explore this in the Release Simulator to compare conventional vs. coated granules over time.',
+        'gd.q5': 'How can I be sure it really works?',
+        'gd.a5': 'Visit the Experiments & Prototype page for lab preparation details, comparison charts, and scientific benchmarks.',
+        'gd.impTitle': 'Project Environmental Impact',
+        'gd.impNote': 'Preliminary estimated targets for the project; to be updated with final trial data.',
+        'gd.imp1': 'Reduction in fertilizer used',
+        'gd.imp2': 'Savings in irrigation water',
+        'gd.imp3': 'Less nitrate leaching into groundwater',
+        'gd.pathTitle': 'Nitrate Journey in the Soil',
+        'gd.svgAria': 'Diagram showing conventional fertilizer nitrates leaching into groundwater, while Nitrate Buffer keeps nitrates near roots for gradual uptake',
+        'gd.svgCtrl': 'Conventional Fertilizer',
+        'gd.svgGw': 'Groundwater',
+        'gd.svgCtrlSub': 'Nitrates wash down with irrigation into groundwater',
+        'gd.svgGwClean': 'Clean Groundwater',
+        'gd.svgBufSub': 'Nitrates stay near roots and absorb gradually',
+        'gd.mcTitle': 'How Much Could You Save?',
+        'gd.mcFedLbl': 'Number of Feddans',
+        'gd.mcFedPh': 'Example: 5',
+        'gd.mcDoseLbl': 'Current Fertilizer per Feddan (kg)',
+        'gd.mcDosePh': 'Example: 100',
+        'gd.mcBtn': 'Calculate Savings',
+        'gd.sdgTitle': 'Alignment With UN Sustainable Development Goals',
+        'gd.sdg1.h': 'Clean Water',
+        'gd.sdg1.p': 'Cutting nitrate leaching protects groundwater from contamination.',
+        'gd.sdg2.h': 'Zero Hunger',
+        'gd.sdg2.p': 'Better crop nutrition supports sustainable farming and higher yields.',
+        'gd.sdg3.h': 'Responsible Consumption',
+        'gd.sdg3.p': 'Less wasted fertilizer and fewer lost resources every season.',
+        'gd.stTitle': 'Real-World Example',
+        'gd.stTag': 'Illustrative Farmer Scenario',
+        'gd.stBody': 'A wheat farmer used to fertilize multiple times each season and noticed nutrients washing away with irrigation. Using the Smart Calculator, he applied the right dose around his crop and kept his usual watering schedule—cutting application frequency without changing his workflow.',
+        'gd.srcTitle': 'Sources',
+        'gd.src1': 'Team lab experiment details on the <a href="prototype.html">Experiments &amp; Prototype</a> page.',
+        'gd.src2': 'Savings formulas on the <a href="calculator.html">Smart Calculator</a> page.',
+        'gd.src3': 'Release curves on the <a href="simulator.html">Release Simulator</a> page.',
+        'gd.cntTitle': 'Have a Question? Contact Us',
+        'gd.cntLbl': 'Your Question',
+        'gd.cntPh': 'Write your question or feedback here',
+        'gd.cntBtn': 'Send',
+        'gd.ctaH': 'Ready to Get Started?',
+        'gd.ctaP': 'Find the right dose and estimated savings for your crop and area in one minute.',
+        'gd.ctaBtn': 'Calculate Your Savings'
+      }
+    };
+
     document.querySelectorAll('.faq-q').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var item = btn.parentElement;
@@ -597,16 +820,28 @@
       });
     });
 
+    function refreshOpenFaqs() {
+      document.querySelectorAll('.faq-item.open .faq-a').forEach(function (a) {
+        a.style.maxHeight = a.scrollHeight + 'px';
+      });
+    }
+
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var countersDone = false;
+
+    function fmtNum(n) {
+      var loc = (window.NB && window.NB.lang === 'en') ? 'en-US' : 'ar-EG';
+      return Math.round(n).toLocaleString(loc);
+    }
 
     function runCounter(el) {
       var target = Number(el.dataset.target);
-      if (reduceMotion) { el.textContent = target.toLocaleString('ar-EG'); return; }
+      if (reduceMotion) { el.textContent = fmtNum(target); return; }
       var duration = 1600, start = null;
       function tick(ts) {
         if (!start) start = ts;
         var p = Math.min((ts - start) / duration, 1);
-        el.textContent = Math.round(target * p).toLocaleString('ar-EG');
+        el.textContent = fmtNum(target * p);
         if (p < 1) requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
@@ -616,32 +851,52 @@
     if ('IntersectionObserver' in window) {
       var obs = new IntersectionObserver(function (entries) {
         if (entries[0].isIntersecting) {
+          countersDone = true;
           document.querySelectorAll('.count').forEach(runCounter);
           obs.disconnect();
         }
       }, { threshold: 0.3 });
       obs.observe(impact);
     } else {
+      countersDone = true;
       document.querySelectorAll('.count').forEach(runCounter);
     }
 
     var miniForm = document.getElementById('miniCalc');
     var miniOut = document.getElementById('mcResult');
+    var lastMini = null;
+
+    function renderMiniResult() {
+      if (!lastMini) return;
+      var isEn = window.NB && window.NB.lang === 'en';
+      miniOut.classList.add('show');
+      if (lastMini.invalid) {
+        miniOut.textContent = isEn
+          ? 'Please enter positive numbers greater than zero for feddans and fertilizer dose.'
+          : 'اكتب عدد الفدادين وكمية السماد بأرقام أكبر من صفر.';
+        return;
+      }
+      if (isEn) {
+        miniOut.innerHTML = 'You could save about ' + fmtNum(lastMini.saved) + ' kg of fertilizer out of ' + fmtNum(lastMini.total) + ' kg.' +
+          '<small>Estimate based on ' + fmtNum(lastMini.rate) + '% savings. Get exact crop calculations on the Smart Calculator page.</small>';
+      } else {
+        miniOut.innerHTML = 'ممكن توفّر حوالي ' + fmtNum(lastMini.saved) + ' كجم سماد من إجمالي ' + fmtNum(lastMini.total) + ' كجم.' +
+          '<small>تقدير مبني على نسبة توفير ' + fmtNum(lastMini.rate) + '%. الحساب الدقيق لمحصولك في صفحة الحاسبة الذكية.</small>';
+      }
+    }
+
     miniForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var feddans = parseFloat(document.getElementById('mcFeddan').value);
       var dose = parseFloat(document.getElementById('mcDose').value);
       var rate = Number(document.getElementById('saveFert').dataset.target);
-      miniOut.classList.add('show');
       if (!(feddans > 0) || !(dose > 0)) {
-        miniOut.textContent = 'اكتب عدد الفدادين وكمية السماد بأرقام أكبر من صفر.';
-        return;
+        lastMini = { invalid: true };
+      } else {
+        var total = feddans * dose;
+        lastMini = { invalid: false, total: total, saved: total * rate / 100, rate: rate };
       }
-      var total = feddans * dose;
-      var saved = total * rate / 100;
-      var fmt = function (n) { return Math.round(n).toLocaleString('ar-EG'); };
-      miniOut.innerHTML = 'ممكن توفّر حوالي ' + fmt(saved) + ' كجم سماد من إجمالي ' + fmt(total) + ' كجم.' +
-        '<small>تقدير مبني على نسبة توفير ' + rate.toLocaleString('ar-EG') + '%. الحساب الدقيق لمحصولك في صفحة الحاسبة الذكية.</small>';
+      renderMiniResult();
     });
 
     var CONTACT_EMAIL = '';
@@ -654,15 +909,12 @@
         var msg = document.getElementById('cfMsg').value.trim();
         if (!msg) return;
         window.location.href = 'mailto:' + CONTACT_EMAIL +
-          '?subject=' + encodeURIComponent('سؤال من دليل المزارع') +
+          '?subject=' + encodeURIComponent('Question from Farmer Guide') +
           '&body=' + encodeURIComponent(msg);
       });
     }
-  </script>
 
-  <script>
-    var BOT_NAME = 'عم صابر';
-
+    /* Bilingual Built-In Assistant */
     function norm(s) {
       return s.toLowerCase()
         .replace(/[\u064B-\u0652\u0640]/g, '')
@@ -694,107 +946,135 @@
       return tokens.some(function (t) { return t.length >= 4 && lev(t, k) <= 1; }) ? 1 : 0;
     }
 
-    var intents = [
-      { id: 'greet', keys: ['اهلا', 'مرحبا', 'سلام', 'ازيك', 'هاي', 'صباح', 'مساء'],
-        answer: 'أهلاً بيك يا ابني! اسألني عن السعر أو الأمان أو طريقة الاستخدام.',
-        next: ['السعر', 'طريقة الاستخدام', 'الأمان على التربة'] },
+    var BOT = {
+      ar: {
+        name: 'عم صابر',
+        fab: '💬 اسأل عم صابر',
+        head: 'عم صابر | مساعد Nitrate Buffer',
+        placeholder: 'اكتب سؤالك هنا...',
+        send: 'إرسال',
+        close: 'إغلاق',
+        welcome: 'أهلاً بيك يا ابني! أنا عم صابر، بجاوب على أسئلة المزارعين عن السماد. اختار سؤال أو اكتب سؤالك.',
+        fallback: 'مش متأكد إني فهمت سؤالك يا ابني. جرّب تسأل عن السعر أو الأمان أو طريقة الاستخدام أو الري، أو راجع الأسئلة الشائعة في الصفحة.',
+        moreWords: ['وليه', 'كمان', 'تفاصيل', 'اكتر', 'وضح', 'اشرح', 'يعني', 'طيب'],
+        defaultChips: ['السعر', 'الأمان على التربة', 'طريقة الاستخدام', 'تأثير الري'],
+        intents: [
+          { keys: ['اهلا', 'مرحبا', 'سلام', 'ازيك', 'هاي', 'صباح', 'مساء'],
+            answer: 'أهلاً بيك يا ابني! اسألني عن السعر أو الأمان أو طريقة الاستخدام.',
+            next: ['السعر', 'طريقة الاستخدام', 'الأمان على التربة'] },
+          { keys: ['شكرا', 'تسلم', 'جزاك', 'ميرسي', 'بارك'],
+            answer: 'العفو يا ابني، ربنا يبارك لك في أرضك. لو عندك سؤال تاني أنا موجود.',
+            next: ['طريقة الاستخدام', 'تأثير الري'] },
+          { keys: ['مع السلامه', 'باي', 'سلامتك'],
+            answer: 'في رعاية الله يا ابني، وموسم مبارك عليك.' },
+          { keys: ['انت مين', 'مين انت', 'اسمك', 'انت ايه', 'مين صابر'],
+            answer: 'أنا عم صابر، مساعد بسيط في موقع Nitrate Buffer. بجاوب على أسئلة المزارعين من معلومات المشروع، ومش بديل عن المهندس الزراعي.',
+            next: ['السعر', 'طريقة الاستخدام'] },
+          { keys: ['سعر', 'تكلف', 'غالي', 'رخيص', 'فلوس', 'جنيه', 'توفير', 'اوفر', 'ثمن', 'تكلفه'],
+            answer: 'سعر الشيكارة ممكن يبقى أعلى شوية، لكن بتحتاج كمية وعدد مرات تسميد أقل. الحاسبة الذكية بتحسبلك التوفير لمحصولك ومساحتك.',
+            more: 'الفكرة إن السماد العادي بيدوب بسرعة ومعظمه بيضيع مع الري، فبتضطر تسمّد كذا مرة. سمادنا بيطلّع النيتروجين ببطء فبتوفر في الكمية والمرات.',
+            link: ['calculator.html', 'افتح الحاسبة الذكية'],
+            next: ['إزاي أحسب الكمية', 'الأمان على التربة'] },
+          { keys: ['امان', 'ضرر', 'تربه', 'تضر', 'حرق', 'تملح', 'سام', 'خطر', 'اذي'],
+            answer: 'المادة الحاملة Mg-Al LDH مركب آمن بيئياً، وبيطلق النيتروجين بالتدريج من غير ما يحرق الجذور. وبيقلل تسرب النترات للمياه الجوفية.',
+            more: 'الإطلاق التدريجي معناه إن مفيش جرعة كبيرة مرة واحدة تحرق الجذور أو تملّح التربة.',
+            link: ['prototype.html', 'شوف التجارب'],
+            next: ['إزاي أتأكد إنه شغال', 'السعر'] },
+          { keys: ['ازاي', 'طريقه', 'استخدم', 'اسمد', 'استعمل', 'خطوات', 'انثر', 'اطبق', 'ابدا'],
+            answer: 'تلات خطوات: 1) انثر الكمية اللي الحاسبة حددتها حوالين النبات. 2) اروي زي عادتك. 3) سيب السماد يشتغل طول الموسم.',
+            link: ['#steps', 'شوف الخطوات'],
+            next: ['إزاي أحسب الكمية', 'تأثير الري', 'اسمع الشرح'] },
+          { keys: ['الري', 'اروي', 'ريه', 'ميه', 'مياه', 'مية', 'غمر', 'تنقيط', 'رش'],
+            answer: 'مفيش داعي تغيّر مواعيد الري. سرعة الإطلاق بتتأثر بمعدل الري، وتقدر تجرب ده بنفسك في محاكي الإطلاق.',
+            link: ['simulator.html', 'افتح محاكي الإطلاق'],
+            next: ['طريقة الاستخدام', 'الأثر البيئي'] },
+          { keys: ['محصول', 'قمح', 'ذره', 'طماطم', 'ارز', 'بطاطس', 'قطن', 'نبات', 'زرع'],
+            answer: 'اختار محصولك ونوع تربتك في الحاسبة الذكية، وهي بتحسبلك الكمية المناسبة.',
+            link: ['calculator.html', 'افتح الحاسبة الذكية'] },
+          { keys: ['كميه', 'احسب', 'حاسبه', 'فدان', 'مساحه', 'كام', 'جرعه'],
+            answer: 'الحاسبة الذكية بتحسبلك كمية السماد المناسبة ونسبة التوفير حسب المحصول والمساحة ونوع التربة.',
+            link: ['calculator.html', 'افتح الحاسبة الذكية'] },
+          { keys: ['تجربه', 'اثبات', 'معمل', 'شغال', 'نتايج', 'نتائج', 'بروتوتايب'],
+            answer: 'في صفحة التجارب والبروتوتايب خطوات التحضير ونتائج التجارب المعملية.',
+            link: ['prototype.html', 'شوف التجارب'] },
+          { keys: ['صوت', 'اسمع', 'سماع', 'تسجيل'],
+            answer: 'تحت في الصفحة قسم "اسمع الشرح بالمصري"، فيه شرح صوتي لطريقة الاستخدام.',
+            link: ['#audio', 'روح لقسم الصوت'] }
+        ]
+      },
+      en: {
+        name: 'Uncle Saber',
+        fab: '💬 Ask Uncle Saber',
+        head: 'Uncle Saber | Nitrate Buffer Assistant',
+        placeholder: 'Type your question here...',
+        send: 'Send',
+        close: 'Close',
+        welcome: "Hello! I'm Uncle Saber, here to answer farmers' questions about Nitrate Buffer. Pick a question or type your own.",
+        fallback: "I'm not sure I caught that. Try asking about price, soil safety, how to use it, or irrigation—or check the FAQ section.",
+        moreWords: ['why', 'more', 'details', 'explain'],
+        defaultChips: ['Price', 'Soil safety', 'How to use', 'Irrigation effect'],
+        intents: [
+          { keys: ['hello', 'hi', 'hey', 'good morning'],
+            answer: 'Hello! Ask me about price, soil safety, or how to use Nitrate Buffer.',
+            next: ['Price', 'How to use', 'Soil safety'] },
+          { keys: ['thanks', 'thank you'],
+            answer: "You're welcome! Wishing you a great harvest. Ask anytime if you have another question.",
+            next: ['How to use', 'Irrigation effect'] },
+          { keys: ['price', 'cost', 'expensive', 'save', 'savings', 'money'],
+            answer: 'A bag may cost slightly more, but you need less fertilizer and fewer applications. Use the Smart Calculator to estimate your exact savings.',
+            more: 'Conventional fertilizer dissolves quickly and washes away, requiring repeat dosing. Nitrate Buffer releases slowly so you save overall.',
+            link: ['calculator.html', 'Open Smart Calculator'],
+            next: ['How to calculate dose', 'Soil safety'] },
+          { keys: ['safe', 'safety', 'soil', 'burn', 'salinity', 'harm'],
+            answer: 'Mg-Al LDH is environmentally safe and releases nitrogen gradually without burning roots or increasing soil salinity, while reducing groundwater pollution.',
+            link: ['prototype.html', 'View Experiments'],
+            next: ['Proof it works', 'Price'] },
+          { keys: ['how', 'use', 'steps', 'spread', 'apply'],
+            answer: 'Three steps: 1) Spread the calculated dose around your plants. 2) Irrigate as usual. 3) Let it feed crops gradually all season.',
+            link: ['#steps', 'View Steps'],
+            next: ['How to calculate dose', 'Irrigation effect'] },
+          { keys: ['irrigation', 'water', 'watering', 'drip', 'flood'],
+            answer: 'No need to change your watering schedule. Release speed responds to irrigation—try comparing it in the Release Simulator.',
+            link: ['simulator.html', 'Open Release Simulator'] },
+          { keys: ['crop', 'wheat', 'corn', 'maize', 'tomato', 'rice', 'potato', 'dose', 'calculate', 'feddan'],
+            answer: 'Select your crop, area, and soil type in the Smart Calculator to get the tailored dose and savings.',
+            link: ['calculator.html', 'Open Smart Calculator'] },
+          { keys: ['proof', 'experiment', 'lab', 'prototype', 'results', 'work'],
+            answer: 'Check the Experiments & Prototype page for preparation steps, comparison charts, and scientific benchmarks.',
+            link: ['prototype.html', 'View Experiments'] },
+          { keys: ['audio', 'listen', 'voice'],
+            answer: 'Scroll to the Audio Guide section on this page to listen to a simple voice walkthrough.',
+            link: ['#audio', 'Go to Audio Section'] }
+        ]
+      }
+    };
 
-      { id: 'thanks', keys: ['شكرا', 'تسلم', 'جزاك', 'ميرسي', 'بارك'],
-        answer: 'العفو يا ابني، ربنا يبارك لك في أرضك. لو عندك سؤال تاني أنا موجود.',
-        next: ['طريقة الاستخدام', 'تأثير الري'] },
-
-      { id: 'bye', keys: ['مع السلامه', 'باي', 'سلامتك'],
-        answer: 'في رعاية الله يا ابني، وموسم مبارك عليك.' },
-
-      { id: 'who', keys: ['انت مين', 'مين انت', 'اسمك', 'انت ايه', 'مين صابر'],
-        answer: 'أنا عم صابر، مساعد بسيط في موقع Nitrate Buffer. بجاوب على أسئلة المزارعين من معلومات المشروع، ومش بديل عن المهندس الزراعي.',
-        next: ['السعر', 'طريقة الاستخدام'] },
-
-      { id: 'price', keys: ['سعر', 'تكلف', 'غالي', 'رخيص', 'فلوس', 'جنيه', 'توفير', 'اوفر', 'ثمن', 'تكلفه'],
-        answer: 'سعر الشيكارة ممكن يبقى أعلى شوية، لكن بتحتاج كمية وعدد مرات تسميد أقل. الحاسبة الذكية بتحسبلك التوفير لمحصولك ومساحتك.',
-        more: 'الفكرة إن السماد العادي بيدوب بسرعة ومعظمه بيضيع مع الري، فبتضطر تسمّد كذا مرة. سمادنا بيطلّع النيتروجين ببطء فبتوفر في الكمية والمرات.',
-        link: ['calculator.html', 'افتح الحاسبة الذكية'],
-        next: ['إزاي أحسب الكمية', 'الأمان على التربة'] },
-
-      { id: 'safety', keys: ['امان', 'ضرر', 'تربه', 'تضر', 'حرق', 'تملح', 'سام', 'خطر', 'اذي'],
-        answer: 'المادة الحاملة Mg-Al LDH مركب آمن بيئياً، وبيطلق النيتروجين بالتدريج من غير ما يحرق الجذور. وبيقلل تسرب النترات للمياه الجوفية.',
-        more: 'الإطلاق التدريجي معناه إن مفيش جرعة كبيرة مرة واحدة تحرق الجذور أو تملّح التربة، زي ما ممكن يحصل مع السماد اللي بيدوب بسرعة.',
-        link: ['prototype.html', 'شوف التجارب'],
-        next: ['إزاي أتأكد إنه شغال', 'السعر'] },
-
-      { id: 'howto', keys: ['ازاي', 'طريقه', 'استخدم', 'اسمد', 'استعمل', 'خطوات', 'انثر', 'اطبق', 'ابدا'],
-        answer: 'تلات خطوات: 1) انثر الكمية اللي الحاسبة حددتها حوالين النبات. 2) اروي زي عادتك. 3) سيب السماد يشتغل طول الموسم.',
-        more: 'مفيش حاجة غريبة: بتنثره على سطح التربة زي أي سماد، ومواعيد ريك زي ما هي. الفرق إنه بيطلّع غذاءه شوية شوية.',
-        link: ['#steps', 'شوف الخطوات'],
-        next: ['إزاي أحسب الكمية', 'تأثير الري', 'اسمع الشرح'] },
-
-      { id: 'irrigation', keys: ['الري', 'اروي', 'ريه', 'ميه', 'مياه', 'مية', 'غمر', 'تنقيط', 'رش'],
-        answer: 'مفيش داعي تغيّر مواعيد الري. سرعة الإطلاق بتتأثر بمعدل الري، وتقدر تجرب ده بنفسك في محاكي الإطلاق.',
-        more: 'في المحاكي بتغيّر معدل الري وتشوف الفرق بين السماد العادي وسمادنا على مدار الأيام.',
-        link: ['simulator.html', 'افتح محاكي الإطلاق'],
-        next: ['طريقة الاستخدام', 'الأثر البيئي'] },
-
-      { id: 'crops', keys: ['محصول', 'قمح', 'ذره', 'طماطم', 'ارز', 'بطاطس', 'قطن', 'نبات', 'زرع', 'خضار', 'فاكهه', 'برسيم'],
-        answer: 'اختار محصولك ونوع تربتك في الحاسبة الذكية، وهي بتحسبلك الكمية المناسبة.',
-        link: ['calculator.html', 'افتح الحاسبة الذكية'],
-        next: ['إزاي أحسب الكمية', 'السعر'] },
-
-      { id: 'amount', keys: ['كميه', 'احسب', 'حاسبه', 'فدان', 'مساحه', 'كام', 'جرعه', 'قد ايه'],
-        answer: 'الحاسبة الذكية بتحسبلك كمية السماد المناسبة ونسبة التوفير حسب المحصول والمساحة ونوع التربة.',
-        link: ['calculator.html', 'افتح الحاسبة الذكية'],
-        next: ['السعر', 'طريقة الاستخدام'] },
-
-      { id: 'duration', keys: ['كل قد ايه', 'مده', 'موسم', 'كام مره', 'تكرار', 'يفضل', 'يستمر', 'بيدوم'],
-        answer: 'السماد بيطلق النيتروجين ببطء على مدار الموسم، فبتحتاج عدد مرات تسميد أقل من العادي. العدد المظبوط بيتحدد حسب محصولك.',
-        link: ['#season', 'شوف تقويم الموسم'],
-        next: ['إزاي أحسب الكمية', 'تأثير الري'] },
-
-      { id: 'proof', keys: ['تجربه', 'اثبات', 'معمل', 'شغال', 'نتايج', 'نتائج', 'متاكد', 'بروتوتايب', 'تجارب', 'دليل'],
-        answer: 'في صفحة التجارب والبروتوتايب صور وفيديوهات التجارب المعملية ونتايجها.',
-        link: ['prototype.html', 'شوف التجارب'],
-        next: ['إزاي بيشتغل السماد', 'الأمان على التربة'] },
-
-      { id: 'science', keys: ['ldh', 'ايه ده', 'يعني ايه', 'بيشتغل', 'فكره', 'تبادل', 'تغليف', 'طبقات', 'علم'],
-        answer: 'السماد بيحبس النترات بين طبقات مركب Mg-Al LDH، وبيطلقها شوية شوية مع الري. كده النبات بياخد احتياجه ومفيش هدر.',
-        more: 'اللي بيحصل: النترات بتتحبس بين طبقات المركب، ولما المية تعدّي بيحصل تبادل أيوني بيطلّعها بالتدريج على قد امتصاص الجذور.',
-        link: ['#path', 'شوف رحلة النترات'],
-        next: ['الأثر البيئي', 'إزاي أتأكد إنه شغال'] },
-
-      { id: 'pollution', keys: ['بيئه', 'جوفيه', 'تلوث', 'مصرف', 'نترات', 'اثر', 'نيل', 'صحه'],
-        answer: 'النترات الزيادة بتتسرب مع الري للمياه الجوفية والمصارف، وبتضر البيئة والصحة. سمادنا بيقلل التسرب ده لأنه بيطلق النيتروجين ببطء.',
-        link: ['#impact', 'شوف الأثر البيئي'],
-        next: ['إزاي بيشتغل السماد', 'السعر'] },
-
-      { id: 'compare', keys: ['فرق', 'مقارنه', 'عادي', 'احسن', 'افضل', 'تقليدي'],
-        answer: 'الفرق الأساسي إن السماد العادي بيدوب بسرعة ومعظمه بيضيع، أما Nitrate Buffer فبيطلق النيتروجين تدريجياً فبتسمّد مرات أقل والتسرب بيقل.',
-        link: ['#compare', 'شوف جدول المقارنة'],
-        next: ['السعر', 'الأمان على التربة'] },
-
-      { id: 'audio', keys: ['صوت', 'اسمع', 'سماع', 'تسجيل', 'اقرا'],
-        answer: 'تحت في الصفحة قسم "اسمع الشرح بالمصري"، فيه شرح صوتي لطريقة الاستخدام لو مش عايز تقرا.',
-        link: ['#audio', 'روح لقسم الصوت'] },
-
-      { id: 'buy', keys: ['اشتري', 'اجيبه', 'فين', 'بيع', 'متاح', 'شيكاره', 'اطلب', 'توفر'],
-        answer: 'مفيش معلومات عن أماكن البيع في الصفحة دلوقتي، ودي حاجة بيحددها فريق المشروع. تابع الموقع لحد ما تتعلن.' }
-    ];
-
-    intents.forEach(function (it) { it.nkeys = it.keys.map(norm); });
-
-    var moreWords = ['وليه', 'كمان', 'تفاصيل', 'اكتر', 'وضح', 'اشرح', 'يعني', 'طيب'];
-    var defaultChips = ['السعر', 'الأمان على التربة', 'طريقة الاستخدام', 'تأثير الري'];
-    var fallback = 'مش متأكد إني فهمت سؤالك يا ابني. جرّب تسأل عن السعر أو الأمان أو طريقة الاستخدام أو الري، أو راجع الأسئلة الشائعة في الصفحة.';
+    ['ar', 'en'].forEach(function (L) {
+      BOT[L].intents.forEach(function (it) { it.nkeys = it.keys.map(norm); });
+    });
 
     var lastIntent = null;
-
     var fab = document.getElementById('chatFab');
     var box = document.getElementById('chatBox');
     var msgs = document.getElementById('chatMsgs');
     var chips = document.getElementById('chatChips');
     var form = document.getElementById('chatForm');
     var input = document.getElementById('chatInput');
+    var chatName = document.getElementById('chatName');
+    var chatClose = document.getElementById('chatClose');
+    var chatSend = document.getElementById('chatSend');
 
-    fab.textContent = '💬 اسأل ' + BOT_NAME;
-    document.getElementById('chatName').textContent = BOT_NAME + ' | مساعد Nitrate Buffer';
+    function curLang() { return window.NB && window.NB.lang === 'en' ? 'en' : 'ar'; }
+
+    function updateBotUI() {
+      var L = curLang(), B = BOT[L];
+      fab.textContent = B.fab;
+      chatName.textContent = B.head;
+      input.placeholder = B.placeholder;
+      chatSend.textContent = B.send;
+      chatClose.setAttribute('aria-label', B.close);
+      box.style.direction = L === 'en' ? 'ltr' : 'rtl';
+    }
 
     function fillMsg(d, text, link) {
       d.textContent = text;
@@ -817,7 +1097,7 @@
 
     function setChips(list) {
       chips.innerHTML = '';
-      list.forEach(function (s) {
+      (list || []).forEach(function (s) {
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'chat-chip'; b.textContent = s;
         b.addEventListener('click', function () { ask(s); });
@@ -825,30 +1105,25 @@
       });
     }
 
-    function findIntent(q) {
+    function answerFor(q) {
+      var B = BOT[curLang()];
       var n = norm(q), tokens = n.split(' '), best = null, bestScore = 0;
-      intents.forEach(function (it) {
+      B.intents.forEach(function (it) {
         var score = 0;
         it.nkeys.forEach(function (k) { score += matchKey(k, n, tokens); });
         if (score > bestScore) { best = it; bestScore = score; }
       });
-      return { intent: best, n: n, tokens: tokens };
-    }
-
-    function answerFor(q) {
-      var r = findIntent(q);
-      if (r.intent) {
-        lastIntent = r.intent;
-        return { text: r.intent.answer, link: r.intent.link, chips: r.intent.next || defaultChips };
+      if (best) {
+        lastIntent = best;
+        return { text: best.answer, link: best.link, chips: best.next || B.defaultChips };
       }
-      var isFollowUp = r.tokens.length <= 3 && r.tokens.some(function (t) { return moreWords.indexOf(t) !== -1; });
+      var isFollowUp = tokens.length <= 3 && tokens.some(function (t) { return B.moreWords.indexOf(t) !== -1; });
       if (isFollowUp && lastIntent && lastIntent.more) {
-        var t = lastIntent.more;
-        var l = lastIntent.link;
+        var t = lastIntent.more, l = lastIntent.link;
         lastIntent = null;
-        return { text: t, link: l, chips: defaultChips };
+        return { text: t, link: l, chips: B.defaultChips };
       }
-      return { text: fallback, chips: defaultChips };
+      return { text: B.fallback, chips: B.defaultChips };
     }
 
     function ask(q) {
@@ -861,7 +1136,7 @@
         fillMsg(typing, a.text, a.link);
         setChips(a.chips);
         msgs.scrollTop = msgs.scrollHeight;
-      }, 450);
+      }, 400);
     }
 
     function toggleChat(open) {
@@ -869,20 +1144,43 @@
       fab.setAttribute('aria-expanded', open);
       if (open) {
         if (!msgs.children.length) {
-          addMsg('أهلاً بيك يا ابني! أنا ' + BOT_NAME + '، بجاوب على أسئلة المزارعين عن السماد. اختار سؤال أو اكتب سؤالك.', 'bot');
-          setChips(defaultChips);
+          var B = BOT[curLang()];
+          addMsg(B.welcome, 'bot');
+          setChips(B.defaultChips);
         }
         input.focus();
       }
     }
 
     fab.addEventListener('click', function () { toggleChat(!box.classList.contains('open')); });
-    document.getElementById('chatClose').addEventListener('click', function () { toggleChat(false); });
+    chatClose.addEventListener('click', function () { toggleChat(false); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       ask(input.value);
       input.value = '';
     });
+
+    document.addEventListener('langchange', function () {
+      updateBotUI();
+      lastIntent = null;
+      msgs.innerHTML = '';
+      chips.innerHTML = '';
+      if (box.classList.contains('open')) {
+        var B = BOT[curLang()];
+        addMsg(B.welcome, 'bot');
+        setChips(B.defaultChips);
+      }
+      if (countersDone) {
+        document.querySelectorAll('.count').forEach(function (el) {
+          el.textContent = fmtNum(Number(el.dataset.target));
+        });
+      }
+      renderMiniResult();
+      refreshOpenFaqs();
+    });
+
+    updateBotUI();
   </script>
+  <script src="site.js"></script>
 </body>
 </html>
